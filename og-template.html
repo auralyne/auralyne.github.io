@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html,body { width:1200px; height:630px; overflow:hidden; }
+  body {
+    background:
+      radial-gradient(900px 500px at 78% 30%, rgba(139,193,118,0.14), transparent 60%),
+      radial-gradient(700px 420px at 12% 85%, rgba(91,154,67,0.10), transparent 60%),
+      linear-gradient(135deg, #0c120d 0%, #101a12 55%, #0a0f0b 100%);
+    font-family:'Inter',sans-serif; color:#eef4ea; position:relative;
+  }
+  /* pixel grid */
+  .grid { position:absolute; inset:0;
+    background-image:
+      linear-gradient(rgba(139,193,118,0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(139,193,118,0.05) 1px, transparent 1px);
+    background-size:36px 36px;
+    mask-image:radial-gradient(ellipse at 50% 45%, black 30%, transparent 75%);
+  }
+  .wrap { position:relative; height:100%; display:flex; align-items:center; padding:0 90px; gap:60px; }
+  .left { flex:1; }
+  .brand { display:flex; align-items:center; gap:16px; margin-bottom:34px; }
+  .brand img { width:52px; height:52px; image-rendering:pixelated; }
+  .brand span { font-family:'Space Grotesk'; font-weight:700; font-size:30px; letter-spacing:-0.5px; }
+  .ver { font-family:'Space Mono'; font-size:14px; color:#8bc176; border:1px solid rgba(139,193,118,0.35); border-radius:4px; padding:4px 10px; margin-left:6px; }
+  h1 { font-family:'Space Grotesk'; font-weight:700; font-size:76px; line-height:1.02; letter-spacing:-2px; margin-bottom:22px; }
+  h1 em { font-style:normal; color:#8bc176; }
+  .tag { font-size:23px; line-height:1.45; color:#b9c8b4; max-width:520px; margin-bottom:34px; }
+  .badges { display:flex; gap:12px; }
+  .badge { font-family:'Space Mono'; font-size:14px; color:#dfe9da; background:rgba(139,193,118,0.10); border:1px solid rgba(139,193,118,0.28); border-radius:5px; padding:8px 14px; }
+  .badge b { color:#8bc176; font-weight:700; }
+  /* right: pixel app mock */
+  .right { position:relative; width:400px; height:400px; flex-shrink:0; }
+  .window { position:absolute; inset:30px 0 0 40px; background:#121a13; border:1px solid rgba(139,193,118,0.30); border-radius:14px; box-shadow:0 30px 80px rgba(0,0,0,0.55), 0 0 0 1px rgba(0,0,0,0.4); overflow:hidden; }
+  .win-bar { height:38px; background:#0d130e; display:flex; align-items:center; gap:8px; padding:0 14px; border-bottom:1px solid rgba(139,193,118,0.18); }
+  .dot { width:10px; height:10px; border-radius:2px; }
+  .win-title { margin-left:10px; font-family:'Space Mono'; font-size:12px; color:#7d9078; }
+  .chat { padding:18px 16px; display:flex; flex-direction:column; gap:12px; }
+  .bubble { max-width:82%; padding:11px 14px; border-radius:10px; font-size:14px; line-height:1.4; }
+  .b-user { align-self:flex-end; background:#2c5924; color:#eaf5e4; border-bottom-right-radius:3px; }
+  .b-ai { align-self:flex-start; background:#1a2419; color:#cfe0c8; border:1px solid rgba(139,193,118,0.22); border-bottom-left-radius:3px; }
+  .caret { display:inline-block; width:8px; height:15px; background:#8bc176; vertical-align:-2px; animation:blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity:0; } }
+  /* pixel animals */
+  .px { position:absolute; image-rendering:pixelated; }
+  .fox { width:96px; height:96px; right:8px; bottom:26px;
+    background:
+      linear-gradient(#f2a65a 0 0) 0 0/100% 100%;
+    clip-path:polygon(0 30%,15% 8%,30% 30%,45% 12%,60% 30%,78% 10%,92% 28%,100% 45%,88% 60%,80% 52%,82% 78%,68% 92%,55% 82%,40% 92%,28% 80%,14% 90%,6% 74%,0 60%);
+    filter:drop-shadow(0 6px 12px rgba(0,0,0,0.5));
+  }
+  .moth { width:64px; height:64px; left:-6px; top:64px;
+    background:#e8e4d8;
+    clip-path:polygon(50% 20%,62% 0%,74% 18%,92% 8%,86% 28%,100% 42%,84% 50%,92% 66%,72% 62%,62% 82%,50% 66%,38% 82%,28% 62%,8% 66%,16% 50%,0 42%,14% 28%,8 8%,26 18%,38 0%);
+    filter:drop-shadow(0 6px 12px rgba(0,0,0,0.45));
+  }
+  .grass { position:absolute; left:0; right:0; bottom:0; height:60px;
+    background:linear-gradient(transparent, rgba(44,89,36,0.5)); }
+  .url { position:absolute; left:90px; bottom:34px; font-family:'Space Mono'; font-size:17px; color:#6f8568; }
+</style>
+</head>
+<body>
+<div class="grid"></div>
+<div class="wrap">
+  <div class="left">
+    <div class="brand">
+      <img src="assets/auralyne-logo.png" alt="">
+      <span>Auralyne</span>
+      <span class="ver">v0.1.61</span>
+    </div>
+    <h1>Your AI.<br><em>On your PC.</em></h1>
+    <p class="tag">Free, open-source AI that runs locally on your machine. No subscription, no cloud, no account.</p>
+    <div class="badges">
+      <span class="badge"><b>MIT</b> License</span>
+      <span class="badge"><b>Zero</b> telemetry</span>
+      <span class="badge">Windows · Linux</span>
+    </div>
+  </div>
+  <div class="right">
+    <div class="window">
+      <div class="win-bar">
+        <div class="dot" style="background:#e0604f"></div>
+        <div class="dot" style="background:#e8b53a"></div>
+        <div class="dot" style="background:#7fbf5a"></div>
+        <span class="win-title">Auralyne · What will you grow today?</span>
+      </div>
+      <div class="chat">
+        <div class="bubble b-user">Summarize this PDF for me</div>
+        <div class="bubble b-ai">Done — 3 key points, all processed locally.<span class="caret"></span></div>
+        <div class="bubble b-user">Check my calendar tomorrow</div>
+        <div class="bubble b-ai">You're free 14:00–16:30. Google Calendar connected.<span class="caret"></span></div>
+      </div>
+    </div>
+    <div class="moth"></div>
+    <div class="fox"></div>
+    <div class="grass"></div>
+  </div>
+</div>
+<div class="url">auralyne.github.io</div>
+</body>
+</html>

@@ -127,6 +127,14 @@ code {
     contain-intrinsic-size: 0 560px;
 }
 
+/* On phones the deferred-render estimate (560px) is far off real section
+   heights, so cards visibly pop/jump while scrolling — render eagerly. */
+@media (max-width: 860px) {
+    .section-defer {
+        content-visibility: visible;
+    }
+}
+
 .eyebrow {
     display: inline-block;
     font-family: var(--font-mono);

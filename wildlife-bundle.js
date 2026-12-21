@@ -1,19 +1,10 @@
 (() => {
   var __getOwnPropNames = Object.getOwnPropertyNames;
-  var __esm = (fn, res, err) => function __init() {
-    if (err) throw err[0];
-    try {
-      return fn && (res = (0, fn[__getOwnPropNames(fn)[0]])(fn = 0)), res;
-    } catch (e) {
-      throw err = [e], e;
-    }
+  var __esm = (fn, res) => function __init() {
+    return fn && (res = (0, fn[__getOwnPropNames(fn)[0]])(fn = 0)), res;
   };
   var __commonJS = (cb, mod) => function __require() {
-    try {
-      return mod || (0, cb[__getOwnPropNames(cb)[0]])((mod = { exports: {} }).exports, mod), mod.exports;
-    } catch (e) {
-      throw mod = 0, e;
-    }
+    return mod || (0, cb[__getOwnPropNames(cb)[0]])((mod = { exports: {} }).exports, mod), mod.exports;
   };
 
   // engine/wildlife/math.js
@@ -873,6 +864,7 @@
     function resize() {
       const rect = host.getBoundingClientRect();
       const oldW = R.W, oldH = R.H;
+      const oldCell = R.cell, oldCols = R.cols, oldRows = R.rows;
       R.dpr = Math.min(window.devicePixelRatio || 1, 2);
       R.W = Math.max(2, Math.round(rect.width * R.dpr));
       R.H = Math.max(2, Math.round(rect.height * R.dpr));
@@ -882,6 +874,9 @@
       R.line = Math.max(1, Math.round(R.dpr));
       R.cols = Math.ceil(R.W / R.cell) + 1;
       R.rows = Math.ceil(R.H / R.cell) + 1;
+      if (R.W === oldW && R.H === oldH && R.cell === oldCell && R.cols === oldCols && R.rows === oldRows) {
+        return;
+      }
       for (const c of [world, bokehCanvas]) {
         c.width = R.W;
         c.height = R.H;
@@ -1439,6 +1434,8 @@
     }
     function hostVisible() {
       if (destroyed || !world.isConnected) return false;
+      const r = world.getBoundingClientRect();
+      if (r.bottom <= 0 || r.right <= 0 || r.top >= window.innerHeight || r.left >= window.innerWidth) return false;
       if (typeof world.checkVisibility === "function") {
         return world.checkVisibility({ checkVisibilityCSS: true, checkOpacity: false });
       }
@@ -1467,7 +1464,7 @@
       step(dt);
       render(dt);
       frameCost = lerp(frameCost, performance.now() - t0, 0.05);
-      if (!throttled && frameCost > 11) throttled = true;
+      if (!throttled && frameCost > 14) throttled = true;
       else if (throttled && frameCost < 6) throttled = false;
     }
     world.__wildlifeDebug = () => ({
@@ -1549,11 +1546,18 @@
   var require_wildlife_boot = __commonJS({
     "wildlife-boot.js"() {
       init_PixelWildlife();
+      init_config();
       function syncWildlifeTheme() {
         document.documentElement.dataset.theme = document.documentElement.classList.contains("dark") ? "dark-nature" : "light-nature";
       }
       syncWildlifeTheme();
       window.addEventListener("auralyne-theme-change", syncWildlifeTheme);
+      var coarsePointer = window.matchMedia("(pointer: coarse)").matches;
+      var smallScreen = window.matchMedia("(max-width: 860px)").matches;
+      if (coarsePointer || smallScreen) {
+        CONFIG.density = 0.3;
+        CONFIG.bokeh = false;
+      }
       var host = document.getElementById("wildlife-host");
       if (host) {
         mountWildlife(host);

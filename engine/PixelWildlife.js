@@ -381,6 +381,7 @@ function mountWildlife(host) {
         // window-sized bitmaps would stretch.
         const rect = host.getBoundingClientRect();
         const oldW = R.W, oldH = R.H;
+        const oldCell = R.cell, oldCols = R.cols, oldRows = R.rows;
         R.dpr = Math.min(window.devicePixelRatio || 1, 2);
         R.W = Math.max(2, Math.round(rect.width * R.dpr));
         R.H = Math.max(2, Math.round(rect.height * R.dpr));
@@ -390,6 +391,13 @@ function mountWildlife(host) {
         R.line = Math.max(1, Math.round(R.dpr));
         R.cols = Math.ceil(R.W / R.cell) + 1;
         R.rows = Math.ceil(R.H / R.cell) + 1;
+
+        // Mobile scroll fires resize events in bursts (URL bar collapse)
+        // while the host size is unchanged — skip the full buffer realloc
+        // and entity rescale when the grid is identical.
+        if (R.W === oldW && R.H === oldH && R.cell === oldCell && R.cols === oldCols && R.rows === oldRows) {
+            return;
+        }
 
         for (const c of [world, bokehCanvas]) {
             c.width = R.W;
@@ -1039,6 +1047,12 @@ function mountWildlife(host) {
 
     function hostVisible() {
         if (destroyed || !world.isConnected) return false;
+        // checkVisibility() ignores viewport occlusion: a host scrolled
+        // off-screen (site hero is one viewport tall) kept rendering every
+        // frame — wasted GPU and visible scroll jank on phones. Bail when
+        // the canvas rect no longer intersects the viewport.
+        const r = world.getBoundingClientRect();
+        if (r.bottom <= 0 || r.right <= 0 || r.top >= window.innerHeight || r.left >= window.innerWidth) return false;
         if (typeof world.checkVisibility === "function") {
             return world.checkVisibility({ checkVisibilityCSS: true, checkOpacity: false });
         }
@@ -1074,7 +1088,10 @@ function mountWildlife(host) {
         step(dt);
         render(dt);
         frameCost = lerp(frameCost, performance.now() - t0, 0.05);
-        if (!throttled && frameCost > 11) throttled = true;
+        // Wider hysteresis than before: phones hover near the threshold and
+        // the throttle flag was oscillating every other frame, which read as
+        // the animals flickering.
+        if (!throttled && frameCost > 14) throttled = true;
         else if (throttled && frameCost < 6) throttled = false;
     }
 
