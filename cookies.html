@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cookies &amp; stockage local — Auralyne</title>
+    <meta name="description" content="Auralyne n'utilise aucun cookie ni traceur. Seules des préférences strictement nécessaires sont conservées dans le stockage local de votre navigateur.">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+    <meta name="theme-color" content="#ddecd5" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#152114" media="(prefers-color-scheme: dark)">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), interest-cohort=(), browsing-topics=()">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://api.github.com; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests;">
+    <link rel="canonical" href="https://auralyne.github.io/cookies.html">
+    <link rel="icon" type="image/png" href="assets/auralyne-logo.png">
+
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:site_name" content="Auralyne">
+    <meta property="og:title" content="Cookies &amp; stockage local — Auralyne">
+    <meta property="og:description" content="Aucun cookie, aucun traceur : comment Auralyne respecte votre navigateur.">
+    <meta property="og:url" content="https://auralyne.github.io/cookies.html">
+    <meta property="og:image" content="https://auralyne.github.io/assets/og-cover.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Aperçu de l'application Auralyne — IA locale sur PC">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Cookies &amp; stockage local — Auralyne">
+    <meta name="twitter:description" content="Aucun cookie, aucun traceur : comment Auralyne respecte votre navigateur.">
+    <meta name="twitter:image" content="https://auralyne.github.io/assets/og-cover.png">
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "Cookies & stockage local — Auralyne",
+      "description": "Aucun cookie ni traceur : préférences locales uniquement.",
+      "url": "https://auralyne.github.io/cookies.html",
+      "isPartOf": { "@type": "WebSite", "name": "Auralyne", "url": "https://auralyne.github.io/" },
+      "about": { "@type": "SoftwareApplication", "name": "Auralyne", "applicationCategory": "ProductivityApplication", "operatingSystem": "Windows, Linux", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" } }
+    }
+    </script>
+
+    <link rel="dns-prefetch" href="https://api.github.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem("auralyne_site_theme");
+                var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+                if (saved === "dark" || (saved !== "light" && prefersDark)) {
+                    document.documentElement.classList.add("dark");
+                }
+            } catch (_) {}
+        })();
+    </script>
+</head>
+<body data-page="cookies">
+    <!-- Floating Header -->
+    <header class="site-header">
+        <div class="nav-inner">
+            <a href="index.html" class="brand">
+                <img src="assets/auralyne-logo.png" alt="Logo Auralyne" width="28" height="28" decoding="async">
+                <span>Auralyne</span>
+            </a>
+
+            <nav class="nav-links" id="nav-links" aria-label="Navigation principale">
+                <a href="index.html#decouvrir" data-i18n="nav.discover">Découvrir</a>
+                <a href="index.html#simple" data-i18n="nav.simple">Sans technique</a>
+                <a href="index.html#telecharger" data-i18n="nav.download">Télécharger</a>
+                <a href="privacy-google.html" data-i18n="nav.privacy">Google &amp; Confidentialité</a>
+                <a href="contact.html" class="nav-privacy active">Contact</a>
+            </nav>
+
+            <div class="nav-actions">
+                <select id="lang-select" class="lang-select" aria-label="Language">
+                    <option value="fr">FR</option>
+                    <option value="en">EN</option>
+                    <option value="es">ES</option>
+                    <option value="de">DE</option>
+                    <option value="pt">PT</option>
+                    <option value="hi">हिं</option>
+                    <option value="zh">中文</option>
+                    <option value="ja">日本語</option>
+                </select>
+                <button type="button" class="icon-btn" id="theme-toggle-btn" title="Basculer clair / sombre" aria-label="Basculer clair / sombre">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+                </button>
+                <a class="m-btn m-btn-primary" style="height:36px;padding:0 14px;font-size:0.84rem;" href="https://github.com/auralyne/auralyne" target="_blank" rel="noopener noreferrer">
+                    <span>GitHub</span>
+                    <svg class="px-arrow" viewBox="0 0 30 30" fill="none" aria-hidden="true"><path d="M13 5H9V9H13V5Z" fill="currentColor"/><path d="M17 9H13V13H17V9Z" fill="currentColor"/><path d="M21 13H17V17H21V13Z" fill="currentColor"/><path d="M17 17H13V21H17V17Z" fill="currentColor"/><path d="M13 21H9V25H13V21Z" fill="currentColor"/></svg>
+                </a>
+                <button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="Menu" aria-expanded="false">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="privacy-hero">
+            <div class="wrap">
+                <span class="eyebrow" data-i18n="cook.eyebrow">En toute transparence</span>
+                <h1 class="hero-title" style="max-width:22ch;margin-bottom:12px;" data-i18n="cook.title">Cookies &amp; stockage local.</h1>
+                <p class="hero-lead" style="max-width:62ch;" data-i18n-html="cook.lead">
+                    Bonne nouvelle : ce site ne dépose <strong>aucun cookie</strong> et n'utilise <strong>aucun traceur</strong>. Pas de bandeau de consentement nécessaire — voici exactement ce qui est conservé dans votre navigateur.
+                </p>
+            </div>
+        </section>
+
+        <div class="section-band">
+            <div class="wrap" style="max-width:960px;">
+
+                <section class="editorial-block">
+                    <span class="eyebrow">01</span>
+                    <h2 class="editorial-h2">Aucun cookie</h2>
+                    <p class="editorial-p">
+                        Le site auralyne.github.io ne dépose <strong>ni cookie propre, ni cookie tiers</strong>. Il n'y a pas de Google Analytics, pas de pixel publicitaire, pas de mesure d'audience et aucun bandeau de consentement à accepter — il n'y a simplement rien à consentir.
+                    </p>
+                    <p class="editorial-p">
+                        Le seul stockage utilisé est le <strong>localStorage</strong> de votre navigateur, pour deux préférences que <em>vous</em> choisissez explicitement. Conformément aux règles de la CNIL (directive ePrivacy), ces traceurs « strictement nécessaires » sont <strong>exemptés de consentement</strong>.
+                    </p>
+                </section>
+
+                <section class="editorial-block" id="localstorage">
+                    <span class="eyebrow">02</span>
+                    <h2 class="editorial-h2">Ce qui est conservé localement</h2>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Clé</th>
+                                <th>Contenu</th>
+                                <th>Finalité</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>auralyne_site_theme</code></td>
+                                <td><code>dark</code> ou <code>light</code></td>
+                                <td>Mémoriser votre choix de thème clair/sombre</td>
+                            </tr>
+                            <tr>
+                                <td><code>auralyne_site_lang</code></td>
+                                <td>Code langue (fr, en, es…)</td>
+                                <td>Mémoriser la langue d'affichage choisie</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p class="editorial-p" style="margin-top:16px;">
+                        Ces valeurs <strong>ne quittent jamais votre appareil</strong> : elles ne sont ni transmises ni partagées avec qui que ce soit.
+                    </p>
+                </section>
+
+                <section class="editorial-block" id="effacer">
+                    <span class="eyebrow eyebrow--green">03</span>
+                    <h2 class="editorial-h2">Comment les effacer</h2>
+                    <div class="mini-grid">
+                        <div class="mini-item">
+                            <strong>Depuis le site</strong>
+                            <span>Changez simplement de thème ou de langue — les anciennes valeurs sont écrasées. Il n'y a rien d'autre à gérer.</span>
+                        </div>
+                        <div class="mini-item">
+                            <strong>Depuis votre navigateur</strong>
+                            <span>Paramètres → Confidentialité → Données de navigation → « Effacer les données de sites » (ou <code>localStorage.clear()</code> dans la console sur cette page).</span>
+                        </div>
+                        <div class="mini-item">
+                            <strong>Navigation privée</strong>
+                            <span>En navigation privée, rien n'est conservé du tout — les préférences sont redemandées à chaque session.</span>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="editorial-block" id="tiers">
+                    <span class="eyebrow eyebrow--green">04</span>
+                    <h2 class="editorial-h2">Et les services tiers ?</h2>
+                    <div class="mini-grid">
+                        <div class="mini-item">
+                            <strong>GitHub Pages</strong>
+                            <span>L'hébergeur conserve des journaux techniques (IP, pages vues) ~90 jours pour la sécurité — voir la <a href="confidentialite.html" style="text-decoration:underline;">politique de confidentialité</a>.</span>
+                        </div>
+                        <div class="mini-item">
+                            <strong>Google Fonts</strong>
+                            <span>Les polices sont chargées depuis Google lors de l'affichage : votre IP est visible par Google comme pour tout site utilisant des ressources externes.</span>
+                        </div>
+                        <div class="mini-item">
+                            <strong>Web3Forms</strong>
+                            <span>Uniquement si vous envoyez le formulaire de contact — aucune trace n'est déposée sur <em>votre</em> navigateur.</span>
+                        </div>
+                    </div>
+                    <p class="editorial-p" style="margin-top:16px; color:var(--text-tertiary);font-size:0.94rem;">
+                        Si un jour le site ajoute un service déposant des cookies ou traceurs, cette page et un bandeau de consentement seront mis en place avant sa mise en ligne.
+                    </p>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>Auralyne</h3>
+                    <ul>
+                        <li><a href="telecharger.html">Télécharger</a></li>
+                        <li><a href="index.html#decouvrir">Philosophie</a></li>
+                        <li><a href="index.html#simple">Zéro technique</a></li>
+                        <li><a href="index.html#connecteurs">Connecteurs MCP</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Confidentialité</h3>
+                    <ul>
+                        <li><a href="privacy-google.html">Données Google &amp; MCP</a></li>
+                        <li><a href="confidentialite.html">Politique de confidentialité</a></li>
+                        <li><a href="cookies.html">Cookies</a></li>
+                        <li><a href="mentions-legales.html">Mentions légales</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Open Source</h3>
+                    <ul>
+                        <li><a href="https://github.com/auralyne/auralyne" target="_blank" rel="noopener noreferrer">Dépôt GitHub</a></li>
+                        <li><a href="https://github.com/auralyne/auralyne/releases/" target="_blank" rel="noopener noreferrer">Releases</a></li>
+                        <li><a href="https://github.com/auralyne/auralyne/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">Politique de sécurité</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="wrap footer-bottom-inner">
+                <span>Auralyne · Local AI. Real hardware. Your ideas. (Créé par Jorel · Licence MIT)</span>
+                <span><span data-gh-version>v0.1.35</span> · <span data-gh-stars>3</span> ★ sur GitHub</span>
+            </div>
+        </div>
+
+        <div class="mistral-spectrum" aria-hidden="true">
+            <div class="spectrum-band spectrum-band--1"></div>
+            <div class="spectrum-band spectrum-band--2"></div>
+            <div class="spectrum-band spectrum-band--3">
+                <svg class="spectrum-pixel-sprout" width="44" height="40" viewBox="0 0 44 40" fill="none">
+                    <rect x="18" y="16" width="8" height="24" fill="#101013"/>
+                    <rect x="4" y="12" width="14" height="8" fill="#101013"/>
+                    <rect x="26" y="4" width="14" height="8" fill="#101013"/>
+                    <rect x="22" y="12" width="8" height="6" fill="#101013"/>
+                </svg>
+            </div>
+            <div class="spectrum-band spectrum-band--4"></div>
+        </div>
+    </footer>
+
+    <script defer src="i18n.js"></script>
+    <script defer src="app.js"></script>
+</body>
+</html>

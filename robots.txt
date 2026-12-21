@@ -1,0 +1,6 @@
+# Auralyne — Crawlers & Search Engines
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://auralyne.github.io/sitemap.xml

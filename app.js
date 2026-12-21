@@ -1,0 +1,554 @@
+/* Auralyne Website — Mistral DA + Auralyne Green Controller
+   Security-hardened (HTML-escaped + URL-validated GitHub API sync),
+   4-plaque 3D deck sync, OS detection, browser theme auto-detection, Windows modal. */
+(function () {
+    "use strict";
+
+    const REPO_API = "https://api.github.com/repos/auralyne/auralyne";
+    const LATEST_RELEASE_API = "https://api.github.com/repos/auralyne/auralyne/releases/latest";
+    const REPO_URL = "https://github.com/auralyne/auralyne";
+    const RELEASES_URL = "https://github.com/auralyne/auralyne/releases/";
+
+    const releaseState = {
+        version: "0.1.35",
+        stars: "3",
+        assets: {
+            winExe: {
+                name: "Auralyne-Setup.exe",
+                url: "https://github.com/auralyne/auralyne/releases/latest/download/Auralyne-Setup.exe",
+                size: 18107354
+            },
+            winMsi: {
+                name: "Auralyne_0.1.35_x64_en-US.msi",
+                url: "https://github.com/auralyne/auralyne/releases/download/auralyne-release-0.1.35/Auralyne_0.1.35_x64_en-US.msi",
+                size: 22794240
+            },
+            linuxAppImage: {
+                name: "Auralyne.AppImage",
+                url: "https://github.com/auralyne/auralyne/releases/latest/download/Auralyne.AppImage",
+                size: 159753408
+            },
+            linuxDeb: {
+                name: "auralyne.deb",
+                url: "https://github.com/auralyne/auralyne/releases/latest/download/auralyne.deb",
+                size: 22819112
+            },
+            linuxRpm: {
+                name: "auralyne.rpm",
+                url: "https://github.com/auralyne/auralyne/releases/latest/download/auralyne.rpm",
+                size: 22818921
+            }
+        }
+    };
+
+    const PX_ARROW_SVG = '<svg class="px-arrow" viewBox="0 0 30 30" fill="none" aria-hidden="true"><path d="M13 5H9V9H13V5Z" fill="currentColor"/><path d="M17 9H13V13H17V9Z" fill="currentColor"/><path d="M21 13H17V17H21V13Z" fill="currentColor"/><path d="M17 17H13V21H17V17Z" fill="currentColor"/><path d="M13 21H9V25H13V21Z" fill="currentColor"/></svg>';
+
+    function esc(s) {
+        return String(s ?? "").replace(/[&<>"']/g, (c) => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+        }[c]));
+    }
+
+    function isSafeGithubAssetUrl(url) {
+        try {
+            const u = new URL(String(url));
+            return u.protocol === "https:" && (
+                (u.hostname === "github.com" && u.pathname.startsWith("/auralyne/auralyne/")) ||
+                u.hostname === "objects.githubusercontent.com"
+            );
+        } catch (_) {
+            return false;
+        }
+    }
+
+    function formatMB(bytes) {
+        if (!bytes || typeof bytes !== "number") return "";
+        return `${(bytes / (1024 * 1024)).toFixed(1).replace(".", ",")} Mo`;
+    }
+
+    function detectOS() {
+        const ua = (navigator.userAgent || "").toLowerCase();
+        const uadPlatform = ((navigator.userAgentData && navigator.userAgentData.platform) || "").toLowerCase();
+        const plat = (navigator.platform || "").toLowerCase();
+        const isMobileFlag = Boolean(navigator.userAgentData && navigator.userAgentData.mobile);
+        const isIPadOS = plat === "macintel" && navigator.maxTouchPoints > 1;
+
+        if (isMobileFlag || isIPadOS || /android|iphone|ipad|ipod|mobile|tablet|blackberry|iemobile|opera mini/.test(ua)) {
+            return "mobile";
+        }
+        if (uadPlatform.includes("win") || plat.includes("win") || ua.includes("windows")) return "windows";
+        if (uadPlatform.includes("mac") || plat.includes("mac") || ua.includes("mac os") || ua.includes("macintosh")) return "macos";
+        if (uadPlatform.includes("linux") || plat.includes("linux") || ua.includes("linux") || ua.includes("x11")) return "linux";
+        return "windows";
+    }
+
+    let currentOS = detectOS();
+    const detectedOS = currentOS;
+
+    function showToast(msg) {
+        let el = document.getElementById("site-toast");
+        if (!el) {
+            el = document.createElement("div");
+            el.id = "site-toast";
+            el.className = "toast";
+            el.setAttribute("role", "status");
+            document.body.appendChild(el);
+        }
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(el._timer);
+        el._timer = setTimeout(() => el.classList.remove("show"), 3200);
+    }
+
+    function triggerBrowserDownload(url) {
+        if (!isSafeGithubAssetUrl(url)) return;
+        const a = document.createElement("a");
+        a.href = url;
+        a.rel = "noopener noreferrer";
+        a.style.display = "none";
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(() => a.remove(), 1000);
+    }
+
+    // ==================== OS Download Box ====================
+    function tr(key, vars) {
+        if (window.AuralyneI18n && window.AuralyneI18n.t) {
+            return window.AuralyneI18n.t(key, vars);
+        }
+        return key;
+    }
+
+    function renderDownloadCard() {
+        const card = document.getElementById("download-card");
+        if (!card) return;
+
+        const ver = esc(`v${releaseState.version}`);
+        const note = tr(currentOS === detectedOS ? "dl.auto" : "dl.manual");
+        let title = "";
+        let desc = "";
+        let actionsHTML = "";
+        let sublinksHTML = "";
+
+        if (currentOS === "windows") {
+            const exeSize = formatMB(releaseState.assets.winExe.size);
+            title = tr("dl.winTitle");
+            desc = tr("dl.winDesc", { size: esc(exeSize) });
+            actionsHTML = `
+                <button type="button" class="m-btn m-btn-primary" id="btn-download-win">
+                    <span>${esc(tr("dl.winBtn"))}</span>
+                    ${PX_ARROW_SVG}
+                </button>
+                <a class="m-btn m-btn-secondary" href="${REPO_URL}" target="_blank" rel="noopener noreferrer">
+                    <span>${esc(tr("dl.github"))}</span>
+                </a>
+            `;
+            sublinksHTML = `
+                <div class="download-sublinks">
+                    <button type="button" class="link-btn link-btn--warn" id="btn-open-smartscreen-info">${esc(tr("dl.winHelp"))}</button>
+                    <span>·</span>
+                    <a href="${esc(releaseState.assets.winMsi.url)}" data-win-trigger="msi" rel="noopener noreferrer">${esc(tr("dl.msi"))}</a>
+                    <span>·</span>
+                    <a href="${RELEASES_URL}" target="_blank" rel="noopener noreferrer">${esc(tr("dl.allRel"))}</a>
+                </div>
+            `;
+        } else if (currentOS === "linux") {
+            const debSize = formatMB(releaseState.assets.linuxDeb.size);
+            title = tr("dl.linuxTitle");
+            desc = tr("dl.linuxDesc");
+            actionsHTML = `
+                <a class="m-btn m-btn-primary" href="${esc(releaseState.assets.linuxAppImage.url)}" rel="noopener noreferrer">
+                    <span>${esc(tr("dl.linuxBtn"))}</span>
+                    ${PX_ARROW_SVG}
+                </a>
+                <a class="m-btn m-btn-secondary" href="${esc(releaseState.assets.linuxDeb.url)}" rel="noopener noreferrer">
+                    <span>${esc(tr("dl.linuxDeb", { size: debSize }))}</span>
+                </a>
+            `;
+            sublinksHTML = `
+                <div class="download-sublinks">
+                    <a href="${esc(releaseState.assets.linuxRpm.url)}" rel="noopener noreferrer">${esc(tr("dl.linuxRpm"))}</a>
+                    <span>·</span>
+                    <a href="${RELEASES_URL}" target="_blank" rel="noopener noreferrer">${esc(tr("dl.allRel"))}</a>
+                </div>
+            `;
+        } else if (currentOS === "macos") {
+            title = tr("dl.macTitle");
+            desc = tr("dl.macDesc");
+            actionsHTML = `
+                <a class="m-btn m-btn-primary" href="${RELEASES_URL}" target="_blank" rel="noopener noreferrer">
+                    <span>${esc(tr("dl.macBtn"))}</span>
+                    ${PX_ARROW_SVG}
+                </a>
+                <a class="m-btn m-btn-secondary" href="${REPO_URL}" target="_blank" rel="noopener noreferrer">
+                    <span>${esc(tr("dl.source"))}</span>
+                </a>
+            `;
+        } else {
+            title = tr("dl.mobTitle");
+            desc = tr("dl.mobDesc");
+            actionsHTML = `
+                <button type="button" class="m-btn m-btn-primary" id="btn-copy-pc-link">
+                    <span>${esc(tr("dl.mobBtn"))}</span>
+                    ${PX_ARROW_SVG}
+                </button>
+                <a class="m-btn m-btn-secondary" href="${REPO_URL}" target="_blank" rel="noopener noreferrer">
+                    <span>${esc(tr("dl.github"))}</span>
+                </a>
+            `;
+        }
+
+        card.innerHTML = `
+            <div class="download-box-top">
+                <span class="eyebrow eyebrow--green">${esc(note)}</span>
+                <span class="eyebrow">${ver} · ${esc(tr("dl.free"))}</span>
+            </div>
+            <h2 class="download-box-title">${esc(title)}</h2>
+            <p class="download-box-desc">${esc(desc)}</p>
+            <div class="download-actions">${actionsHTML}</div>
+            ${sublinksHTML}
+            <div class="os-switcher">
+                <span>${esc(tr("dl.osLabel"))}</span>
+                <button type="button" class="os-switch-btn ${currentOS === "windows" ? "active" : ""}" data-os="windows">Windows</button>
+                <button type="button" class="os-switch-btn ${currentOS === "linux" ? "active" : ""}" data-os="linux">Linux</button>
+                <button type="button" class="os-switch-btn ${currentOS === "macos" ? "active" : ""}" data-os="macos">macOS</button>
+                ${detectedOS === "mobile" ? `<button type="button" class="os-switch-btn ${currentOS === "mobile" ? "active" : ""}" data-os="mobile">Mobile</button>` : ""}
+            </div>
+        `;
+
+        const winBtn = document.getElementById("btn-download-win");
+        if (winBtn) {
+            winBtn.addEventListener("click", () => {
+                triggerBrowserDownload(releaseState.assets.winExe.url);
+                openWindowsModal("exe");
+            });
+        }
+        const msiLink = card.querySelector('[data-win-trigger="msi"]');
+        if (msiLink) {
+            msiLink.addEventListener("click", () => openWindowsModal("msi"));
+        }
+        const ssLink = document.getElementById("btn-open-smartscreen-info");
+        if (ssLink) {
+            ssLink.addEventListener("click", () => openWindowsModal("info"));
+        }
+        const copyBtn = document.getElementById("btn-copy-pc-link");
+        if (copyBtn) {
+            copyBtn.addEventListener("click", async () => {
+                const targetUrl = window.location.protocol === "file:" ? RELEASES_URL : window.location.href;
+                try {
+                    if (navigator.share) {
+                        await navigator.share({ title: "Auralyne — IA locale sur PC", url: targetUrl });
+                        return;
+                    }
+                    await navigator.clipboard.writeText(targetUrl);
+                    showToast("Lien copié ! Ouvrez-le sur votre PC Windows ou Linux.");
+                } catch (_) {
+                    showToast(`Lien : ${RELEASES_URL}`);
+                }
+            });
+        }
+
+        card.querySelectorAll("[data-os]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+                currentOS = btn.dataset.os;
+                renderDownloadCard();
+            });
+        });
+    }
+
+    // ==================== Windows Modal ====================
+    function openWindowsModal(mode) {
+        const backdrop = document.getElementById("windows-download-modal");
+        if (!backdrop) return;
+
+        const statusBadge = document.getElementById("modal-download-status");
+        const directLink = document.getElementById("modal-direct-exe-link");
+        const msiDirectLink = document.getElementById("modal-direct-msi-link");
+
+        if (directLink && isSafeGithubAssetUrl(releaseState.assets.winExe.url)) {
+            directLink.href = releaseState.assets.winExe.url;
+        }
+        if (msiDirectLink && isSafeGithubAssetUrl(releaseState.assets.winMsi.url)) {
+            msiDirectLink.href = releaseState.assets.winMsi.url;
+        }
+
+        if (statusBadge) {
+            if (mode === "info") {
+                statusBadge.textContent = tr("modal.statusInfo", { v: releaseState.version });
+            } else if (mode === "msi") {
+                statusBadge.textContent = tr("modal.statusMsi", { f: releaseState.assets.winMsi.name });
+            } else {
+                statusBadge.textContent = tr("modal.statusExe", { f: releaseState.assets.winExe.name });
+            }
+        }
+
+        backdrop.classList.add("open");
+        backdrop.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+    }
+
+    function closeWindowsModal() {
+        const backdrop = document.getElementById("windows-download-modal");
+        if (!backdrop) return;
+        backdrop.classList.remove("open");
+        backdrop.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+    }
+
+    function initModal() {
+        const backdrop = document.getElementById("windows-download-modal");
+        const closeBtn = document.getElementById("modal-close-btn");
+        if (!backdrop) return;
+        if (closeBtn) closeBtn.addEventListener("click", closeWindowsModal);
+        backdrop.addEventListener("click", (e) => {
+            if (e.target === backdrop) closeWindowsModal();
+        });
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape" && backdrop.classList.contains("open")) closeWindowsModal();
+        });
+    }
+
+    // ==================== GitHub Release Live Sync ====================
+    async function hydrateFromGitHub() {
+        try {
+            const [relRes, repoRes] = await Promise.all([
+                fetch(LATEST_RELEASE_API, { headers: { Accept: "application/vnd.github+json" } }),
+                fetch(REPO_API, { headers: { Accept: "application/vnd.github+json" } })
+            ]);
+            if (relRes.ok) {
+                const rel = await relRes.json();
+                if (rel && typeof rel.tag_name === "string") {
+                    releaseState.version = rel.tag_name.replace(/^auralyne-release-/, "").replace(/^v/, "").slice(0, 24);
+                    const assets = Array.isArray(rel.assets) ? rel.assets : [];
+                    const findAsset = (pred) => assets.find((a) => a && typeof a.name === "string" && isSafeGithubAssetUrl(a.browser_download_url) && pred(a));
+                    const winExe = findAsset((a) => a.name === "Auralyne-Setup.exe") || findAsset((a) => a.name.endsWith(".exe"));
+                    const winMsi = findAsset((a) => a.name.endsWith(".msi"));
+                    const appImg = findAsset((a) => a.name === "Auralyne.AppImage") || findAsset((a) => a.name.endsWith(".AppImage"));
+                    const deb = findAsset((a) => a.name === "auralyne.deb") || findAsset((a) => a.name.endsWith(".deb"));
+                    const rpm = findAsset((a) => a.name === "auralyne.rpm") || findAsset((a) => a.name.endsWith(".rpm"));
+
+                    if (winExe) releaseState.assets.winExe = { name: winExe.name, url: winExe.browser_download_url, size: Number(winExe.size) || 0 };
+                    if (winMsi) releaseState.assets.winMsi = { name: winMsi.name, url: winMsi.browser_download_url, size: Number(winMsi.size) || 0 };
+                    if (appImg) releaseState.assets.linuxAppImage = { name: appImg.name, url: appImg.browser_download_url, size: Number(appImg.size) || 0 };
+                    if (deb) releaseState.assets.linuxDeb = { name: deb.name, url: deb.browser_download_url, size: Number(deb.size) || 0 };
+                    if (rpm) releaseState.assets.linuxRpm = { name: rpm.name, url: rpm.browser_download_url, size: Number(rpm.size) || 0 };
+                }
+            }
+            if (repoRes.ok) {
+                const repo = await repoRes.json();
+                if (typeof repo.stargazers_count === "number") {
+                    releaseState.stars = String(repo.stargazers_count);
+                }
+            }
+            document.querySelectorAll("[data-gh-version]").forEach((el) => {
+                el.textContent = `v${releaseState.version}`;
+            });
+            document.querySelectorAll("[data-gh-stars]").forEach((el) => {
+                el.textContent = releaseState.stars;
+            });
+            renderDownloadCard();
+            renderDlHero();
+            renderDlOs();
+        } catch (_) {}
+    }
+
+
+    // ==================== Download page — hero CTA + per-OS listings ====================
+    function renderDlHero() {
+        const el = document.getElementById("dl-hero-cta");
+        if (!el) return;
+        const A = releaseState.assets;
+        let label, action;
+        if (detectedOS === "linux") {
+            label = tr("dl.linuxBtn");
+            action = `<a class="dl-cta" href="${esc(A.linuxAppImage.url)}" rel="noopener noreferrer">${esc(label)}${PX_ARROW_SVG}</a>`;
+        } else if (detectedOS === "macos") {
+            label = tr("dl.macBtn");
+            action = `<a class="dl-cta" href="${RELEASES_URL}" target="_blank" rel="noopener noreferrer">${esc(label)}${PX_ARROW_SVG}</a>`;
+        } else if (detectedOS === "mobile") {
+            label = tr("dl.mobBtn");
+            action = `<button type="button" class="dl-cta" id="dl-cta-mobile">${esc(label)}${PX_ARROW_SVG}</button>`;
+        } else {
+            label = tr("dl.winBtn");
+            action = `<button type="button" class="dl-cta" id="dl-cta-win">${esc(label)}${PX_ARROW_SVG}</button>`;
+        }
+        el.innerHTML = `
+            <div class="dl-cta-wrap">
+                ${action}
+            </div>`;
+        const winBtn = document.getElementById("dl-cta-win");
+        if (winBtn) {
+            winBtn.addEventListener("click", () => {
+                triggerBrowserDownload(releaseState.assets.winExe.url);
+                openWindowsModal("exe");
+            });
+        }
+        const mobBtn = document.getElementById("dl-cta-mobile");
+        if (mobBtn) {
+            mobBtn.addEventListener("click", async () => {
+                const targetUrl = window.location.protocol === "file:" ? RELEASES_URL : RELEASES_URL;
+                try {
+                    if (navigator.share) { await navigator.share({ title: "Auralyne", url: RELEASES_URL }); return; }
+                    await navigator.clipboard.writeText(RELEASES_URL);
+                    showToast("Lien copié ! Ouvrez-le sur votre PC.");
+                } catch (_) { showToast(`Lien : ${RELEASES_URL}`); }
+            });
+        }
+    }
+
+    function dlFileRow({ label, meta, href, primary, exe, msi }) {
+        const inner = `
+            <span class="dl-file-name">${esc(label)}</span>
+            <span class="dl-file-meta">${esc(meta)}</span>
+            <span class="dl-file-arrow" aria-hidden="true">↓</span>`;
+        if (exe) return `<button type="button" class="dl-file dl-file--primary" data-dl-exe ${href ? `data-href="${esc(href)}"` : ""}>${inner}</button>`;
+        if (msi) return `<button type="button" class="dl-file" data-dl-msi ${href ? `data-href="${esc(href)}"` : ""}>${inner}</button>`;
+        return `<a class="dl-file${primary ? " dl-file--primary" : ""}" href="${esc(href)}" target="_blank" rel="noopener noreferrer">${inner}</a>`;
+    }
+
+    function renderDlOs() {
+        const grid = document.getElementById("dl-os-grid");
+        if (!grid) return;
+        const A = releaseState.assets;
+        const v = releaseState.version;
+
+        // Uniform card structure: OS name + ONE primary download button +
+        // a row of small secondary links. Same skeleton on every platform.
+        const primaryBtn = (label, meta, href, { exe, msi } = {}) => {
+            const inner = `
+                <span class="dl-file-name">${esc(label)}</span>
+                <span class="dl-file-meta">${esc(meta)}</span>
+                <span class="dl-file-arrow" aria-hidden="true">↓</span>`;
+            if (exe) return `<button type="button" class="dl-file dl-file--primary" data-dl-exe>${inner}</button>`;
+            if (msi) return `<button type="button" class="dl-file" data-dl-msi>${inner}</button>`;
+            return `<a class="dl-file${exe === false ? "" : " dl-file--primary"}" href="${esc(href)}" target="_blank" rel="noopener noreferrer">${inner}</a>`;
+        };
+        const altLink = (label, { href, msi, ss } = {}) => {
+            const cls = "dl-alt";
+            if (msi) return `<button type="button" class="${cls}" data-dl-msi>${esc(label)}</button>`;
+            if (ss) return `<button type="button" class="${cls}" data-dl-ss>${esc(label)}</button>`;
+            return `<a class="${cls}" href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>`;
+        };
+        const card = (os, sub, primary, alts, note) => `
+            <article class="dl-os-card">
+                <header class="dl-os-head">
+                    <h3>${os}</h3>
+                    <span class="dl-os-sub">${esc(sub)}</span>
+                </header>
+                <div class="dl-file-list">${primary}${alts ? `<div class="dl-alt-row">${alts}</div>` : ""}</div>
+                <p class="dl-os-note">${note}</p>
+            </article>`;
+
+        grid.innerHTML = [
+            card("Windows", "10 / 11 · 64 bits",
+                primaryBtn(tr("dl.winBtn"), `EXE · NSIS · ${formatMB(A.winExe.size)} · v${v}`, A.winExe.url, { exe: true }),
+                [
+                    altLink(`MSI · ${formatMB(A.winMsi.size)}`, { msi: true }),
+                    altLink(tr("dl.altSs"), { ss: true }),
+                    altLink(tr("dl.altAll"), { href: RELEASES_URL }),
+                ].join(""),
+                "SmartScreen peut afficher un avertissement — voir « Informations complémentaires »."),
+            card("Linux", "AppImage · deb · rpm",
+                primaryBtn("AppImage", `Linux · ${formatMB(A.linuxAppImage.size)} · v${v}`, A.linuxAppImage.url),
+                [
+                    altLink(`.deb · ${formatMB(A.linuxDeb.size)}`, { href: A.linuxDeb.url }),
+                    altLink(`.rpm · ${formatMB(A.linuxRpm.size)}`, { href: A.linuxRpm.url }),
+                    altLink(tr("dl.altAll"), { href: RELEASES_URL }),
+                ].join(""),
+                "AppImage : <code>chmod +x</code> avant de lancer."),
+            card("macOS", "Bientôt disponible",
+                primaryBtn(tr("dl.macBtn"), "GitHub · MIT", RELEASES_URL),
+                [
+                    altLink(tr("dl.source") || "Source", { href: REPO_URL }),
+                    altLink(tr("dl.altAll"), { href: RELEASES_URL }),
+                ].join(""),
+                "Pas encore de build officiel macOS — contribuez ou surveillez les releases."),
+        ].join("");
+
+        grid.querySelectorAll("[data-dl-exe]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+                triggerBrowserDownload(releaseState.assets.winExe.url);
+                openWindowsModal("exe");
+            });
+        });
+        grid.querySelectorAll("[data-dl-msi]").forEach((btn) => {
+            btn.addEventListener("click", () => openWindowsModal("msi"));
+        });
+        grid.querySelectorAll("[data-dl-ss]").forEach((btn) => {
+            btn.addEventListener("click", () => openWindowsModal("info"));
+        });
+    }
+
+    // ==================== 4-Card Full-Width Zero-Tech Switcher ====================
+    function initZeroTechTabs() {
+        const cards = document.querySelectorAll("[data-tab-target]");
+        const panels = document.querySelectorAll("[data-tab-panel]");
+        if (!cards.length) return;
+
+        function activateTab(id) {
+            cards.forEach((c) => {
+                const active = c.dataset.tabTarget === id;
+                c.classList.toggle("active", active);
+                c.setAttribute("aria-selected", String(active));
+            });
+            panels.forEach((p) => {
+                p.classList.toggle("active", p.dataset.tabPanel === id);
+            });
+        }
+
+        cards.forEach((card) => {
+            card.addEventListener("click", () => activateTab(card.dataset.tabTarget));
+        });
+    }
+
+    // ==================== Dark / Light Mode Auto-Detection & Mobile Menu ====================
+    function initThemeAndMenu() {
+        const mq = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)");
+        if (mq && mq.addEventListener) {
+            mq.addEventListener("change", (e) => {
+                let saved = null;
+                try { saved = localStorage.getItem("auralyne_site_theme"); } catch (_) {}
+                if (saved !== "dark" && saved !== "light") {
+                    document.documentElement.classList.toggle("dark", e.matches);
+                    window.dispatchEvent(new CustomEvent("auralyne-theme-change"));
+                }
+            });
+        }
+
+        const themeBtn = document.getElementById("theme-toggle-btn");
+        if (themeBtn) {
+            themeBtn.addEventListener("click", () => {
+                const isDark = document.documentElement.classList.toggle("dark");
+                try { localStorage.setItem("auralyne_site_theme", isDark ? "dark" : "light"); } catch (_) {}
+                window.dispatchEvent(new CustomEvent("auralyne-theme-change"));
+            });
+        }
+
+        const menuBtn = document.getElementById("mobile-menu-btn");
+        const navLinks = document.getElementById("nav-links");
+        if (menuBtn && navLinks) {
+            menuBtn.addEventListener("click", () => {
+                const open = navLinks.classList.toggle("open");
+                menuBtn.setAttribute("aria-expanded", String(open));
+            });
+            navLinks.querySelectorAll("a").forEach((a) => {
+                a.addEventListener("click", () => navLinks.classList.remove("open"));
+            });
+        }
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+        renderDownloadCard();
+        renderDlHero();
+        renderDlOs();
+        initModal();
+        initZeroTechTabs();
+        initThemeAndMenu();
+        hydrateFromGitHub();
+        window.addEventListener("auralyne-lang-change", renderDownloadCard);
+    });
+})();

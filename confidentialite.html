@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Politique de confidentialité — Auralyne</title>
+    <meta name="description" content="Politique de confidentialité Auralyne : quelles données sont collectées sur le site et l'application, pourquoi, combien de temps, et comment exercer vos droits RGPD.">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+    <meta name="theme-color" content="#ddecd5" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#152114" media="(prefers-color-scheme: dark)">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), interest-cohort=(), browsing-topics=()">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://api.github.com https://api.web3forms.com; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests;">
+    <link rel="canonical" href="https://auralyne.github.io/confidentialite.html">
+    <link rel="icon" type="image/png" href="assets/auralyne-logo.png">
+
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:site_name" content="Auralyne">
+    <meta property="og:title" content="Politique de confidentialité — Auralyne">
+    <meta property="og:description" content="Données collectées, finalités, durées de conservation et droits RGPD — en toute transparence.">
+    <meta property="og:url" content="https://auralyne.github.io/confidentialite.html">
+    <meta property="og:image" content="https://auralyne.github.io/assets/og-cover.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Aperçu de l'application Auralyne — IA locale sur PC">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Politique de confidentialité — Auralyne">
+    <meta name="twitter:description" content="Données collectées, finalités, durées de conservation et droits RGPD.">
+    <meta name="twitter:image" content="https://auralyne.github.io/assets/og-cover.png">
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "Politique de confidentialité — Auralyne",
+      "description": "Données collectées, finalités, durées et droits RGPD.",
+      "url": "https://auralyne.github.io/confidentialite.html",
+      "isPartOf": { "@type": "WebSite", "name": "Auralyne", "url": "https://auralyne.github.io/" },
+      "about": { "@type": "SoftwareApplication", "name": "Auralyne", "applicationCategory": "ProductivityApplication", "operatingSystem": "Windows, Linux", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" } }
+    }
+    </script>
+
+    <link rel="dns-prefetch" href="https://api.github.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem("auralyne_site_theme");
+                var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+                if (saved === "dark" || (saved !== "light" && prefersDark)) {
+                    document.documentElement.classList.add("dark");
+                }
+            } catch (_) {}
+        })();
+    </script>
+</head>
+<body data-page="confidentialite">
+    <!-- Floating Header -->
+    <header class="site-header">
+        <div class="nav-inner">
+            <a href="index.html" class="brand">
+                <img src="assets/auralyne-logo.png" alt="Logo Auralyne" width="28" height="28" decoding="async">
+                <span>Auralyne</span>
+            </a>
+
+            <nav class="nav-links" id="nav-links" aria-label="Navigation principale">
+                <a href="index.html#decouvrir" data-i18n="nav.discover">Découvrir</a>
+                <a href="index.html#simple" data-i18n="nav.simple">Sans technique</a>
+                <a href="index.html#telecharger" data-i18n="nav.download">Télécharger</a>
+                <a href="privacy-google.html" data-i18n="nav.privacy">Google &amp; Confidentialité</a>
+                <a href="contact.html" class="nav-privacy active">Contact</a>
+            </nav>
+
+            <div class="nav-actions">
+                <select id="lang-select" class="lang-select" aria-label="Language">
+                    <option value="fr">FR</option>
+                    <option value="en">EN</option>
+                    <option value="es">ES</option>
+                    <option value="de">DE</option>
+                    <option value="pt">PT</option>
+                    <option value="hi">हिं</option>
+                    <option value="zh">中文</option>
+                    <option value="ja">日本語</option>
+                </select>
+                <button type="button" class="icon-btn" id="theme-toggle-btn" title="Basculer clair / sombre" aria-label="Basculer clair / sombre">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+                </button>
+                <a class="m-btn m-btn-primary" style="height:36px;padding:0 14px;font-size:0.84rem;" href="https://github.com/auralyne/auralyne" target="_blank" rel="noopener noreferrer">
+                    <span>GitHub</span>
+                    <svg class="px-arrow" viewBox="0 0 30 30" fill="none" aria-hidden="true"><path d="M13 5H9V9H13V5Z" fill="currentColor"/><path d="M17 9H13V13H17V9Z" fill="currentColor"/><path d="M21 13H17V17H21V13Z" fill="currentColor"/><path d="M17 17H13V21H17V17Z" fill="currentColor"/><path d="M13 21H9V25H13V21Z" fill="currentColor"/></svg>
+                </a>
+                <button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="Menu" aria-expanded="false">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="privacy-hero">
+            <div class="wrap">
+                <span class="eyebrow" data-i18n="conf.eyebrow">En toute transparence</span>
+                <h1 class="hero-title" style="max-width:22ch;margin-bottom:12px;" data-i18n="conf.title">Politique de confidentialité.</h1>
+                <p class="hero-lead" style="max-width:62ch;" data-i18n="conf.lead">
+                    Ce document décrit quelles données le site auralyne.github.io et l'application Auralyne traitent, pourquoi, combien de temps — et comment exercer vos droits. Dernière mise à jour : décembre 2025.
+                </p>
+            </div>
+        </section>
+
+        <div class="section-band">
+            <div class="wrap" style="max-width:960px;">
+
+                <!-- 1. Responsable -->
+                <section class="editorial-block" id="responsable">
+                    <span class="eyebrow">01</span>
+                    <h2 class="editorial-h2">Responsable du traitement</h2>
+                    <p class="editorial-p">
+                        Le responsable du traitement est <strong>Jorel</strong>, éditeur du site et de l'application Auralyne, joignable à <a href="mailto:contact.auralyne@gmail.com" style="text-decoration:underline;">contact.auralyne@gmail.com</a>.
+                    </p>
+                    <p class="editorial-p" style="color:var(--text-tertiary);font-size:0.94rem;">
+                        Auralyne est un projet open source sans société ni équipe dédiée : le « responsable » est la personne physique qui publie le projet.
+                    </p>
+                </section>
+
+                <!-- 2. Données collectées -->
+                <section class="editorial-block" id="donnees">
+                    <span class="eyebrow">02</span>
+                    <h2 class="editorial-h2">Quelles données sont collectées ?</h2>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Contexte</th>
+                                <th>Données</th>
+                                <th>Où elles vont</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Site — formulaire de contact</strong></td>
+                                <td>Nom, adresse email, sujet, message</td>
+                                <td>Transmis par email à <a href="mailto:contact.auralyne@gmail.com">contact.auralyne@gmail.com</a> via Web3Forms (voir §5)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Site — préférences</strong></td>
+                                <td>Thème clair/sombre (<code>auralyne_site_theme</code>), langue (<code>auralyne_site_lang</code>)</td>
+                                <td>localStorage de votre navigateur uniquement — jamais envoyées</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Site — affichage</strong></td>
+                                <td>Requête anonyme à l'API GitHub publique (version, nombre d'étoiles)</td>
+                                <td>Aucune donnée personnelle envoyée — simple lecture publique</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Site — polices d'écriture</strong></td>
+                                <td>Adresse IP (technique, inhérente au chargement de Google Fonts)</td>
+                                <td>Google Fonts (voir §5)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Hébergement (GitHub Pages)</strong></td>
+                                <td>Journaux serveur : adresse IP, agent utilisateur, pages consultées, horodatage</td>
+                                <td>GitHub / Microsoft (voir §5) — conservation ~90 jours</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Application Auralyne</strong></td>
+                                <td>Conversations, fichiers, connecteurs Google — <strong>uniquement sur votre PC</strong></td>
+                                <td>Aucun serveur Auralyne : voir <a href="privacy-google.html" style="text-decoration:underline;">la page dédiée</a> et <a href="https://github.com/auralyne/auralyne/blob/main/PRIVACY.md" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">PRIVACY.md</a></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+
+                <!-- 3. Finalités -->
+                <section class="editorial-block" id="finalites">
+                    <span class="eyebrow">03</span>
+                    <h2 class="editorial-h2">Finalités et bases légales</h2>
+                    <div class="mini-grid">
+                        <div class="mini-item">
+                            <strong>Répondre à vos messages</strong>
+                            <span>Base : exécution de votre demande / intérêt légitime à gérer le contact.</span>
+                        </div>
+                        <div class="mini-item">
+                            <strong>Faire fonctionner le site</strong>
+                            <span>Base : intérêt légitime — affichage de la version, mémorisation de vos préférences d'affichage.</span>
+                        </div>
+                        <div class="mini-item">
+                            <strong>Assurer la sécurité</strong>
+                            <span>Base : intérêt légitime — journaux techniques de l'hébergeur (anti-abus, disponibilité).</span>
+                        </div>
+                        <div class="mini-item">
+                            <strong>Respecter nos obligations légales</strong>
+                            <span>Base : obligation légale — conservation comptable ou réponse aux autorités si requis.</span>
+                        </div>
+                    </div>
+                    <p class="editorial-p" style="margin-top:16px;">
+                        <strong>Aucune donnée n'est vendue, louée ou utilisée à des fins publicitaires.</strong> Il n'y a ni profilage, ni publicité ciblée, ni revente de données.
+                    </p>
+                </section>
+
+                <!-- 4. Durées -->
+                <section class="editorial-block" id="durees">
+                    <span class="eyebrow">04</span>
+                    <h2 class="editorial-h2">Durées de conservation</h2>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Donnée</th>
+                                <th>Durée</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Emails de contact</td>
+                                <td>Le temps de traiter votre demande, puis <strong>1 an maximum</strong> (sauf obligation légale)</td>
+                            </tr>
+                            <tr>
+                                <td>Journaux serveur GitHub Pages</td>
+                                <td>~90 jours (durée fixée par GitHub)</td>
+                            </tr>
+                            <tr>
+                                <td>Préférences localStorage</td>
+                                <td>Jusqu'à ce que vous les effaciez ou réinitialisiez votre navigateur</td>
+                            </tr>
+                            <tr>
+                                <td>Données de l'application</td>
+                                <td>Chez vous, sur votre appareil — suppression à votre main, aucun serveur ne les conserve</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+
+                <!-- 5. Tiers -->
+                <section class="editorial-block" id="tiers">
+                    <span class="eyebrow eyebrow--green">05</span>
+                    <h2 class="editorial-h2">Services tiers et transferts hors UE</h2>
+                    <p class="editorial-p">
+                        Le site est statique et minimaliste. Seuls ces services interviennent, chacun avec un rôle précis :
+                    </p>
+                    <div class="grid-3">
+                        <div class="m-card">
+                            <h3>GitHub Pages</h3>
+                            <p>Hébergement du site (GitHub, Inc., filiale de Microsoft, USA). Journaux techniques ~90 jours. Transfert encadré par les clauses contractuelles types (CCT) de Microsoft.</p>
+                        </div>
+                        <div class="m-card">
+                            <h3>Web3Forms</h3>
+                            <p>Transmission du formulaire de contact par email uniquement si vous l'utilisez. Aucune conservation côté site.</p>
+                        </div>
+                        <div class="m-card">
+                            <h3>Google Fonts</h3>
+                            <p>Polices typographiques chargées depuis les serveurs Google lors de l'affichage des pages (reçoit votre IP, comme tout chargement web).</p>
+                        </div>
+                    </div>
+                    <div class="callout-warn">
+                        <strong>Transferts hors Union européenne :</strong> GitHub/Microsoft et Web3Forms sont basés aux États-Unis. Ces transferts sont encadrés par les clauses contractuelles types adoptées par la Commission européenne (décision 2021/914). Vous pouvez nous interroger à ce sujet à <a href="mailto:contact.auralyne@gmail.com" style="text-decoration:underline;">contact.auralyne@gmail.com</a>.
+                    </div>
+                </section>
+
+                <!-- 6. Droits -->
+                <section class="editorial-block" id="droits">
+                    <span class="eyebrow eyebrow--green">06</span>
+                    <h2 class="editorial-h2">Vos droits (RGPD)</h2>
+                    <p class="editorial-p">
+                        Conformément au RGPD, vous disposez des droits suivants :
+                    </p>
+                    <div class="mini-grid">
+                        <div class="mini-item">
+                            <strong>Accès &amp; portabilité</strong>
+                            <span>Obtenir une copie des données vous concernant.</span>
+                        </div>
+                        <div class="mini-item">
+                            <strong>Rectification</strong>
+                            <span>Corriger des données inexactes.</span>
+                        </div>
+                        <div class="mini-item">
+                            <strong>Effacement</strong>
+                            <span>Demander la suppression de vos données (« droit à l'oubli »).</span>
+                        </div>
+                        <div class="mini-item">
+                            <strong>Opposition &amp; retrait</strong>
+                            <span>Vous opposer à un traitement ou retirer votre accord à tout moment.</span>
+                        </div>
+                    </div>
+                    <p class="editorial-p" style="margin-top:16px;">
+                        Pour les exercer : écrivez à <a href="mailto:contact.auralyne@gmail.com" style="text-decoration:underline;">contact.auralyne@gmail.com</a> en précisant votre demande — réponse sous <strong>1 mois</strong> (prolongeable de 2 mois pour les demandes complexes, avec information). Vous pouvez aussi effacer les données locales du site vous-même via les paramètres de votre navigateur (voir <a href="cookies.html" style="text-decoration:underline;">cookies &amp; stockage local</a>).
+                    </p>
+                    <p class="editorial-p" style="color:var(--text-tertiary);font-size:0.94rem;">
+                        Si vous estimez que vos droits ne sont pas respectés, vous pouvez introduire une réclamation auprès de la <strong>CNIL</strong> : <a href="https://www.cnil.fr/fr/plaintes" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">cnil.fr/plaintes</a> ou par courrier au 3 Place de Fontenoy, 75007 Paris.
+                    </p>
+                </section>
+
+                <!-- 7. Sécurité -->
+                <section class="editorial-block" id="securite">
+                    <span class="eyebrow">07</span>
+                    <h2 class="editorial-h2">Sécurité</h2>
+                    <div class="mini-grid">
+                        <div class="mini-item">
+                            <strong>HTTPS partout</strong>
+                            <span>Le site et l'application ne chargent que des ressources chiffrées (CSP restrictive incluse).</span>
+                        </div>
+                        <div class="mini-item">
+                            <strong>Zéro traceur</strong>
+                            <span>Aucun cookie publicitaire, aucun analytics, aucune revente de données.</span>
+                        </div>
+                        <div class="mini-item">
+                            <strong>Données locales</strong>
+                            <span>Les données de l'application restent sur votre appareil — leur sécurité dépend de votre système (nous recommandons un disque chiffré pour les usages sensibles).</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 8. Contact -->
+                <section class="editorial-block" id="contact">
+                    <span class="eyebrow eyebrow--green">08</span>
+                    <h2 class="editorial-h2">Contact &amp; mises à jour</h2>
+                    <p class="editorial-p">
+                        Toute question sur cette politique : <a href="mailto:contact.auralyne@gmail.com" style="text-decoration:underline;">contact.auralyne@gmail.com</a> ou via la <a href="contact.html" style="text-decoration:underline;">page contact</a>.
+                    </p>
+                    <p class="editorial-p" style="color:var(--text-tertiary);font-size:0.94rem;">
+                        Cette politique peut être mise à jour pour refléter l'évolution du site ou de la loi — la date de dernière mise à jour figure en haut de page. Pour les données traitées par l'application Auralyne elle-même (Gmail, Drive, tokens), consultez la <a href="privacy-google.html" style="text-decoration:underline;">page Google &amp; Confidentialité</a>.
+                    </p>
+                    <div class="download-actions" style="margin-top:20px;">
+                        <a class="m-btn m-btn-primary" href="contact.html">
+                            <span>Nous contacter</span>
+                            <svg class="px-arrow" viewBox="0 0 30 30" fill="none" aria-hidden="true"><path d="M13 5H9V9H13V5Z" fill="currentColor"/><path d="M17 9H13V13H17V9Z" fill="currentColor"/><path d="M21 13H17V17H21V13Z" fill="currentColor"/><path d="M17 17H13V21H17V17Z" fill="currentColor"/><path d="M13 21H9V25H13V21Z" fill="currentColor"/></svg>
+                        </a>
+                        <a class="m-btn m-btn-secondary" href="cookies.html">
+                            <span>Politique cookies</span>
+                        </a>
+                        <a class="m-btn m-btn-secondary" href="mentions-legales.html">
+                            <span>Mentions légales</span>
+                        </a>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>Auralyne</h3>
+                    <ul>
+                        <li><a href="telecharger.html">Télécharger</a></li>
+                        <li><a href="index.html#decouvrir">Philosophie</a></li>
+                        <li><a href="index.html#simple">Zéro technique</a></li>
+                        <li><a href="index.html#connecteurs">Connecteurs MCP</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Confidentialité</h3>
+                    <ul>
+                        <li><a href="privacy-google.html">Données Google &amp; MCP</a></li>
+                        <li><a href="confidentialite.html">Politique de confidentialité</a></li>
+                        <li><a href="cookies.html">Cookies</a></li>
+                        <li><a href="mentions-legales.html">Mentions légales</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Open Source</h3>
+                    <ul>
+                        <li><a href="https://github.com/auralyne/auralyne" target="_blank" rel="noopener noreferrer">Dépôt GitHub</a></li>
+                        <li><a href="https://github.com/auralyne/auralyne/releases/" target="_blank" rel="noopener noreferrer">Releases</a></li>
+                        <li><a href="https://github.com/auralyne/auralyne/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">Politique de sécurité</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="wrap footer-bottom-inner">
+                <span>Auralyne · Local AI. Real hardware. Your ideas. (Créé par Jorel · Licence MIT)</span>
+                <span><span data-gh-version>v0.1.35</span> · <span data-gh-stars>3</span> ★ sur GitHub</span>
+            </div>
+        </div>
+
+        <div class="mistral-spectrum" aria-hidden="true">
+            <div class="spectrum-band spectrum-band--1"></div>
+            <div class="spectrum-band spectrum-band--2"></div>
+            <div class="spectrum-band spectrum-band--3">
+                <svg class="spectrum-pixel-sprout" width="44" height="40" viewBox="0 0 44 40" fill="none">
+                    <rect x="18" y="16" width="8" height="24" fill="#101013"/>
+                    <rect x="4" y="12" width="14" height="8" fill="#101013"/>
+                    <rect x="26" y="4" width="14" height="8" fill="#101013"/>
+                    <rect x="22" y="12" width="8" height="6" fill="#101013"/>
+                </svg>
+            </div>
+            <div class="spectrum-band spectrum-band--4"></div>
+        </div>
+    </footer>
+
+    <script defer src="i18n.js"></script>
+    <script defer src="app.js"></script>
+</body>
+</html>

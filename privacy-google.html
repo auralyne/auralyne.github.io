@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Google &amp; Confidentialité — Auralyne</title>
+    <meta name="description" content="Explication simple et transparente de ce que fait Auralyne avec Gmail, Google Calendar et Google Drive : données lues, jetons chiffrés, stockage local et révocation en 2 clics.">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+    <meta name="theme-color" content="#ddecd5" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#152114" media="(prefers-color-scheme: dark)">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), interest-cohort=(), browsing-topics=()">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://api.github.com; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests;">
+    <link rel="canonical" href="https://auralyne.github.io/privacy-google.html">
+    <link rel="icon" type="image/png" href="assets/auralyne-logo.png">
+
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:site_name" content="Auralyne">
+    <meta property="og:title" content="Google & Confidentialité — Auralyne">
+    <meta property="og:description" content="Comment Auralyne protège vos données Gmail, Calendar et Drive : explication claire, honnête et vérifiable.">
+    <meta property="og:url" content="https://auralyne.github.io/privacy-google.html">
+    <meta property="og:image" content="https://auralyne.github.io/assets/og-cover.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Aperçu de l'application Auralyne — IA locale sur PC">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Google & Confidentialité — Auralyne">
+    <meta name="twitter:description" content="Données consultées, jetons chiffrés sur votre PC, zéro serveur intermédiaire et révocation immédiate.">
+    <meta name="twitter:image" content="https://auralyne.github.io/assets/og-cover.png">
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "Google & Confidentialité — Auralyne",
+      "description": "Comment Auralyne protège vos données Gmail, Calendar et Drive : explication claire, honnête et vérifiable.",
+      "url": "https://auralyne.github.io/privacy-google.html",
+      "isPartOf": { "@type": "WebSite", "name": "Auralyne", "url": "https://auralyne.github.io/" },
+      "about": { "@type": "SoftwareApplication", "name": "Auralyne", "applicationCategory": "ProductivityApplication" }
+    }
+    </script>
+
+    <link rel="dns-prefetch" href="https://api.github.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem("auralyne_site_theme");
+                var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+                if (saved === "dark" || (saved !== "light" && prefersDark)) {
+                    document.documentElement.classList.add("dark");
+                }
+            } catch (_) {}
+        })();
+    </script>
+</head>
+<body data-page="privacy">
+    <!-- Floating Header -->
+    <header class="site-header">
+        <div class="nav-inner">
+            <a href="index.html" class="brand">
+                <img src="assets/auralyne-logo.png" alt="Logo Auralyne" width="28" height="28" decoding="async">
+                <span>Auralyne</span>
+            </a>
+
+            <nav class="nav-links" id="nav-links" aria-label="Navigation principale">
+                <a href="index.html#decouvrir" data-i18n="nav.discover">Découvrir</a>
+                <a href="index.html#simple" data-i18n="nav.simple">Sans technique</a>
+                <a href="index.html#telecharger" data-i18n="nav.download">Télécharger</a>
+                <a href="privacy-google.html" class="nav-privacy active" data-i18n="nav.privacy">Google &amp; Confidentialité</a>
+            </nav>
+
+            <div class="nav-actions">
+                <select id="lang-select" class="lang-select" aria-label="Language">
+                    <option value="fr">FR</option>
+                    <option value="en">EN</option>
+                    <option value="es">ES</option>
+                    <option value="de">DE</option>
+                    <option value="pt">PT</option>
+                    <option value="hi">हिं</option>
+                    <option value="zh">中文</option>
+                    <option value="ja">日本語</option>
+                </select>
+                <button type="button" class="icon-btn" id="theme-toggle-btn" title="Basculer clair / sombre" aria-label="Basculer clair / sombre">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+                </button>
+                <a class="m-btn m-btn-primary" style="height:36px;padding:0 14px;font-size:0.84rem;" href="https://github.com/auralyne/auralyne" target="_blank" rel="noopener noreferrer">
+                    <span>GitHub</span>
+                    <svg class="px-arrow" viewBox="0 0 30 30" fill="none" aria-hidden="true"><path d="M13 5H9V9H13V5Z" fill="currentColor"/><path d="M17 9H13V13H17V9Z" fill="currentColor"/><path d="M21 13H17V17H21V13Z" fill="currentColor"/><path d="M17 17H13V21H17V17Z" fill="currentColor"/><path d="M13 21H9V25H13V21Z" fill="currentColor"/></svg>
+                </a>
+                <button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="Menu" aria-expanded="false">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Simple Hero + 3-Card Summary -->
+        <section class="privacy-hero">
+            <div class="wrap">
+                <span class="eyebrow" data-i18n="priv.eyebrow">En toute transparence</span>
+                <h1 class="hero-title" style="max-width:20ch;margin-bottom:12px;" data-i18n-html="priv.title">Vos données Google,<br>expliquées simplement.</h1>
+                <p class="hero-lead" style="max-width:60ch;margin-bottom:6px;" data-i18n="priv.lead">
+                    Auralyne peut se connecter à Gmail, Google Agenda et Google Drive. Voici exactement ce qui se passe — sans jargon ni promesse inventée.
+                </p>
+
+                <div class="priv-tldr">
+                    <div class="priv-tldr-card">
+                        <strong data-i18n="priv.s1">Stockage local</strong>
+                        <span data-i18n="priv.s1d">Vos chats et fichiers restent sur votre PC.</span>
+                    </div>
+                    <div class="priv-tldr-card">
+                        <strong data-i18n="priv.s2">Tokens chiffrés</strong>
+                        <span data-i18n="priv.s2d">Protégés par le coffre-fort de Windows, macOS ou Linux.</span>
+                    </div>
+                    <div class="priv-tldr-card">
+                        <strong data-i18n="priv.s3">Zéro serveur Auralyne</strong>
+                        <span data-i18n="priv.s3d">Votre PC parle directement à Google en HTTPS.</span>
+                    </div>
+                </div>
+
+                <div class="privacy-toc">
+                    <a href="#donnees" data-i18n="priv.t1">1. Données lues</a>
+                    <a href="#tokens" data-i18n="priv.t2">2. Sécurité</a>
+                    <a href="#local" data-i18n="priv.t3">3. Sur votre PC</a>
+                    <a href="#tiers" data-i18n="priv.t4">4. Services tiers</a>
+                    <a href="#revoquer" data-i18n="priv.t5">5. Révoquer</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Clean Single-Column Content -->
+        <div class="section-band">
+            <div class="wrap" style="max-width:960px;">
+
+                <!-- 1. Données consultées -->
+                <section class="editorial-block" id="donnees">
+                    <span class="eyebrow">01</span>
+                    <h2 class="editorial-h2">Quelles données Google sont consultées ?</h2>
+                    <p class="editorial-p">
+                        Rien n'est connecté tant que vous n'activez pas le service. Auralyne lit uniquement ce que vous lui demandez, et <strong>vous demande confirmation avant d'envoyer un e-mail, créer un événement ou supprimer un élément</strong>.
+                    </p>
+
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Service</th>
+                                <th>Ce qu'Auralyne peut faire</th>
+                                <th>Ce qu'elle ne fait jamais</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Gmail</strong></td>
+                                <td>Chercher/lire des e-mails, préparer des brouillons, gérer des libellés et envoyer avec votre accord.</td>
+                                <td>Aspirer votre boîte mail en arrière-plan ou envoyer sans demander.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Google Agenda</strong></td>
+                                <td>Voir vos agendas, vérifier vos créneaux libres et créer/modifier des rendez-vous.</td>
+                                <td>Changer votre planning tout seul sans confirmation.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Google Drive</strong></td>
+                                <td>Rechercher et lire vos fichiers et documents Drive à la demande.</td>
+                                <td>Copier votre Drive entier sur un serveur externe.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <details class="tech-details">
+                        <summary>Voir les détails techniques (scopes OAuth &amp; endpoints officiels)</summary>
+                        <p>
+                            Gmail (<code>gmailmcp.googleapis.com/mcp/v1</code>) : <code>gmail.modify</code> (<code>gmail.settings.basic</code> désactivé).<br>
+                            Calendar (<code>calendarmcp.googleapis.com/mcp/v1</code>) : <code>calendar.calendarlist.readonly</code>, <code>calendar.events.freebusy</code>, <code>calendar.events</code>.<br>
+                            Drive (<code>drivemcp.googleapis.com/mcp/v1</code>) : <code>drive</code>.<br>
+                            Code source : <code>src-tauri/src/mcp/oauth.rs</code> et <code>src-tauri/src/mcp/runtime.rs</code> (garde <code>is_sensitive_mcp_tool</code>).
+                        </p>
+                    </details>
+                </section>
+
+                <!-- 2. Tokens -->
+                <section class="editorial-block" id="tokens">
+                    <span class="eyebrow">02</span>
+                    <h2 class="editorial-h2">Comment vos accès (tokens) sont-ils protégés ?</h2>
+                    <div class="mini-grid">
+                        <div class="mini-item">
+                            <strong>Chiffrés sur votre disque</strong>
+                            <span>Vos jetons Google ne sont jamais enregistrés en clair : ils sont chiffrés en <strong>AES-256-GCM</strong>.</span>
+                        </div>
+                        <div class="mini-item">
+                            <strong>Clé dans le coffre-fort de votre OS</strong>
+                            <span>La clé est rangée dans Windows Credential Manager, macOS Keychain ou Linux Secret Service.</span>
+                        </div>
+                        <div class="mini-item">
+                            <strong>Invisibles pour l'IA</strong>
+                            <span>Le modèle de langage ne voit jamais vos jetons ni vos mots de passe.</span>
+                        </div>
+                        <div class="mini-item">
+                            <strong>Connexion directe OAuth 2.1 + PKCE</strong>
+                            <span>Vous vous connectez sur la page officielle Google dans votre navigateur.</span>
+                        </div>
+                    </div>
+
+                    <details class="tech-details">
+                        <summary>Voir les détails techniques (stockage &amp; fallback)</summary>
+                        <p>
+                            Fichier local scellé <code>enc:v1:</code> : <code>mcp_oauth.json</code> (implémenté dans <code>src-tauri/src/secrets.rs</code>). Si aucun coffre-fort OS n'est disponible (ex. Linux sans service de secrets), la clé maître utilise en repli un fichier local <code>.masterkey</code> (droits <code>0600</code> sous Unix).
+                        </p>
+                    </details>
+                </section>
+
+                <!-- 3. Stockage local -->
+                <section class="editorial-block" id="local">
+                    <span class="eyebrow">03</span>
+                    <h2 class="editorial-h2">Les données restent-elles sur votre appareil ?</h2>
+                    <p class="editorial-p">
+                        <strong>Oui.</strong> Vos conversations, résumés, projets et fichiers extraits sont stockés uniquement sur votre PC (base locale SQLite). Quand Auralyne résume un e-mail ou un document Drive, l'analyse est faite par l'IA <strong>directement sur votre processeur ou carte graphique</strong> — jamais sur un serveur cloud Auralyne.
+                    </p>
+                    <p class="editorial-p" style="color:var(--text-tertiary);font-size:0.94rem;">
+                        Vos e-mails, fichiers Drive et rendez-vous d'origine restent bien entendu hébergés chez Google, et ne sont lus qu'au moment où vous posez une question.
+                    </p>
+                </section>
+
+                <!-- 4. Services tiers -->
+                <section class="editorial-block" id="tiers">
+                    <span class="eyebrow eyebrow--green">04</span>
+                    <h2 class="editorial-h2">Des données partent-elles vers des services tiers ?</h2>
+                    <p class="editorial-p">
+                        <strong>Auralyne n'a aucun serveur intermédiaire</strong>, aucun compte utilisateur, aucune télémétrie et aucun suivi publicitaire. Les seules connexions internet possibles sont :
+                    </p>
+                    <div class="grid-3">
+                        <div class="m-card">
+                            <h3>Google</h3>
+                            <p>Uniquement si vous activez Gmail, Agenda ou Drive : échange HTTPS direct entre votre PC et Google.</p>
+                        </div>
+                        <div class="m-card">
+                            <h3>GitHub &amp; Hugging Face</h3>
+                            <p>Pour télécharger l'app, le moteur IA ou un modèle choisi par vous (aucune donnée personnelle envoyée).</p>
+                        </div>
+                        <div class="m-card">
+                            <h3>Autres outils optionnels</h3>
+                            <p>Recherche web (DuckDuckGo) ou autres connecteurs que vous choisissez d'activer (Notion, GitHub, Canva…).</p>
+                        </div>
+                    </div>
+
+                    <div class="callout-warn">
+                        <strong>À savoir :</strong> si vous configurez volontairement une API d'IA externe (compatible OpenAI, etc.) au lieu d'un modèle local, vos messages sont envoyés à ce fournisseur selon ses propres règles. Par défaut, tout reste sur votre PC.
+                    </div>
+                </section>
+
+                <!-- 5. Révoquer -->
+                <section class="editorial-block" id="revoquer">
+                    <span class="eyebrow eyebrow--green">05</span>
+                    <h2 class="editorial-h2">Comment retirer l'accès à tout moment ?</h2>
+                    <div class="mini-grid">
+                        <div class="mini-item">
+                            <strong>Depuis votre compte Google</strong>
+                            <span>Ouvrez <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">myaccount.google.com/permissions</a>, choisissez <strong>Auralyne</strong> puis cliquez sur <strong>Supprimer tous les accès</strong>.</span>
+                        </div>
+                        <div class="mini-item">
+                            <strong>Depuis Auralyne</strong>
+                            <span>Désinstallez simplement le connecteur dans <strong>Extensions</strong> : les jetons chiffrés locaux sont immédiatement supprimés de votre PC.</span>
+                        </div>
+                    </div>
+
+                    <div class="download-actions" style="margin-top:20px;">
+                        <a class="m-btn m-btn-primary" href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer">
+                            <span data-i18n="priv.manage">Gérer mes accès Google</span>
+                            <svg class="px-arrow" viewBox="0 0 30 30" fill="none" aria-hidden="true"><path d="M13 5H9V9H13V5Z" fill="currentColor"/><path d="M17 9H13V13H17V9Z" fill="currentColor"/><path d="M21 13H17V17H21V13Z" fill="currentColor"/><path d="M17 17H13V21H17V17Z" fill="currentColor"/><path d="M13 21H9V25H13V21Z" fill="currentColor"/></svg>
+                        </a>
+                        <a class="m-btn m-btn-secondary" href="https://github.com/auralyne/auralyne/blob/main/PRIVACY.md" target="_blank" rel="noopener noreferrer">
+                            <span>PRIVACY.md</span>
+                        </a>
+                        <a class="m-btn m-btn-secondary" href="index.html">
+                            <span data-i18n="priv.back">Retour à l'accueil</span>
+                        </a>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3 data-i18n="ft.col1">Auralyne</h3>
+                    <ul>
+                        <li><a href="index.html" data-i18n="priv.back">Retour à l'accueil</a></li>
+                        <li><a href="index.html#telecharger" data-i18n="nav.download">Télécharger</a></li>
+                        <li><a href="index.html#simple" data-i18n="nav.simple">Sans technique</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3 data-i18n="ft.col2">Confidentialité</h3>
+                    <ul>
+                        <li><a href="#donnees" data-i18n="priv.t1">1. Données lues</a></li>
+                        <li><a href="#tokens" data-i18n="priv.t2">2. Sécurité</a></li>
+                        <li><a href="#revoquer" data-i18n="priv.t5">5. Révoquer</a></li>
+                        <li><a href="confidentialite.html">Politique de confidentialité</a></li>
+                        <li><a href="cookies.html">Cookies</a></li>
+                        <li><a href="mentions-legales.html">Mentions légales</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3 data-i18n="ft.col3">Open Source</h3>
+                    <ul>
+                        <li><a href="https://github.com/auralyne/auralyne" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+                        <li><a href="https://github.com/auralyne/auralyne/blob/main/PRIVACY.md" target="_blank" rel="noopener noreferrer">PRIVACY.md</a></li>
+                        <li><a href="https://github.com/auralyne/auralyne/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">SECURITY.md</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="wrap footer-bottom-inner">
+                <span data-i18n="ft.note">Auralyne · IA locale, matériels réels, vos idées. (Créé par Jorel · Licence MIT)</span>
+                <a href="index.html" style="text-decoration:underline;" data-i18n="priv.back">Retour à l'accueil</a>
+            </div>
+        </div>
+
+        <div class="mistral-spectrum" aria-hidden="true">
+            <div class="spectrum-band spectrum-band--1"></div>
+            <div class="spectrum-band spectrum-band--2"></div>
+            <div class="spectrum-band spectrum-band--3">
+                <svg class="spectrum-pixel-sprout" width="44" height="40" viewBox="0 0 44 40" fill="none">
+                    <rect x="18" y="16" width="8" height="24" fill="#101013"/>
+                    <rect x="4" y="12" width="14" height="8" fill="#101013"/>
+                    <rect x="26" y="4" width="14" height="8" fill="#101013"/>
+                    <rect x="22" y="12" width="8" height="6" fill="#101013"/>
+                </svg>
+            </div>
+            <div class="spectrum-band spectrum-band--4"></div>
+        </div>
+    </footer>
+
+    <script defer src="i18n.js"></script>
+    <script defer src="app.js"></script>
+</body>
+</html>
