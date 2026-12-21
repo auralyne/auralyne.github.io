@@ -39,8 +39,8 @@
                 size: 22818921
             },
             winArmExe: {
-                name: "Auralyne-Setup-arm64.exe",
-                url: "https://github.com/auralyne/auralyne/releases/latest/download/Auralyne-Setup-arm64.exe",
+                name: "Auralyne-arm64-portable.zip",
+                url: "https://github.com/auralyne/auralyne/releases/latest/download/Auralyne-arm64-portable.zip",
                 size: 0
             },
             linuxArm64AppImage: {
@@ -358,7 +358,9 @@
                     const findAsset = (pred) => assets.find((a) => a && typeof a.name === "string" && isSafeGithubAssetUrl(a.browser_download_url) && pred(a));
                     const isArm = (a) => /arm64|aarch64/i.test(a.name);
                     const winExe = findAsset((a) => a.name === "Auralyne-Setup.exe") || findAsset((a) => a.name.endsWith(".exe") && !isArm(a));
-                    const winArmExe = findAsset((a) => a.name === "Auralyne-Setup-arm64.exe") || findAsset((a) => a.name.endsWith(".exe") && isArm(a));
+                    const winArmExe = findAsset((a) => a.name === "Auralyne-arm64-portable.zip")
+                        || findAsset((a) => a.name === "Auralyne-Setup-arm64.exe")
+                        || findAsset((a) => (a.name.endsWith(".exe") || a.name.endsWith(".zip")) && isArm(a));
                     const winMsi = findAsset((a) => a.name.endsWith(".msi") && !isArm(a));
                     const appImg = findAsset((a) => a.name === "Auralyne.AppImage") || findAsset((a) => a.name.endsWith(".AppImage") && !isArm(a));
                     const appImgArm = findAsset((a) => a.name === "Auralyne-arm64.AppImage") || findAsset((a) => a.name.endsWith(".AppImage") && isArm(a));
