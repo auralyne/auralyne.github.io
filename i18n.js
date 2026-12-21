@@ -953,13 +953,6 @@
             const saved = localStorage.getItem("auralyne_site_lang");
             if (saved && SUPPORTED.includes(saved)) return saved;
         } catch (_) {}
-        const langs = Array.isArray(navigator.languages) && navigator.languages.length
-            ? navigator.languages
-            : [navigator.language || "en"];
-        for (const l of langs) {
-            const code = String(l).toLowerCase().slice(0, 2);
-            if (SUPPORTED.includes(code)) return code;
-        }
         return "en";
     }
 
