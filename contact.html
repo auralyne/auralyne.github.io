@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Contact — Auralyne</title>
-    <meta name="description" content="Contacter l'équipe Auralyne : question, bug, partenariat ou exercice de vos droits RGPD. Réponse par email ou via GitHub.">
+    <meta name="description" content="Contact the Auralyne team: questions, bugs, partnerships or GDPR requests. Reply by email or via GitHub.">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
     <meta name="theme-color" content="#ddecd5" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#152114" media="(prefers-color-scheme: dark)">
@@ -16,15 +16,15 @@
     <link rel="icon" type="image/png" href="assets/auralyne-logo.png">
 
     <meta property="og:type" content="website">
-    <meta property="og:locale" content="fr_FR">
+    <meta property="og:locale" content="en_US">
     <meta property="og:site_name" content="Auralyne">
     <meta property="og:title" content="Contact — Auralyne">
-    <meta property="og:description" content="Question, bug ou demande RGPD ? Contactez Auralyne.">
+    <meta property="og:description" content="Question, bug or GDPR request? Contact Auralyne.">
     <meta property="og:url" content="https://auralyne.github.io/contact.html">
     <meta property="og:image" content="https://auralyne.github.io/assets/og-cover.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Aperçu de l'application Auralyne — IA locale sur PC">
+    <meta property="og:image:alt" content="Auralyne app preview — local AI on PC">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Contact — Auralyne">
     <meta name="twitter:description" content="Question, bug ou demande RGPD ? Contactez Auralyne.">
@@ -60,7 +60,7 @@
         })();
     </script>
 </head>
-<body data-page="contact">
+<body data-page="contact" data-i18n-title="off">
     <!-- Floating Header -->
     <header class="site-header">
         <div class="nav-inner">
@@ -69,11 +69,11 @@
                 <span>Auralyne</span>
             </a>
 
-            <nav class="nav-links" id="nav-links" aria-label="Navigation principale">
-                <a href="index.html#decouvrir" data-i18n="nav.discover">Découvrir</a>
-                <a href="index.html#simple" data-i18n="nav.simple">Sans technique</a>
-                <a href="index.html#telecharger" data-i18n="nav.download">Télécharger</a>
-                <a href="privacy-google.html" data-i18n="nav.privacy">Google &amp; Confidentialité</a>
+            <nav class="nav-links" id="nav-links" aria-label="Main navigation">
+                <a href="index.html#decouvrir" data-i18n="nav.discover">Explore</a>
+                <a href="index.html#simple" data-i18n="nav.simple">Zero setup</a>
+                <a href="index.html#download" data-i18n="nav.download">Download</a>
+                <a href="google-privacy.html" data-i18n="nav.privacy">Google & Privacy</a>
                 <a href="contact.html" class="nav-privacy active">Contact</a>
             </nav>
 
@@ -88,7 +88,7 @@
                     <option value="zh">中文</option>
                     <option value="ja">日本語</option>
                 </select>
-                <button type="button" class="icon-btn" id="theme-toggle-btn" title="Basculer clair / sombre" aria-label="Basculer clair / sombre">
+                <button type="button" class="icon-btn" id="theme-toggle-btn" title="Toggle light / dark" aria-label="Toggle light / dark">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
                 </button>
                 <a class="m-btn m-btn-primary" style="height:36px;padding:0 14px;font-size:0.84rem;" href="https://github.com/auralyne/auralyne" target="_blank" rel="noopener noreferrer">
@@ -106,10 +106,8 @@
         <section class="privacy-hero">
             <div class="wrap">
                 <span class="eyebrow" data-i18n="ct.eyebrow">Contact</span>
-                <h1 class="hero-title" style="max-width:22ch;margin-bottom:12px;" data-i18n="ct.title">Parlons-en.</h1>
-                <p class="hero-lead" style="max-width:62ch;" data-i18n="ct.lead">
-                    Une question, un bug, une idée de fonctionnalité ou une demande relative à vos données ? Écrivez-nous — on lit tout.
-                </p>
+                <h1 class="hero-title" style="max-width:22ch;margin-bottom:12px;" data-i18n="ct.title">Let's talk.</h1>
+                <p class="hero-lead" style="max-width:62ch;" data-i18n="ct.lead">A question, a bug, a feature idea or a data request? Write to us — we read everything.</p>
             </div>
         </section>
 
@@ -117,41 +115,37 @@
             <div class="wrap" style="max-width:960px;">
 
                 <section class="editorial-block">
-                    <span class="eyebrow" data-i18n="ct.eyebrow">Écrivez-nous</span>
-                    <h2 class="editorial-h2" data-i18n="ct.formTitle">Envoyez un message</h2>
-                    <p class="editorial-p" data-i18n-html="ct.formIntro">
-                        Ce formulaire transite par <strong>Web3Forms</strong> (service gratuit) qui le transmet directement à notre adresse email — il n'est ni stocké sur le site ni utilisé à d'autres fins. Voir la <a href="confidentialite.html" style="text-decoration:underline;">politique de confidentialité</a>.
-                    </p>
+                    <span class="eyebrow" data-i18n="ct.eyebrow">Contact</span>
+                    <h2 class="editorial-h2" data-i18n="ct.formTitle">Send a message</h2>
+                    <p class="editorial-p" data-i18n-html="ct.formIntro">This form goes through <strong>Web3Forms</strong> (free service) which forwards it straight to our email address — it is neither stored on the site nor used for anything else. See the <a href="privacy.html" style="text-decoration:underline;">privacy policy</a>.</p>
 
                     <form id="contact-form" class="contact-form" novalidate>
                         <div class="contact-grid">
                             <label class="contact-field">
-                                <span data-i18n="ct.name">Nom</span>
-                                <input type="text" name="name" required maxlength="120" autocomplete="name" data-i18n-ph="ct.phName" placeholder="Votre nom">
+                                <span data-i18n="ct.name">Name</span>
+                                <input type="text" name="name" required maxlength="120" autocomplete="name" data-i18n-ph="ct.phName" placeholder="Your name">
                             </label>
                             <label class="contact-field">
                                 <span data-i18n="ct.email">Email</span>
-                                <input type="email" name="email" required maxlength="200" autocomplete="email" data-i18n-ph="ct.phEmail" placeholder="vous@exemple.com">
+                                <input type="email" name="email" required maxlength="200" autocomplete="email" data-i18n-ph="ct.phEmail" placeholder="you@example.com">
                             </label>
                         </div>
                         <label class="contact-field">
-                            <span data-i18n="ct.subject">Sujet</span>
-                            <input type="text" name="subject" required maxlength="160" data-i18n-ph="ct.phSubject" placeholder="Bug, question, partenariat…">
+                            <span data-i18n="ct.subject">Subject</span>
+                            <input type="text" name="subject" required maxlength="160" data-i18n-ph="ct.phSubject" placeholder="Bug, question, partnership…">
                         </label>
                         <label class="contact-field">
                             <span data-i18n="ct.message">Message</span>
-                            <textarea name="message" required rows="7" maxlength="5000" data-i18n-ph="ct.phMessage" placeholder="Décrivez votre demande…"></textarea>
+                            <textarea name="message" required rows="7" maxlength="5000" data-i18n-ph="ct.phMessage" placeholder="Describe your request…"></textarea>
                         </label>
                         <!-- Honeypot anti-spam (invisible pour les humains) -->
                         <input type="checkbox" name="botcheck" class="contact-honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
 
-                        <p class="contact-form-note" id="contact-form-note" data-i18n-html="ct.note">
-                            En envoyant ce formulaire, vous acceptez que vos données soient utilisées uniquement pour vous répondre (voir <a href="confidentialite.html" style="text-decoration:underline;">politique de confidentialité</a>).
-                        </p>
+                        <p class="contact-form-note" id="contact-form-note" data-i18n-html="ct.note">By submitting this form, you agree that your data will be used only to reply to you (see the <a href="privacy.html" style="text-decoration:underline;">privacy policy</a>).</p>
 
                         <div class="download-actions">
                             <button type="submit" class="m-btn m-btn-primary" id="contact-submit">
-                                <span data-i18n="ct.submit">Envoyer le message</span>
+                                <span data-i18n="ct.submit">Send message</span>
                                 <svg class="px-arrow" viewBox="0 0 30 30" fill="none" aria-hidden="true"><path d="M13 5H9V9H13V5Z" fill="currentColor"/><path d="M17 9H13V13H17V9Z" fill="currentColor"/><path d="M21 13H17V17H21V13Z" fill="currentColor"/><path d="M17 17H13V21H17V17Z" fill="currentColor"/><path d="M13 21H9V25H13V21Z" fill="currentColor"/></svg>
                             </button>
                         </div>
@@ -160,20 +154,20 @@
                 </section>
 
                 <section class="editorial-block">
-                    <span class="eyebrow" data-i18n="ct.altTitle">Autres moyens</span>
-                    <h2 class="editorial-h2" data-i18n="ct.altTitle">Par email ou GitHub</h2>
+                    <span class="eyebrow" data-i18n="ct.altTitle">By email or GitHub</span>
+                    <h2 class="editorial-h2" data-i18n="ct.altTitle">By email or GitHub</h2>
                     <div class="mini-grid">
                         <div class="mini-item">
-                            <strong data-i18n="ct.alt1t">Email direct</strong>
-                            <span data-i18n-html="ct.alt1d"><a href="mailto:contact.auralyne@gmail.com" style="text-decoration:underline;">contact.auralyne@gmail.com</a> — pour les demandes urgentes, les questions RGPD ou si le formulaire est indisponible.</span>
+                            <strong data-i18n="ct.alt1t">Direct email</strong>
+                            <span data-i18n-html="ct.alt1d"><a href="mailto:contact.auralyne@gmail.com" style="text-decoration:underline;">contact.auralyne@gmail.com</a> — for urgent requests, GDPR questions or if the form is unavailable.</span>
                         </div>
                         <div class="mini-item">
-                            <strong data-i18n="ct.alt2t">Signaler un bug</strong>
-                            <span data-i18n-html="ct.alt2d">Ouvrez une <a href="https://github.com/auralyne/auralyne/issues" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">issue sur GitHub</a> — c'est le canal le plus rapide pour les rapports techniques (n'oubliez pas version, OS et étapes de reproduction).</span>
+                            <strong data-i18n="ct.alt2t">Report a bug</strong>
+                            <span data-i18n-html="ct.alt2d">Open an <a href="https://github.com/auralyne/auralyne/issues" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">issue on GitHub</a> — the fastest channel for technical reports (don't forget version, OS and reproduction steps).</span>
                         </div>
                         <div class="mini-item">
-                            <strong data-i18n="ct.alt3t">Exercer vos droits RGPD</strong>
-                            <span data-i18n-html="ct.alt3d">Accès, rectification, effacement, portabilité, opposition : écrivez à <a href="mailto:contact.auralyne@gmail.com" style="text-decoration:underline;">contact.auralyne@gmail.com</a> — réponse sous 1 mois. Détails dans la <a href="confidentialite.html" style="text-decoration:underline;">politique de confidentialité</a>.</span>
+                            <strong data-i18n="ct.alt3t">Exercise your GDPR rights</strong>
+                            <span data-i18n-html="ct.alt3d">Access, rectification, erasure, portability, objection: write to <a href="mailto:contact.auralyne@gmail.com" style="text-decoration:underline;">contact.auralyne@gmail.com</a> — reply within 1 month. Details in the <a href="privacy.html" style="text-decoration:underline;">privacy policy</a>.</span>
                         </div>
                     </div>
                 </section>
@@ -187,27 +181,27 @@
                 <div class="footer-col">
                     <h3>Auralyne</h3>
                     <ul>
-                        <li><a href="telecharger.html">Télécharger</a></li>
-                        <li><a href="index.html#decouvrir">Philosophie</a></li>
-                        <li><a href="index.html#simple">Zéro technique</a></li>
-                        <li><a href="index.html#connecteurs">Connecteurs MCP</a></li>
+                        <li><a href="download.html">Download</a></li>
+                        <li><a href="index.html#decouvrir">Philosophy</a></li>
+                        <li><a href="index.html#simple">No tech skills</a></li>
+                        <li><a href="index.html#connecteurs">MCP connectors</a></li>
                     </ul>
                 </div>
                 <div class="footer-col">
-                    <h3>Confidentialité</h3>
+                    <h3>Privacy</h3>
                     <ul>
-                        <li><a href="privacy-google.html">Données Google &amp; MCP</a></li>
-                        <li><a href="confidentialite.html">Politique de confidentialité</a></li>
+                        <li><a href="google-privacy.html">Google &amp; MCP data</a></li>
+                        <li><a href="privacy.html">Privacy policy</a></li>
                         <li><a href="cookies.html">Cookies</a></li>
-                        <li><a href="mentions-legales.html">Mentions légales</a></li>
+                        <li><a href="legal-notice.html">Legal notice</a></li>
                     </ul>
                 </div>
                 <div class="footer-col">
                     <h3>Open Source</h3>
                     <ul>
-                        <li><a href="https://github.com/auralyne/auralyne" target="_blank" rel="noopener noreferrer">Dépôt GitHub</a></li>
+                        <li><a href="https://github.com/auralyne/auralyne" target="_blank" rel="noopener noreferrer">GitHub repo</a></li>
                         <li><a href="https://github.com/auralyne/auralyne/releases/" target="_blank" rel="noopener noreferrer">Releases</a></li>
-                        <li><a href="https://github.com/auralyne/auralyne/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">Politique de sécurité</a></li>
+                        <li><a href="https://github.com/auralyne/auralyne/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">Security policy</a></li>
                         <li><a href="contact.html">Contact</a></li>
                     </ul>
                 </div>
@@ -216,7 +210,7 @@
 
         <div class="footer-bottom">
             <div class="wrap footer-bottom-inner">
-                <span>Auralyne · Local AI. Real hardware. Your ideas. (Créé par Jorel · Licence MIT)</span>
+                <span>Auralyne · Local AI. Real hardware. Your ideas. (Built by Jorel · MIT License)</span>
                 <span><span data-gh-version>v0.1.35</span> · <span data-gh-stars>3</span> ★ sur GitHub</span>
             </div>
         </div>
@@ -276,11 +270,11 @@
                 const subject = (data.get("subject") || "").trim();
                 const message = (data.get("message") || "").trim();
                 if (!name || !email || !subject || !message) {
-                    setStatus(T("ct.errRequired", "Merci de remplir tous les champs."), false);
+                    setStatus(T("ct.errRequired", "Please fill in all fields."), false);
                     return;
                 }
                 if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
-                    setStatus(T("ct.errEmail", "Cette adresse email semble invalide."), false);
+                    setStatus(T("ct.errEmail", "This email address looks invalid."), false);
                     return;
                 }
 
@@ -290,20 +284,20 @@
                     const elapsed = Date.now() - last;
                     if (last && elapsed < RATE_LIMIT_MS) {
                         const minLeft = Math.ceil((RATE_LIMIT_MS - elapsed) / 60000);
-                        setStatus(T("ct.errWait", "Message déjà envoyé — patientez encore {min} min.", { min: minLeft }), false);
+                        setStatus(T("ct.errWait", "Message already sent — please wait {min} more min", { min: minLeft }), false);
                         return;
                     }
                 } catch (_) {}
 
                 if (!WEB3FORMS_ACCESS_KEY) {
-                    setStatus(T("ct.errGeneric", "Échec de l'envoi. Écrivez à contact.auralyne@gmail.com"), false);
+                    setStatus(T("ct.errGeneric", "Sending failed. Write to contact.auralyne@gmail.com"), false);
                     return;
                 }
 
                 submit.disabled = true;
                 const btnLabel = submit.querySelector("span");
                 const original = btnLabel.textContent;
-                btnLabel.textContent = T("ct.sending", "Envoi…");
+                btnLabel.textContent = T("ct.sending", "Sending…");
 
                 try {
                     const body = new FormData();
@@ -320,13 +314,13 @@
                     const json = await res.json();
                     if (res.ok && json.success) {
                         try { localStorage.setItem(LS_KEY, String(Date.now())); } catch (_) {}
-                        setStatus(T("ct.ok", "Message envoyé — merci !"), true);
+                        setStatus(T("ct.ok", "Message sent — thank you!"), true);
                         form.reset();
                     } else {
-                        setStatus(T("ct.errGeneric", "Échec de l'envoi. Réessayez ou écrivez à contact.auralyne@gmail.com"), false);
+                        setStatus(T("ct.errGeneric", "Sending failed. Write to contact.auralyne@gmail.com"), false);
                     }
                 } catch (_) {
-                    setStatus(T("ct.errNet", "Erreur réseau. Réessayez ou écrivez à contact.auralyne@gmail.com"), false);
+                    setStatus(T("ct.errNet", "Network error. Try again or write to contact.auralyne@gmail.com"), false);
                 } finally {
                     submit.disabled = false;
                     btnLabel.textContent = original;

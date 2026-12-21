@@ -172,7 +172,7 @@
             "ct.title": "Parlons-en.",
             "ct.lead": "Une question, un bug, une idée de fonctionnalité ou une demande relative à vos données ? Écrivez-nous — on lit tout.",
             "ct.formTitle": "Envoyez un message",
-            "ct.formIntro": "Ce formulaire transite par <strong>Web3Forms</strong> (service gratuit) qui le transmet directement à notre adresse email — il n'est ni stocké sur le site ni utilisé à d'autres fins. Voir la <a href=\"confidentialite.html\" style=\"text-decoration:underline;\">politique de confidentialité</a>.",
+            "ct.formIntro": "Ce formulaire transite par <strong>Web3Forms</strong> (service gratuit) qui le transmet directement à notre adresse email — il n'est ni stocké sur le site ni utilisé à d'autres fins. Voir la <a href=\"privacy.html\" style=\"text-decoration:underline;\">politique de confidentialité</a>.",
             "ct.name": "Nom",
             "ct.email": "Email",
             "ct.subject": "Sujet",
@@ -181,7 +181,7 @@
             "ct.phEmail": "vous@exemple.com",
             "ct.phSubject": "Bug, question, partenariat…",
             "ct.phMessage": "Décrivez votre demande…",
-            "ct.note": "En envoyant ce formulaire, vous acceptez que vos données soient utilisées uniquement pour vous répondre (voir <a href=\"confidentialite.html\" style=\"text-decoration:underline;\">politique de confidentialité</a>).",
+            "ct.note": "En envoyant ce formulaire, vous acceptez que vos données soient utilisées uniquement pour vous répondre (voir <a href=\"privacy.html\" style=\"text-decoration:underline;\">politique de confidentialité</a>).",
             "ct.submit": "Envoyer le message",
             "ct.sending": "Envoi…",
             "ct.ok": "Message envoyé — merci ! Nous répondons sous 48 h en général.",
@@ -193,7 +193,7 @@
             "ct.alt2t": "Signaler un bug",
             "ct.alt2d": "Ouvrez une <a href=\"https://github.com/auralyne/auralyne/issues\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"text-decoration:underline;\">issue sur GitHub</a> — c'est le canal le plus rapide pour les rapports techniques (n'oubliez pas version, OS et étapes de reproduction).",
             "ct.alt3t": "Exercer vos droits RGPD",
-            "ct.alt3d": "Accès, rectification, effacement, portabilité, opposition : écrivez à <a href=\"mailto:contact.auralyne@gmail.com\" style=\"text-decoration:underline;\">contact.auralyne@gmail.com</a> — réponse sous 1 mois. Détails dans la <a href=\"confidentialite.html\" style=\"text-decoration:underline;\">politique de confidentialité</a>.",
+            "ct.alt3d": "Accès, rectification, effacement, portabilité, opposition : écrivez à <a href=\"mailto:contact.auralyne@gmail.com\" style=\"text-decoration:underline;\">contact.auralyne@gmail.com</a> — réponse sous 1 mois. Détails dans la <a href=\"privacy.html\" style=\"text-decoration:underline;\">politique de confidentialité</a>.",
             "conf.eyebrow": "En toute transparence",
             "conf.title": "Politique de confidentialité.",
             "conf.lead": "Ce document décrit quelles données le site auralyne.github.io et l'application Auralyne traitent, pourquoi, combien de temps — et comment exercer vos droits. Dernière mise à jour : décembre 2025.",
@@ -361,7 +361,7 @@
             "ct.title": "Let's talk.",
             "ct.lead": "A question, a bug, a feature idea or a data request? Write to us — we read everything.",
             "ct.formTitle": "Send a message",
-            "ct.formIntro": "This form goes through <strong>Web3Forms</strong> (free service) which forwards it straight to our email address — it is neither stored on the site nor used for anything else. See the <a href=\"confidentialite.html\" style=\"text-decoration:underline;\">privacy policy</a>.",
+            "ct.formIntro": "This form goes through <strong>Web3Forms</strong> (free service) which forwards it straight to our email address — it is neither stored on the site nor used for anything else. See the <a href=\"privacy.html\" style=\"text-decoration:underline;\">privacy policy</a>.",
             "ct.name": "Name",
             "ct.email": "Email",
             "ct.subject": "Subject",
@@ -370,7 +370,7 @@
             "ct.phEmail": "you@example.com",
             "ct.phSubject": "Bug, question, partnership…",
             "ct.phMessage": "Describe your request…",
-            "ct.note": "By submitting this form, you agree that your data will be used only to reply to you (see the <a href=\"confidentialite.html\" style=\"text-decoration:underline;\">privacy policy</a>).",
+            "ct.note": "By submitting this form, you agree that your data will be used only to reply to you (see the <a href=\"privacy.html\" style=\"text-decoration:underline;\">privacy policy</a>).",
             "ct.submit": "Send message",
             "ct.sending": "Sending…",
             "ct.ok": "Message sent — thank you! We usually reply within 48 h.",
@@ -382,7 +382,7 @@
             "ct.alt2t": "Report a bug",
             "ct.alt2d": "Open an <a href=\"https://github.com/auralyne/auralyne/issues\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"text-decoration:underline;\">issue on GitHub</a> — the fastest channel for technical reports (don't forget version, OS and reproduction steps).",
             "ct.alt3t": "Exercise your GDPR rights",
-            "ct.alt3d": "Access, rectification, erasure, portability, objection: write to <a href=\"mailto:contact.auralyne@gmail.com\" style=\"text-decoration:underline;\">contact.auralyne@gmail.com</a> — reply within 1 month. Details in the <a href=\"confidentialite.html\" style=\"text-decoration:underline;\">privacy policy</a>.",
+            "ct.alt3d": "Access, rectification, erasure, portability, objection: write to <a href=\"mailto:contact.auralyne@gmail.com\" style=\"text-decoration:underline;\">contact.auralyne@gmail.com</a> — reply within 1 month. Details in the <a href=\"privacy.html\" style=\"text-decoration:underline;\">privacy policy</a>.",
             "conf.eyebrow": "Full transparency",
             "conf.title": "Privacy policy.",
             "conf.lead": "This document describes what data the auralyne.github.io site and the Auralyne app process, why, for how long — and how to exercise your rights. Last updated: December 2025.",
@@ -461,7 +461,7 @@
             "ct.title": "Hablemos.",
             "ct.lead": "¿Una pregunta, un fallo, una idea de función o una solicitud sobre tus datos? Escríbenos — lo leemos todo.",
             "ct.formTitle": "Envía un mensaje",
-            "ct.formIntro": "Este formulario pasa por <strong>Web3Forms</strong> (servicio gratuito) que lo reenvía directamente a nuestro email — no se almacena en el sitio ni se usa para nada más. Consulta la <a href=\"confidentialite.html\" style=\"text-decoration:underline;\">política de privacidad</a>.",
+            "ct.formIntro": "Este formulario pasa por <strong>Web3Forms</strong> (servicio gratuito) que lo reenvía directamente a nuestro email — no se almacena en el sitio ni se usa para nada más. Consulta la <a href=\"privacy.html\" style=\"text-decoration:underline;\">política de privacidad</a>.",
             "ct.name": "Nombre",
             "ct.email": "Email",
             "ct.subject": "Asunto",
@@ -470,7 +470,7 @@
             "ct.phEmail": "tu@ejemplo.com",
             "ct.phSubject": "Fallo, pregunta, colaboración…",
             "ct.phMessage": "Describe tu solicitud…",
-            "ct.note": "Al enviar este formulario aceptas que tus datos se utilicen únicamente para responderte (consulta la <a href=\"confidentialite.html\" style=\"text-decoration:underline;\">política de privacidad</a>).",
+            "ct.note": "Al enviar este formulario aceptas que tus datos se utilicen únicamente para responderte (consulta la <a href=\"privacy.html\" style=\"text-decoration:underline;\">política de privacidad</a>).",
             "ct.submit": "Enviar mensaje",
             "ct.sending": "Enviando…",
             "ct.ok": "Mensaje enviado — ¡gracias! Normalmente respondemos en 48 h.",
@@ -482,7 +482,7 @@
             "ct.alt2t": "Reportar un fallo",
             "ct.alt2d": "Abre un <a href=\"https://github.com/auralyne/auralyne/issues\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"text-decoration:underline;\">issue en GitHub</a> — es el canal más rápido para informes técnicos (no olvides versión, SO y pasos para reproducir).",
             "ct.alt3t": "Ejercer tus derechos RGPD",
-            "ct.alt3d": "Acceso, rectificación, supresión, portabilidad, oposición: escribe a <a href=\"mailto:contact.auralyne@gmail.com\" style=\"text-decoration:underline;\">contact.auralyne@gmail.com</a> — respuesta en 1 mes. Detalles en la <a href=\"confidentialite.html\" style=\"text-decoration:underline;\">política de privacidad</a>.",
+            "ct.alt3d": "Acceso, rectificación, supresión, portabilidad, oposición: escribe a <a href=\"mailto:contact.auralyne@gmail.com\" style=\"text-decoration:underline;\">contact.auralyne@gmail.com</a> — respuesta en 1 mes. Detalles en la <a href=\"privacy.html\" style=\"text-decoration:underline;\">política de privacidad</a>.",
             "conf.eyebrow": "Con total transparencia",
             "conf.title": "Política de privacidad.",
             "conf.lead": "Este documento describe qué datos tratan el sitio auralyne.github.io y la aplicación Auralyne, por qué, durante cuánto tiempo — y cómo ejercer tus derechos. Última actualización: diciembre de 2025.",
@@ -559,7 +559,7 @@
             "ct.title": "Sprechen wir.",
             "ct.lead": "Eine Frage, ein Fehler, eine Feature-Idee oder eine Anfrage zu deinen Daten? Schreib uns — wir lesen alles.",
             "ct.formTitle": "Nachricht senden",
-            "ct.formIntro": "Dieses Formular läuft über <strong>Web3Forms</strong> (kostenloser Dienst), das es direkt an unsere E-Mail-Adresse weiterleitet — es wird weder auf der Website gespeichert noch anderweitig verwendet. Siehe die <a href=\"confidentialite.html\" style=\"text-decoration:underline;\">Datenschutzerklärung</a>.",
+            "ct.formIntro": "Dieses Formular läuft über <strong>Web3Forms</strong> (kostenloser Dienst), das es direkt an unsere E-Mail-Adresse weiterleitet — es wird weder auf der Website gespeichert noch anderweitig verwendet. Siehe die <a href=\"privacy.html\" style=\"text-decoration:underline;\">Datenschutzerklärung</a>.",
             "ct.name": "Name",
             "ct.email": "E-Mail",
             "ct.subject": "Betreff",
@@ -568,7 +568,7 @@
             "ct.phEmail": "du@beispiel.de",
             "ct.phSubject": "Fehler, Frage, Partnerschaft…",
             "ct.phMessage": "Beschreibe deine Anfrage…",
-            "ct.note": "Mit dem Absenden stimmst du zu, dass deine Daten nur zur Beantwortung verwendet werden (siehe <a href=\"confidentialite.html\" style=\"text-decoration:underline;\">Datenschutzerklärung</a>).",
+            "ct.note": "Mit dem Absenden stimmst du zu, dass deine Daten nur zur Beantwortung verwendet werden (siehe <a href=\"privacy.html\" style=\"text-decoration:underline;\">Datenschutzerklärung</a>).",
             "ct.submit": "Nachricht senden",
             "ct.sending": "Wird gesendet…",
             "ct.ok": "Nachricht gesendet — danke! Wir antworten meist innerhalb von 48 Std.",
@@ -580,7 +580,7 @@
             "ct.alt2t": "Fehler melden",
             "ct.alt2d": "Öffne ein <a href=\"https://github.com/auralyne/auralyne/issues\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"text-decoration:underline;\">Issue auf GitHub</a> — der schnellste Weg für technische Meldungen (Version, OS und Schritte zur Reproduktion nicht vergessen).",
             "ct.alt3t": "Deine DSGVO-Rechte ausüben",
-            "ct.alt3d": "Auskunft, Berichtigung, Löschung, Datenübertragbarkeit, Widerspruch: schreib an <a href=\"mailto:contact.auralyne@gmail.com\" style=\"text-decoration:underline;\">contact.auralyne@gmail.com</a> — Antwort innerhalb von 1 Monat. Details in der <a href=\"confidentialite.html\" style=\"text-decoration:underline;\">Datenschutzerklärung</a>.",
+            "ct.alt3d": "Auskunft, Berichtigung, Löschung, Datenübertragbarkeit, Widerspruch: schreib an <a href=\"mailto:contact.auralyne@gmail.com\" style=\"text-decoration:underline;\">contact.auralyne@gmail.com</a> — Antwort innerhalb von 1 Monat. Details in der <a href=\"privacy.html\" style=\"text-decoration:underline;\">Datenschutzerklärung</a>.",
             "conf.eyebrow": "In voller Transparenz",
             "conf.title": "Datenschutzerklärung.",
             "conf.lead": "Dieses Dokument beschreibt, welche Daten die Website auralyne.github.io und die App Auralyne verarbeiten, warum, wie lange — und wie du deine Rechte ausübst. Letzte Aktualisierung: Dezember 2025.",
@@ -645,7 +645,7 @@
             "ct.title": "Vamos conversar.",
             "ct.lead": "Uma pergunta, um bug, uma ideia de funcionalidade ou um pedido sobre os seus dados? Escreva-nos — lemos tudo.",
             "ct.formTitle": "Envie uma mensagem",
-            "ct.formIntro": "Este formulário passa pelo <strong>Web3Forms</strong> (serviço gratuito) que o encaminha diretamente para o nosso email — não é armazenado no site nem usado para mais nada. Veja a <a href=\"confidentialite.html\" style=\"text-decoration:underline;\">política de privacidade</a>.",
+            "ct.formIntro": "Este formulário passa pelo <strong>Web3Forms</strong> (serviço gratuito) que o encaminha diretamente para o nosso email — não é armazenado no site nem usado para mais nada. Veja a <a href=\"privacy.html\" style=\"text-decoration:underline;\">política de privacidade</a>.",
             "ct.name": "Nome",
             "ct.email": "Email",
             "ct.subject": "Assunto",
@@ -654,7 +654,7 @@
             "ct.phEmail": "voce@exemplo.com",
             "ct.phSubject": "Bug, dúvida, parceria…",
             "ct.phMessage": "Descreva o seu pedido…",
-            "ct.note": "Ao enviar este formulário, aceita que os seus dados sejam usados apenas para lhe responder (veja a <a href=\"confidentialite.html\" style=\"text-decoration:underline;\">política de privacidade</a>).",
+            "ct.note": "Ao enviar este formulário, aceita que os seus dados sejam usados apenas para lhe responder (veja a <a href=\"privacy.html\" style=\"text-decoration:underline;\">política de privacidade</a>).",
             "ct.submit": "Enviar mensagem",
             "ct.sending": "A enviar…",
             "ct.ok": "Mensagem enviada — obrigado! Respondemos normalmente em 48 h.",
@@ -666,7 +666,7 @@
             "ct.alt2t": "Reportar um bug",
             "ct.alt2d": "Abra uma <a href=\"https://github.com/auralyne/auralyne/issues\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"text-decoration:underline;\">issue no GitHub</a> — é o canal mais rápido para relatos técnicos (não se esqueça da versão, SO e passos de reprodução).",
             "ct.alt3t": "Exercer os seus direitos RGPD",
-            "ct.alt3d": "Acesso, retificação, apagamento, portabilidade, oposição: escreva para <a href=\"mailto:contact.auralyne@gmail.com\" style=\"text-decoration:underline;\">contact.auralyne@gmail.com</a> — resposta em 1 mês. Detalhes na <a href=\"confidentialite.html\" style=\"text-decoration:underline;\">política de privacidade</a>.",
+            "ct.alt3d": "Acesso, retificação, apagamento, portabilidade, oposição: escreva para <a href=\"mailto:contact.auralyne@gmail.com\" style=\"text-decoration:underline;\">contact.auralyne@gmail.com</a> — resposta em 1 mês. Detalhes na <a href=\"privacy.html\" style=\"text-decoration:underline;\">política de privacidade</a>.",
             "conf.eyebrow": "Com total transparência",
             "conf.title": "Política de privacidade.",
             "conf.lead": "Este documento descreve que dados o site auralyne.github.io e a aplicação Auralyne tratam, porquê, durante quanto tempo — e como exercer os seus direitos. Última atualização: dezembro de 2025.",
@@ -731,7 +731,7 @@
             "ct.title": "बात करते हैं।",
             "ct.lead": "कोई सवाल, बग, फ़ीचर का विचार या अपने डेटा से जुड़ा अनुरोध? हमें लिखें — हम सब पढ़ते हैं।",
             "ct.formTitle": "संदेश भेजें",
-            "ct.formIntro": "यह फ़ॉर्म <strong>Web3Forms</strong> (मुफ़्त सेवा) से होकर सीधे हमारे ईमेल पते पर पहुँचता है — यह साइट पर संग्रहीत नहीं होता और किसी और काम में नहीं आता। देखें <a href=\"confidentialite.html\" style=\"text-decoration:underline;\">गोपनीयता नीति</a>।",
+            "ct.formIntro": "यह फ़ॉर्म <strong>Web3Forms</strong> (मुफ़्त सेवा) से होकर सीधे हमारे ईमेल पते पर पहुँचता है — यह साइट पर संग्रहीत नहीं होता और किसी और काम में नहीं आता। देखें <a href=\"privacy.html\" style=\"text-decoration:underline;\">गोपनीयता नीति</a>।",
             "ct.name": "नाम",
             "ct.email": "ईमेल",
             "ct.subject": "विषय",
@@ -740,7 +740,7 @@
             "ct.phEmail": "aap@example.com",
             "ct.phSubject": "बग, सवाल, भागीदारी…",
             "ct.phMessage": "अपना अनुरोध बताएँ…",
-            "ct.note": "यह फ़ॉर्म भेजकर आप सहमत होते हैं कि आपका डेटा केवल उत्तर देने के लिए उपयोग होगा (देखें <a href=\"confidentialite.html\" style=\"text-decoration:underline;\">गोपनीयता नीति</a>)।",
+            "ct.note": "यह फ़ॉर्म भेजकर आप सहमत होते हैं कि आपका डेटा केवल उत्तर देने के लिए उपयोग होगा (देखें <a href=\"privacy.html\" style=\"text-decoration:underline;\">गोपनीयता नीति</a>)।",
             "ct.submit": "संदेश भेजें",
             "ct.sending": "भेजा जा रहा है…",
             "ct.ok": "संदेश भेजा गया — धन्यवाद! हम आमतौर पर 48 घंटे में जवाब देते हैं।",
@@ -752,7 +752,7 @@
             "ct.alt2t": "बग रिपोर्ट करें",
             "ct.alt2d": "GitHub पर <a href=\"https://github.com/auralyne/auralyne/issues\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"text-decoration:underline;\">issue खोलें</a> — तकनीकी रिपोर्ट के लिए सबसे तेज़ तरीका (वर्ज़न, OS और दोहराने के कदम याद रखें)।",
             "ct.alt3t": "अपने GDPR अधिकार इस्तेमाल करें",
-            "ct.alt3d": "एक्सेस, सुधार, विलोपन, पोर्टेबिलिटी, आपत्ति: <a href=\"mailto:contact.auralyne@gmail.com\" style=\"text-decoration:underline;\">contact.auralyne@gmail.com</a> पर लिखें — 1 महीने में जवाब। विवरण <a href=\"confidentialite.html\" style=\"text-decoration:underline;\">गोपनीयता नीति</a> में।",
+            "ct.alt3d": "एक्सेस, सुधार, विलोपन, पोर्टेबिलिटी, आपत्ति: <a href=\"mailto:contact.auralyne@gmail.com\" style=\"text-decoration:underline;\">contact.auralyne@gmail.com</a> पर लिखें — 1 महीने में जवाब। विवरण <a href=\"privacy.html\" style=\"text-decoration:underline;\">गोपनीयता नीति</a> में।",
             "conf.eyebrow": "पूरी पारदर्शिता",
             "conf.title": "गोपनीयता नीति।",
             "conf.lead": "यह दस्तावेज़ बताता है कि auralyne.github.io साइट और Auralyne ऐप कौन-सा डेटा संसाधित करते हैं, क्यों, कितने समय तक — और अपने अधिकार कैसे इस्तेमाल करें। अंतिम अपडेट: दिसंबर 2025।",
@@ -821,7 +821,7 @@
             "ct.title": "聊聊吧。",
             "ct.lead": "有问题、Bug、功能想法或数据相关请求？写信给我们——每封都会看。",
             "ct.formTitle": "发送消息",
-            "ct.formIntro": "此表单通过 <strong>Web3Forms</strong>（免费服务）直接转发到我们的邮箱——不存储在本站，也不用于其他用途。请参阅<a href=\"confidentialite.html\" style=\"text-decoration:underline;\">隐私政策</a>。",
+            "ct.formIntro": "此表单通过 <strong>Web3Forms</strong>（免费服务）直接转发到我们的邮箱——不存储在本站，也不用于其他用途。请参阅<a href=\"privacy.html\" style=\"text-decoration:underline;\">隐私政策</a>。",
             "ct.name": "姓名",
             "ct.email": "邮箱",
             "ct.subject": "主题",
@@ -830,7 +830,7 @@
             "ct.phEmail": "you@example.com",
             "ct.phSubject": "Bug、问题、合作…",
             "ct.phMessage": "描述您的请求…",
-            "ct.note": "提交此表单即表示您同意您的数据仅用于回复您（请参阅<a href=\"confidentialite.html\" style=\"text-decoration:underline;\">隐私政策</a>）。",
+            "ct.note": "提交此表单即表示您同意您的数据仅用于回复您（请参阅<a href=\"privacy.html\" style=\"text-decoration:underline;\">隐私政策</a>）。",
             "ct.submit": "发送消息",
             "ct.sending": "发送中…",
             "ct.ok": "消息已发送——谢谢！我们通常在 48 小时内回复。",
@@ -842,7 +842,7 @@
             "ct.alt2t": "报告 Bug",
             "ct.alt2d": "在 GitHub 上<a href=\"https://github.com/auralyne/auralyne/issues\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"text-decoration:underline;\">提交 issue</a>——技术报告最快的渠道（请附版本、系统和复现步骤）。",
             "ct.alt3t": "行使您的 GDPR 权利",
-            "ct.alt3d": "访问、更正、删除、可携带、反对：写信至 <a href=\"mailto:contact.auralyne@gmail.com\" style=\"text-decoration:underline;\">contact.auralyne@gmail.com</a>——1 个月内回复。详情见<a href=\"confidentialite.html\" style=\"text-decoration:underline;\">隐私政策</a>。",
+            "ct.alt3d": "访问、更正、删除、可携带、反对：写信至 <a href=\"mailto:contact.auralyne@gmail.com\" style=\"text-decoration:underline;\">contact.auralyne@gmail.com</a>——1 个月内回复。详情见<a href=\"privacy.html\" style=\"text-decoration:underline;\">隐私政策</a>。",
             "conf.eyebrow": "完全透明",
             "conf.title": "隐私政策。",
             "conf.lead": "本文档说明 auralyne.github.io 网站和 Auralyne 应用处理哪些数据、为何处理、保存多久——以及如何行使您的权利。最后更新：2025 年 12 月。",
@@ -911,7 +911,7 @@
             "ct.title": "話しましょう。",
             "ct.lead": "質問、バグ、機能のアイデア、データに関するご要望は？お気軽にどうぞ——すべて目を通します。",
             "ct.formTitle": "メッセージを送信",
-            "ct.formIntro": "このフォームは <strong>Web3Forms</strong>（無料サービス）を経由してメールアドレスへ直接転送されます——サイトには保存されず、他の目的にも使われません。<a href=\"confidentialite.html\" style=\"text-decoration:underline;\">プライバシーポリシー</a>をご覧ください。",
+            "ct.formIntro": "このフォームは <strong>Web3Forms</strong>（無料サービス）を経由してメールアドレスへ直接転送されます——サイトには保存されず、他の目的にも使われません。<a href=\"privacy.html\" style=\"text-decoration:underline;\">プライバシーポリシー</a>をご覧ください。",
             "ct.name": "お名前",
             "ct.email": "メールアドレス",
             "ct.subject": "件名",
@@ -920,7 +920,7 @@
             "ct.phEmail": "you@example.com",
             "ct.phSubject": "バグ、質問、提携など…",
             "ct.phMessage": "ご要望をご記入ください…",
-            "ct.note": "このフォームを送信すると、お客様のデータがお返事のみに使用されることに同意したことになります（<a href=\"confidentialite.html\" style=\"text-decoration:underline;\">プライバシーポリシー</a>参照）。",
+            "ct.note": "このフォームを送信すると、お客様のデータがお返事のみに使用されることに同意したことになります（<a href=\"privacy.html\" style=\"text-decoration:underline;\">プライバシーポリシー</a>参照）。",
             "ct.submit": "送信する",
             "ct.sending": "送信中…",
             "ct.ok": "送信しました——ありがとうございます！通常48時間以内に返信します。",
@@ -932,7 +932,7 @@
             "ct.alt2t": "バグを報告",
             "ct.alt2d": "GitHub で <a href=\"https://github.com/auralyne/auralyne/issues\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"text-decoration:underline;\">issue を開く</a>——技術報告に最も速い方法です（バージョン、OS、再現手順をお忘れなく）。",
             "ct.alt3t": "GDPR の権利を行使",
-            "ct.alt3d": "アクセス、訂正、削除、ポータビリティ、異議申立て：<a href=\"mailto:contact.auralyne@gmail.com\" style=\"text-decoration:underline;\">contact.auralyne@gmail.com</a> まで——1か月以内に返信。詳細は<a href=\"confidentialite.html\" style=\"text-decoration:underline;\">プライバシーポリシー</a>をご覧ください。",
+            "ct.alt3d": "アクセス、訂正、削除、ポータビリティ、異議申立て：<a href=\"mailto:contact.auralyne@gmail.com\" style=\"text-decoration:underline;\">contact.auralyne@gmail.com</a> まで——1か月以内に返信。詳細は<a href=\"privacy.html\" style=\"text-decoration:underline;\">プライバシーポリシー</a>をご覧ください。",
             "conf.eyebrow": "完全な透明性",
             "conf.title": "プライバシーポリシー。",
             "conf.lead": "この文書は、auralyne.github.io サイトと Auralyne アプリがどのようなデータを、なぜ、どのくらいの期間処理するか——そしてお客様の権利の行使方法を説明します。最終更新：2025年12月。",
@@ -960,14 +960,14 @@
             const code = String(l).toLowerCase().slice(0, 2);
             if (SUPPORTED.includes(code)) return code;
         }
-        return "fr";
+        return "en";
     }
 
     let currentLang = detectLang();
 
     function t(key, vars) {
-        const pack = DICT[currentLang] || DICT.fr;
-        const fallback = DICT.fr[key] || DICT.en[key] || key;
+        const pack = DICT[currentLang] || DICT.en;
+        const fallback = DICT.en[key] || DICT.fr[key] || key;
         let val = pack[key] !== undefined ? pack[key] : fallback;
         if (vars) {
             Object.keys(vars).forEach((k) => {
@@ -992,7 +992,8 @@
             if (key) el.setAttribute("placeholder", t(key));
         });
         const isPrivacy = document.body && document.body.dataset.page === "privacy";
-        document.title = t(isPrivacy ? "meta.privacyTitle" : "meta.title");
+        const noTitle = document.body && document.body.dataset.i18nTitle === "off";
+        if (!noTitle) document.title = t(isPrivacy ? "meta.privacyTitle" : "meta.title");
 
         const sel = document.getElementById("lang-select");
         if (sel && sel.value !== currentLang) sel.value = currentLang;

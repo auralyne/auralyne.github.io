@@ -241,13 +241,13 @@
                 const targetUrl = window.location.protocol === "file:" ? RELEASES_URL : window.location.href;
                 try {
                     if (navigator.share) {
-                        await navigator.share({ title: "Auralyne — IA locale sur PC", url: targetUrl });
+                        await navigator.share({ title: "Auralyne — local AI on PC", url: targetUrl });
                         return;
                     }
                     await navigator.clipboard.writeText(targetUrl);
-                    showToast("Lien copié ! Ouvrez-le sur votre PC Windows ou Linux.");
+                    showToast("Link copied! Open it on your Windows or Linux PC.");
                 } catch (_) {
-                    showToast(`Lien : ${RELEASES_URL}`);
+                    showToast(`Link: ${RELEASES_URL}`);
                 }
             });
         }
@@ -394,8 +394,8 @@
                 try {
                     if (navigator.share) { await navigator.share({ title: "Auralyne", url: RELEASES_URL }); return; }
                     await navigator.clipboard.writeText(RELEASES_URL);
-                    showToast("Lien copié ! Ouvrez-le sur votre PC.");
-                } catch (_) { showToast(`Lien : ${RELEASES_URL}`); }
+                    showToast("Link copied! Open it on your PC.");
+                } catch (_) { showToast(`Link: ${RELEASES_URL}`); }
             });
         }
     }
@@ -451,7 +451,7 @@
                     altLink(tr("dl.altSs"), { ss: true }),
                     altLink(tr("dl.altAll"), { href: RELEASES_URL }),
                 ].join(""),
-                "SmartScreen peut afficher un avertissement — voir « Informations complémentaires »."),
+                "SmartScreen may show a warning — click \"More info\"."),
             card("Linux", "AppImage · deb · rpm",
                 primaryBtn("AppImage", `Linux · ${formatMB(A.linuxAppImage.size)} · v${v}`, A.linuxAppImage.url),
                 [
@@ -459,14 +459,14 @@
                     altLink(`.rpm · ${formatMB(A.linuxRpm.size)}`, { href: A.linuxRpm.url }),
                     altLink(tr("dl.altAll"), { href: RELEASES_URL }),
                 ].join(""),
-                "AppImage : <code>chmod +x</code> avant de lancer."),
-            card("macOS", "Bientôt disponible",
+                "AppImage: run <code>chmod +x</code> first."),
+            card("macOS", "Coming soon",
                 primaryBtn(tr("dl.macBtn"), "GitHub · MIT", RELEASES_URL),
                 [
                     altLink(tr("dl.source") || "Source", { href: REPO_URL }),
                     altLink(tr("dl.altAll"), { href: RELEASES_URL }),
                 ].join(""),
-                "Pas encore de build officiel macOS — contribuez ou surveillez les releases."),
+                "No official macOS build yet — contribute or watch the releases."),
         ].join("");
 
         grid.querySelectorAll("[data-dl-exe]").forEach((btn) => {
