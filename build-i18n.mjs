@@ -43,7 +43,15 @@ const PAGES = [
     { file: "cookies.html", slug: "cookies.html", titleKey: "meta.title.cookies", descKey: "meta.desc.cookies" },
     { file: "legal-notice.html", slug: "legal-notice.html", titleKey: "meta.title.legal", descKey: "meta.desc.legal" },
     { file: "google-privacy.html", slug: "google-privacy.html", titleKey: "meta.privacyTitle", descKey: "meta.desc.gprivacy" },
+    /* New SEO pages — English + French only for now (partial rollout). */
+    { file: "features.html", slug: "features.html", titleKey: "fx.seoTitle", descKey: "fx.seoDesc", langs: ["en", "fr"] },
+    { file: "changelog.html", slug: "changelog.html", titleKey: "cl.seoTitle", descKey: "cl.seoDesc", langs: ["en", "fr"] },
+    { file: "guides/what-is-local-ai.html", slug: "guides/what-is-local-ai.html", titleKey: "gd.seoTitle", descKey: "gd.seoDesc", langs: ["en", "fr"] },
 ];
+
+/* slug → set of languages that have a prerendered page (for link fixing) */
+const PAGE_LANGS = new Map();
+for (const p of PAGES) PAGE_LANGS.set(p.slug, new Set(p.langs || SUPPORTED));
 
 const OG_LOCALE = { fr: "fr_FR", en: "en_US", es: "es_ES", de: "de_DE", pt: "pt_BR", hi: "hi_IN", zh: "zh_CN", ja: "ja_JP" };
 const SITE_VERSION = "0.1.68";
@@ -102,7 +110,7 @@ function applyHead(html, page, lang) {
     /* hreflang alternates: strip any previous block, then inject fresh so
        re-running the script stays idempotent */
     html = html.replace(/\n\s*<link rel="alternate" hreflang="[^"]*" href="[^"]*">/g, "");
-    const alternates = SUPPORTED.map((l) =>
+    const alternates = (page.langs || SUPPORTED).map((l) =>
         `    <link rel="alternate" hreflang="${l}" href="${urlFor(l, slug)}">`
     ).join("\n") + `\n    <link rel="alternate" hreflang="x-default" href="${urlFor("en", slug)}">`;
     html = html.replace(
@@ -125,15 +133,38 @@ function applyHead(html, page, lang) {
     return html;
 }
 
-/* non-HTML relative URLs (css/js/assets) need ../ from /<lang>/ pages;
-   .html links stay relative so they resolve inside the same locale dir */
-function prefixAssets(html) {
+/* non-HTML relative URLs (css/js/assets) need enough ../ to climb from the
+   page's directory back to the site root; .html links stay relative so they
+   resolve inside the same locale dir. depth = path segments of the slug
+   ("" → 1 for /<lang>/index, "guides/x.html" → 2 for /<lang>/guides/x.html). */
+function prefixAssets(html, slug) {
+    const depth = slug ? slug.split("/").length : 1;
+    const prefix = "../".repeat(depth);
     return html.replace(
-        /(\s(?:href|src|poster)=")(?!https?:|\/\/|#|mailto:|data:|tel:)([^"]*?)"/g,
+        /(\s(?:href|src|poster)=")(?!https?:|\/\/|#|mailto:|data:|tel:|\/)([^"]*?)"/g,
         (m, pre, url) => {
-            if (!url || url.endsWith(".html") || url.includes(".html?") || url.startsWith("../") || url.startsWith("/")) return m;
+            if (!url || url.endsWith(".html") || url.includes(".html?") || url.includes(".html#")) return m;
             if (/^[a-z]+:/i.test(url)) return m;
-            return `${pre}../${url}"`;
+            const clean = url.replace(/^(\.\.\/)+/, "").replace(/^\.\//, "");
+            return `${pre}${prefix}${clean}"`;
+        }
+    );
+}
+
+/* Relative .html links pointing to a page that has no prerendered version in
+   the current language are rewritten to the absolute English URL. */
+function fixPageLinks(html, lang) {
+    return html.replace(
+        /(<a\s[^>]*?href=")([^"]*?\.html(?:[?#][^"]*)?)(")/g,
+        (m, pre, url, post) => {
+            if (/^(https?:|\/|#|mailto:|tel:)/.test(url)) return m;
+            const [path, ...rest] = url.split(/(?=[?#])/);
+            const frag = rest.join("");
+            let slug = path.replace(/^(\.\.\/)+/, "").replace(/^\.\//, "");
+            if (slug === "index.html") slug = "";
+            const langs = PAGE_LANGS.get(slug);
+            if (!langs || langs.has(lang)) return m;
+            return `${pre}${pathFor("en", slug)}${frag}${post}`;
         }
     );
 }
@@ -142,16 +173,19 @@ let written = 0;
 const sitemapUrls = [];
 for (const page of PAGES) {
     const src = readFileSync(join(ROOT, page.file), "utf8");
-    for (const lang of SUPPORTED) {
+    for (const lang of page.langs || SUPPORTED) {
         let html = applyHead(src, page, lang);
         html = applyPlaceholders(html, lang);
         html = applyI18n(html, lang);
-        if (lang !== "en") html = prefixAssets(html);
+        if (lang !== "en") {
+            html = prefixAssets(html, page.slug);
+            html = fixPageLinks(html, lang);
+        }
         const out = lang === "en" ? join(ROOT, page.file) : join(ROOT, lang, page.file);
         if (lang !== "en") mkdirSync(dirname(out), { recursive: true });
         writeFileSync(out, html);
         written++;
-        sitemapUrls.push({ loc: urlFor(lang, page.slug), alternates: SUPPORTED.map((l) => [l, urlFor(l, page.slug)]) });
+        sitemapUrls.push({ loc: urlFor(lang, page.slug), alternates: (page.langs || SUPPORTED).map((l) => [l, urlFor(l, page.slug)]) });
     }
 }
 
@@ -159,9 +193,9 @@ for (const page of PAGES) {
 const today = new Date().toISOString().slice(0, 10);
 let sm = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n`;
 for (const page of PAGES) {
-    for (const lang of SUPPORTED) {
+    for (const lang of page.langs || SUPPORTED) {
         sm += `  <url>\n    <loc>${urlFor(lang, page.slug)}</loc>\n    <lastmod>${today}</lastmod>\n`;
-        for (const l of SUPPORTED) sm += `    <xhtml:link rel="alternate" hreflang="${l}" href="${urlFor(l, page.slug)}"/>\n`;
+        for (const l of page.langs || SUPPORTED) sm += `    <xhtml:link rel="alternate" hreflang="${l}" href="${urlFor(l, page.slug)}"/>\n`;
         sm += `    <xhtml:link rel="alternate" hreflang="x-default" href="${urlFor("en", page.slug)}"/>\n  </url>\n`;
     }
 }

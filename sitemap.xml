@@ -728,4 +728,46 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://auralyne.github.io/ja/google-privacy.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://auralyne.github.io/google-privacy.html"/>
   </url>
+  <url>
+    <loc>https://auralyne.github.io/features.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://auralyne.github.io/features.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://auralyne.github.io/fr/features.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://auralyne.github.io/features.html"/>
+  </url>
+  <url>
+    <loc>https://auralyne.github.io/fr/features.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://auralyne.github.io/features.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://auralyne.github.io/fr/features.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://auralyne.github.io/features.html"/>
+  </url>
+  <url>
+    <loc>https://auralyne.github.io/changelog.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://auralyne.github.io/changelog.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://auralyne.github.io/fr/changelog.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://auralyne.github.io/changelog.html"/>
+  </url>
+  <url>
+    <loc>https://auralyne.github.io/fr/changelog.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://auralyne.github.io/changelog.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://auralyne.github.io/fr/changelog.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://auralyne.github.io/changelog.html"/>
+  </url>
+  <url>
+    <loc>https://auralyne.github.io/guides/what-is-local-ai.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://auralyne.github.io/guides/what-is-local-ai.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://auralyne.github.io/fr/guides/what-is-local-ai.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://auralyne.github.io/guides/what-is-local-ai.html"/>
+  </url>
+  <url>
+    <loc>https://auralyne.github.io/fr/guides/what-is-local-ai.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://auralyne.github.io/guides/what-is-local-ai.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://auralyne.github.io/fr/guides/what-is-local-ai.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://auralyne.github.io/guides/what-is-local-ai.html"/>
+  </url>
 </urlset>

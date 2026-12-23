@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>What Is Local AI? A Beginner's Guide — Auralyne</title>
+    <meta name="description" content="Local AI explained simply: what running an AI model on your own PC means, how it works, what hardware you need, and why it keeps your data private.">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+    <meta name="theme-color" content="#ddecd5" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#152114" media="(prefers-color-scheme: dark)">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), interest-cohort=(), browsing-topics=()">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://api.github.com; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests;">
+    <link rel="canonical" href="https://auralyne.github.io/guides/what-is-local-ai.html">
+    <link rel="alternate" hreflang="en" href="https://auralyne.github.io/guides/what-is-local-ai.html">
+    <link rel="alternate" hreflang="fr" href="https://auralyne.github.io/fr/guides/what-is-local-ai.html">
+    <link rel="alternate" hreflang="x-default" href="https://auralyne.github.io/guides/what-is-local-ai.html">
+    <link rel="icon" type="image/png" href="../assets/auralyne-logo.png">
+
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:site_name" content="Auralyne">
+    <meta property="og:title" content="What Is Local AI? A Beginner&#39;s Guide — Auralyne">
+    <meta property="og:description" content="Local AI explained simply: what running an AI model on your own PC means, how it works, what hardware you need, and why it keeps your data private.">
+    <meta property="og:url" content="https://auralyne.github.io/guides/what-is-local-ai.html">
+    <meta property="og:image" content="https://auralyne.github.io/assets/og-cover.png">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="What Is Local AI? A Beginner&#39;s Guide — Auralyne">
+    <meta name="twitter:description" content="Local AI explained simply: what running an AI model on your own PC means, how it works, what hardware you need, and why it keeps your data private.">
+    <meta name="twitter:image" content="https://auralyne.github.io/assets/og-cover.png">
+
+    <link rel="dns-prefetch" href="https://api.github.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../styles.css">
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem("auralyne_site_theme");
+                var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+                if (saved === "dark" || (saved !== "light" && prefersDark)) {
+                    document.documentElement.classList.add("dark");
+                }
+            } catch (_) {}
+        })();
+    </script>
+</head>
+<body data-page="guide" data-i18n-title="off">
+    <header class="site-header">
+        <div class="nav-inner">
+            <a href="../index.html" class="brand">
+                <img src="../assets/auralyne-logo.png" alt="Logo Auralyne" width="28" height="28" decoding="async">
+                <span>Auralyne</span>
+            </a>
+
+            <nav class="nav-links" id="nav-links" aria-label="Main navigation">
+                <a href="../index.html#decouvrir" data-i18n="nav.discover">Explore</a>
+                <a href="../index.html#simple" data-i18n="nav.simple">Zero setup</a>
+                <a href="../index.html#connecteurs" data-i18n="nav.mcp">Connectors</a>
+                <a href="../features.html" data-i18n="nav.features">Features</a>
+                <a href="../google-privacy.html" class="nav-privacy" data-i18n="nav.privacy">Google &amp; Privacy</a>
+            </nav>
+
+            <div class="nav-actions">
+                <select id="lang-select" class="lang-select" aria-label="Language">
+                    <option value="fr">FR</option>
+                    <option value="en">EN</option>
+                    <option value="es">ES</option>
+                    <option value="de">DE</option>
+                    <option value="pt">PT</option>
+                    <option value="hi">हिं</option>
+                    <option value="zh">中文</option>
+                    <option value="ja">日本語</option>
+                </select>
+                <button type="button" class="icon-btn" id="theme-toggle-btn" title="Toggle light / dark" aria-label="Toggle light / dark">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+                </button>
+                <a class="m-btn m-btn-primary" style="height:36px;padding:0 14px;font-size:0.84rem;" href="https://github.com/auralyne/auralyne" target="_blank" rel="noopener noreferrer">
+                    <span>GitHub</span>
+                    <svg class="px-arrow" viewBox="0 0 30 30" fill="none" aria-hidden="true"><path d="M13 5H9V9H13V5Z" fill="currentColor"/><path d="M17 9H13V13H17V9Z" fill="currentColor"/><path d="M21 13H17V17H21V13Z" fill="currentColor"/><path d="M17 17H13V21H17V17Z" fill="currentColor"/><path d="M13 21H9V25H13V21Z" fill="currentColor"/></svg>
+                </a>
+                <button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="Open menu" aria-expanded="false">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="mistral-hero" style="min-height:auto;padding:96px 0 40px;">
+            <div class="wrap hero-inner" style="justify-content:flex-start;">
+                <div class="hero-content">
+                    <span class="eyebrow" data-i18n="gd.eyebrow">Guide · Beginner</span>
+                    <h1 class="hero-title" data-i18n-html="gd.title">What is local AI?<br>A beginner's guide.</h1>
+                    <p class="hero-lead" data-i18n="gd.lead">You have heard about ChatGPT and the cloud AI race. But there is another way: running an AI model directly on your own computer. Here is what that actually means — no jargon required.</p>
+                    <div class="hero-meta-row">
+                        <span data-i18n="gd.meta">~6 min read · Beginner friendly</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="section-band">
+            <div class="wrap">
+                <div class="editorial-shell">
+                    <div class="editorial-main">
+
+                        <section class="editorial-block">
+                            <h2 class="editorial-h2" data-i18n="gd.s1t">The short answer</h2>
+                            <p class="editorial-p" data-i18n-html="gd.s1p">Local AI means the artificial intelligence model — the software that understands and generates text — runs on <strong>your</strong> computer instead of a company's server. When you ask a question, it is processed by hardware you own, on files stored on your drive. Nothing is sent to OpenAI, Google or anyone else.</p>
+                        </section>
+
+                        <section class="editorial-block">
+                            <h2 class="editorial-h2" data-i18n="gd.s2t">How does it actually work?</h2>
+                            <p class="editorial-p" data-i18n-html="gd.s2p">Modern AI assistants are built on <strong>large language models (LLMs)</strong> — huge neural networks trained on text that learn to predict and generate language. Services like ChatGPT run these models in giant data centers. Local AI runs the same kind of model, compressed into a file you can download, on your own CPU or GPU.</p>
+                            <p class="editorial-p" data-i18n-html="gd.s2p2">The heavy lifting is done by an <strong>inference engine</strong> — software like llama.cpp that loads the model into memory and computes each answer token by token. Auralyne bundles this engine and picks the right model size for your hardware automatically.</p>
+                        </section>
+
+                        <section class="editorial-block">
+                            <h2 class="editorial-h2" data-i18n="gd.s3t">Local AI vs cloud AI</h2>
+                            <div class="grid-3">
+                                <article class="m-card">
+                                    <h3 data-i18n="gd.c1t">Privacy</h3>
+                                    <p data-i18n="gd.c1p">Cloud AI sends your prompts — and whatever files you attach — to someone else's servers. Local AI keeps everything on your machine.</p>
+                                </article>
+                                <article class="m-card">
+                                    <h3 data-i18n="gd.c2t">Cost</h3>
+                                    <p data-i18n="gd.c2p">Cloud AI is free until it isn't: subscriptions, usage caps and per-token pricing add up. Local AI costs electricity, once you have the hardware.</p>
+                                </article>
+                                <article class="m-card">
+                                    <h3 data-i18n="gd.c3t">Offline</h3>
+                                    <p data-i18n="gd.c3p">A local model answers on a plane, in a cabin, during an outage. Cloud AI needs the internet — always.</p>
+                                </article>
+                                <article class="m-card">
+                                    <h3 data-i18n="gd.c4t">Power</h3>
+                                    <p data-i18n="gd.c4p">The biggest cloud models are still stronger than what fits in your RAM. But mid-size local models are shockingly good for everyday tasks — writing, summarizing, coding help, document Q&amp;A.</p>
+                                </article>
+                                <article class="m-card">
+                                    <h3 data-i18n="gd.c5t">Control</h3>
+                                    <p data-i18n="gd.c5p">No content policy enforced by a distant company, no sudden deprecation, no terms-of-service surprises. The model is a file on your disk.</p>
+                                </article>
+                                <article class="m-card">
+                                    <h3 data-i18n="gd.c6t">Speed</h3>
+                                    <p data-i18n="gd.c6p">A good GPU answers faster than a network round-trip to a datacenter. A weak CPU is slower than cloud — honest trade-off.</p>
+                                </article>
+                            </div>
+                        </section>
+
+                        <section class="editorial-block">
+                            <h2 class="editorial-h2" data-i18n="gd.s4t">What do you need to run it?</h2>
+                            <p class="editorial-p" data-i18n-html="gd.s4p">Less than you think. Modern local AI models are compressed versions — called <strong>quantized models</strong> — that trade a little quality for a lot of size. A laptop with 8&nbsp;GB of RAM can run capable models; a gaming PC with a dedicated GPU can run impressive ones.</p>
+                            <p class="editorial-p" data-i18n-html="gd.s4p2"><strong>Rule of thumb:</strong> the model file should fit comfortably in your RAM or VRAM. 16&nbsp;GB of RAM handles most mid-size models well; a GPU with 8&nbsp;GB+ of VRAM makes them fast. Auralyne reads your hardware and suggests the right model automatically — no guesswork.</p>
+                        </section>
+
+                        <section class="editorial-block">
+                            <h2 class="editorial-h2" data-i18n="gd.s5t">Is local AI really private?</h2>
+                            <p class="editorial-p" data-i18n="gd.s5p">For the model itself, yes — inference happens on your hardware and your prompts never leave the machine. The caveats are worth knowing: some apps add cloud features on top (telemetry, sync, account login). Auralyne is built differently: zero telemetry, no account, open source — privacy is architectural, not a promise.</p>
+                            <p class="editorial-p" data-i18n-html="gd.s5p2">One honest note: local AI models can still <em>generate</em> wrong or biased answers — they are not magic, just software running on your desk. Always verify what matters.</p>
+                        </section>
+
+                        <section class="editorial-block">
+                            <h2 class="editorial-h2" data-i18n="gd.s6t">How do I start?</h2>
+                            <p class="editorial-p" data-i18n-html="gd.s6p">Download <a href="../download.html">Auralyne</a> — it is free and open source. On first launch it detects your hardware, downloads the right AI engine and suggests models that fit your PC. Pick one, start chatting. Your first local AI conversation is minutes away, not hours of configuration.</p>
+                            <p class="editorial-p" data-i18n-html="gd.s6p2">Want to go further? Auralyne Flow lets the AI actually <em>use</em> your computer — open apps, fill forms, organize files — while you watch and stay in control. And the <a href="../features.html">features page</a> lists everything else it can do.</p>
+                        </section>
+
+                        <section class="editorial-block">
+                            <div class="summary-panel">
+                                <div class="summary-panel-head" data-i18n="gd.sum.label">In a nutshell</div>
+                                <p style="margin:0;color:var(--text-primary);font-size:0.98rem;" data-i18n="gd.sum.text">Local AI = an AI model running on your own computer. Private by default, free to use, works offline — and now easy enough for anyone to try with Auralyne.</p>
+                            </div>
+                        </section>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>Auralyne</h3>
+                    <ul>
+                        <li><a href="../features.html">Features</a></li>
+                        <li><a href="../download.html">Download</a></li>
+                        <li><a href="../changelog.html">Changelog</a></li>
+                        <li><a href="../index.html#decouvrir">Philosophy</a></li>
+                        <li><a href="../index.html#connecteurs">MCP connectors</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Privacy</h3>
+                    <ul>
+                        <li><a href="../google-privacy.html">Google &amp; MCP data</a></li>
+                        <li><a href="../privacy.html">Privacy policy</a></li>
+                        <li><a href="../cookies.html">Cookies</a></li>
+                        <li><a href="../legal-notice.html">Legal notice</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Open Source</h3>
+                    <ul>
+                        <li><a href="https://github.com/auralyne/auralyne" target="_blank" rel="noopener noreferrer">GitHub repo</a></li>
+                        <li><a href="https://github.com/auralyne/auralyne/releases/" target="_blank" rel="noopener noreferrer">Releases</a></li>
+                        <li><a href="https://github.com/auralyne/auralyne/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">Security policy</a></li>
+                        <li><a href="https://github.com/auralyne/auralyne/issues" target="_blank" rel="noopener noreferrer">Report a bug</a></li>
+                        <li><a href="../contact.html">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="wrap footer-bottom-inner">
+                <span>Auralyne · Local AI. Real hardware. Your ideas. (Built by Jorel · MIT License)</span>
+                <span><span data-gh-version>v0.1.69</span> · <span data-gh-stars>3</span> ★ on GitHub</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../app.js" defer></script>
+    <script src="../i18n.js" defer></script>
+</body>
+</html>
