@@ -7,6 +7,7 @@ import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import vm from "node:vm";
+import { validateSitemap } from "./validate-sitemap.mjs";
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const BASE = "https://auralyne.github.io";
@@ -237,3 +238,12 @@ sm += `</urlset>\n`;
 writeFileSync(join(ROOT, "sitemap.xml"), sm);
 
 console.log(`wrote ${written} pages + sitemap.xml (${sitemapUrls.length} urls)`);
+
+/* Fail the build if the sitemap is malformed or points at missing pages. */
+const { errors: smErrors } = validateSitemap();
+if (smErrors.length) {
+    console.error("sitemap validation FAILED:");
+    smErrors.forEach((e) => console.error("  - " + e));
+    process.exit(1);
+}
+console.log("sitemap validated OK");
