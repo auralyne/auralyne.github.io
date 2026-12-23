@@ -23,9 +23,9 @@ if (coarsePointer || smallScreen) {
     CONFIG.bokeh = false;
 }
 
-const host = document.getElementById('wildlife-host');
-if (host) {
+const hosts = document.querySelectorAll('.wildlife-host');
+const fauna = new URLSearchParams(location.search).get('fauna');
+hosts.forEach((host) => {
     mountWildlife(host);
-    const fauna = new URLSearchParams(location.search).get('fauna');
     if (fauna) setWildlifeSpecies(fauna);
-}
+});

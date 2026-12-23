@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Qwen4-35B-A3B review — benchmarks, memory requirements and honest verdict</title>
+    <meta name="description" content="Qwen4-35B-A3B is Alibaba&#39;s first open-weight Qwen4 model: 35B total, ~3B active per token, 1M context, Apache 2.0. Real benchmarks vs Qwen3.8 and Muse Glimmer, local memory math and when the API beats self-hosting.">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+    <meta name="theme-color" content="#ddecd5" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#152114" media="(prefers-color-scheme: dark)">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), interest-cohort=(), browsing-topics=()">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://api.github.com; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests;">
+    <link rel="canonical" href="https://auralyne.github.io/blog/qwen4-35b-a3b.html">
+    <link rel="alternate" hreflang="en" href="https://auralyne.github.io/blog/qwen4-35b-a3b.html">
+    <link rel="alternate" hreflang="fr" href="https://auralyne.github.io/fr/blog/qwen4-35b-a3b.html">
+    <link rel="alternate" hreflang="x-default" href="https://auralyne.github.io/blog/qwen4-35b-a3b.html">
+    >
+    >
+    >
+    <link rel="icon" type="image/png" href="../assets/auralyne-logo.png">
+
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:site_name" content="Auralyne">
+    <meta property="og:title" content="Qwen4-35B-A3B review — benchmarks, memory requirements and honest verdict">
+    <meta property="og:description" content="Qwen4-35B-A3B is Alibaba&#39;s first open-weight Qwen4 model: 35B total, ~3B active per token, 1M context, Apache 2.0. Real benchmarks vs Qwen3.8 and Muse Glimmer, local memory math and when the API beats self-hosting.">
+    <meta property="og:url" content="https://auralyne.github.io/blog/qwen4-35b-a3b.html">
+    <meta property="og:image" content="https://auralyne.github.io/assets/og-cover.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Auralyne app preview — local AI on PC">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Qwen4-35B-A3B review — benchmarks, memory requirements and honest verdict">
+    <meta name="twitter:description" content="Qwen4-35B-A3B is Alibaba&#39;s first open-weight Qwen4 model: 35B total, ~3B active per token, 1M context, Apache 2.0. Real benchmarks vs Qwen3.8 and Muse Glimmer, local memory math and when the API beats self-hosting.">
+    <meta name="twitter:image" content="https://auralyne.github.io/assets/og-cover.png">
+
+    <link rel="dns-prefetch" href="https://api.github.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../styles.css">
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem("auralyne_site_theme");
+                var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+                if (saved === "dark" || (saved !== "light" && prefersDark)) {
+                    document.documentElement.classList.add("dark");
+                }
+            } catch (_) {}
+        })();
+    </script>
+    <!-- ld-article -->
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"Article","headline":"Qwen4-35B-A3B review — benchmarks, memory requirements and honest verdict","description":"Qwen4-35B-A3B is Alibaba's first open-weight Qwen4 model: 35B total, ~3B active per token, 1M context, Apache 2.0. Real benchmarks vs Qwen3.8 and Muse Glimmer, local memory math and when the API beats self-hosting.","inLanguage":"en","datePublished":"2026-12-23","dateModified":"2026-12-23","author":{"@type":"Organization","name":"Auralyne"},"publisher":{"@type":"Organization","name":"Auralyne","logo":{"@type":"ImageObject","url":"https://auralyne.github.io/assets/auralyne-logo.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://auralyne.github.io/blog/qwen4-35b-a3b.html"},"image":"https://auralyne.github.io/assets/og-cover.png"}
+    </script>
+</head></head></head></head></head>
+<body data-page="blog-post" data-i18n-title="off">
+    <header class="site-header">
+        <div class="nav-inner">
+            <a href="../index.html" class="brand">
+                <img src="../assets/auralyne-logo.png" alt="Logo Auralyne" width="28" height="28" decoding="async">
+                <span>Auralyne</span>
+            </a>
+
+            <nav class="nav-links" id="nav-links" aria-label="Main navigation">
+                <a href="../index.html#decouvrir" data-i18n="nav.discover">Explore</a>
+                <a href="../download.html" data-i18n="nav.download">Download</a>
+                <a href="../features.html" data-i18n="nav.features">Features</a>
+                <a href="../blog.html" data-i18n="nav.blog">Blog</a>
+            </nav>
+
+            <div class="nav-actions">
+                <select id="lang-select" class="lang-select" aria-label="Language">
+                    <option value="fr">FR</option>
+                    <option value="en">EN</option>
+                    <option value="es">ES</option>
+                    <option value="de">DE</option>
+                    <option value="pt">PT</option>
+                    <option value="hi">हिं</option>
+                    <option value="zh">中文</option>
+                    <option value="ja">日本語</option>
+                </select>
+                <button type="button" class="icon-btn" id="theme-toggle-btn" title="Toggle light / dark" aria-label="Toggle light / dark">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+                </button>
+                <a class="m-btn m-btn-primary" style="height:36px;padding:0 14px;font-size:0.84rem;" href="https://github.com/auralyne/auralyne" target="_blank" rel="noopener noreferrer">
+                    <span>GitHub</span>
+                    <svg class="px-arrow" viewBox="0 0 30 30" fill="none" aria-hidden="true"><path d="M13 5H9V9H13V5Z" fill="currentColor"/><path d="M17 9H13V13H17V9Z" fill="currentColor"/><path d="M21 13H17V17H21V13Z" fill="currentColor"/><path d="M17 17H13V21H17V17Z" fill="currentColor"/><path d="M13 21H9V25H13V21Z" fill="currentColor"/></svg>
+                </a>
+                <button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="Open menu" aria-expanded="false">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+    <main>
+        <div class="article-stage">
+            <div class="article-margins" aria-hidden="true">
+                <div class="wildlife-host"></div>
+            </div>
+            <div class="wrap article-wrap">
+                <div class="article-grid">
+                    <aside class="article-toc">
+                        <span class="article-toc-label" data-i18n="bl.toc">On this page</span>
+                        <nav>
+                        <a href="#s1" data-i18n="bq.s1t">The first open weights of the Qwen4 generation</a>
+                        <a href="#s2" data-i18n="bq.s2t">The anatomy: 57 billion parameters wearing a 35B name</a>
+                        <a href="#s3" data-i18n="bq.s3t">What it is really worth: honest benchmarks</a>
+                        <a href="#s4" data-i18n="bq.s4t">Running it locally: the real memory math</a>
+                        <a href="#s5" data-i18n="bq.s5t">API vs local: the math that changes everything</a>
+                        <a href="#s6" data-i18n="bq.s6t">Against Muse Glimmer 1.5 and the rest of the field</a>
+                        <a href="#s7" data-i18n="bq.s7t">The verdict — and where it fits in Auralyne</a>
+                        </nav>
+                    </aside>
+                    <article class="article-col">
+                        <header class="article-head">
+                            <h1 class="article-title" data-i18n="bq.title">Qwen4-35B-A3B: what Alibaba's first open Qwen4 is really worth</h1>
+                            <p class="article-meta"><span data-i18n="bq.date">December 2026</span> &middot; <span data-i18n="bq.read">12 min read</span></p>
+                        </header>
+                        <hr class="article-sep">
+                        <section class="editorial-block" id="s1">
+                            <h2 class="editorial-h2" data-i18n="bq.s1t">The first open weights of the Qwen4 generation</h2>
+                            <div class="article-body" data-i18n-html="bq.s1p"><p>On December 4, 2026, Alibaba published the weights of <strong>Qwen4-35B-A3B</strong> on Hugging Face — the first open-weight release of the Qwen4 family, inaugurated a few weeks earlier with the API-only Qwen4-Max (2.4 trillion parameters). The model ships under <strong>Apache 2.0</strong>: commercial use, fine-tuning and redistribution are all allowed, no strings attached. Official weights come in BF16 (~114&nbsp;GB) and FP8 (~60&nbsp;GB); the community quickly produced GGUF quants for llama.cpp, Ollama, vLLM and SGLang.</p><p>It is a multimodal model — text, image and video go in, text comes out — with a native context window of <strong>1,048,576 tokens</strong>. On paper that is the same context class as the frontier APIs, on hardware you own. The catch, as always with open weights, is that the spec sheet describes potential, not your GPU. Let's do the real math.</p></div>
+                        </section>
+                        <section class="editorial-block" id="s2">
+                            <h2 class="editorial-h2" data-i18n="bq.s2t">The anatomy: 57 billion parameters wearing a 35B name</h2>
+                            <div class="article-body" data-i18n-html="bq.s2p"><p>The '35B' in the name counts only the language-model core. Add the <strong>20.5-billion-parameter n-gram embedding table</strong> (a per-layer lookup that gives the model cheap access to local patterns) and the <strong>2-billion-parameter multi-token prediction head</strong> — a small draft network that guesses several tokens ahead for speculative decoding — and the checkpoint on disk is closer to <strong>~57B parameters</strong>. That is why a '35B' model downloads at ~37&nbsp;GB in Q4_K_M, not the ~20&nbsp;GB you would expect.</p><p>The architecture itself is the interesting part. The 40 layers are organized in blocks of <strong>three Gated DeltaNet linear-attention layers followed by one Qwen Sparse Attention layer</strong>, repeated ten times. Linear attention compresses history into a fixed-size state — cheap memory-wise — while the sparse attention layers periodically recover exact detail. That hybrid is what makes a 1M-token context feasible on consumer hardware: the KV cache does not grow linearly with context the way pure transformers do.</p><p>The MoE layer holds <strong>256 experts, of which 8 routed plus 1 shared activate per token</strong> — roughly <strong>3B active parameters per token</strong> (the launch post rounds it to ~3.8B depending on what is counted). Generation speed therefore behaves like a 3B model while knowledge capacity behaves like a 35B one. The MTP head adds up to <strong>~22% faster decoding</strong> in quantized builds — Alibaba measured it on an M5 Mac.</p></div>
+                        </section>
+                        <section class="editorial-block" id="s3">
+                            <h2 class="editorial-h2" data-i18n="bq.s3t">What it is really worth: honest benchmarks</h2>
+                            <div class="article-body" data-i18n-html="bq.s3p"><p>Independent scoring comes from Artificial Analysis, which puts Qwen4-35B-A3B at <strong>25 on its Intelligence Index</strong> (xhigh effort) — well below Qwen4-Max's 43 and the frontier tier (Claude Opus 5.5: 59, GPT-6.2 Astra: 62). Alibaba's own comparison table is more flattering: against its predecessor Qwen3.8-Flash-Next (125B total, 6B active), the little Qwen4 wins <strong>6 of 12 benchmarks</strong> — 61.8 vs 58.7 on DeepSWE, but 16.1 vs 27.1 on FrontierCode-AA. Against the dense Qwen3.8-27B it wins 10 of 12, losing only GPQA (86.9 vs 89.2).</p><p>Read that correctly: a 3B-active model trading blows with a 6B-active 125B model is genuinely impressive — it means the architecture extracts more from each active parameter than last generation's. But it is still a mid-tier model on hard reasoning and long-horizon agentic work. Alibaba itself warns that on multi-turn agent tasks, <strong>low reasoning effort can increase total latency and token consumption</strong> through insufficient analysis followed by retries — a real trap when you are watching your context window.</p><p>One more honesty note: most head-to-head numbers are vendor-published or single-benchmark aggregations. Treat 'ties with models 4× its size' as directional, not gospel — but the Artificial Analysis index is independently run, and 25 for a locally-runnable model is a strong score in 2026.</p></div>
+                        </section>
+                        <section class="editorial-block" id="s4">
+                            <h2 class="editorial-h2" data-i18n="bq.s4t">Running it locally: the real memory math</h2>
+                            <div class="article-body" data-i18n-html="bq.s4p"><p>Full-precision weights are out of reach for almost everyone: BF16 needs ~114&nbsp;GB, FP8 ~60&nbsp;GB. The realistic path is quantization — the default <strong>Ollama Q4_K_M pull is ~37&nbsp;GB</strong>. Community reports say it runs well with roughly <strong>32&nbsp;GB of combined VRAM and RAM</strong>, because only ~3B parameters are active per token: the GPU holds the hot weights and experts, system RAM absorbs the rest.</p><ul><li><strong>24&nbsp;GB GPU (RTX 3090/4090):</strong> Q4_K_M with partial CPU offload — usable, but expect the offload tax on long contexts.</li><li><strong>32&nbsp;GB+ unified memory (Mac, Strix Halo):</strong> the sweet spot — the whole Q4 fits, MoE models shine on bandwidth-rich unified memory.</li><li><strong>16&nbsp;GB GPU:</strong> tight. Q3/IQ3 quants or heavy offload; quality drops but it runs.</li><li><strong>CPU-only:</strong> possible at small quants, but decode speed makes it a background-task model, not a chat model.</li></ul><p>Decode speed is the pleasant surprise: because only ~3B parameters fire per token, generation feels like a small model even though the file is 37&nbsp;GB. The MTP head pushes it further — measurable gains on Apple Silicon and CUDA builds. Context is the other caveat: 1M tokens is the architectural ceiling, but the practical KV cache still costs memory — plan for 32k-128k depending on your budget, not the marketing number.</p></div>
+                        </section>
+                        <section class="editorial-block" id="s5">
+                            <h2 class="editorial-h2" data-i18n="bq.s5t">API vs local: the math that changes everything</h2>
+                            <div class="article-body" data-i18n-html="bq.s5p"><p>If self-hosting is not your thing, QwenCloud serves the same model as <code>qwen4-35b-a3b</code> at <strong>$0.06 per million input tokens and $0.36 per million output</strong> (cache reads: $0.003/M). Worked example — 12M input + 2M output tokens per month: <strong>$1.44/month</strong>. Compare: Qwen4-Max on the same workload costs ~$27/month, Claude 5.5 Sonnet ~$88, GPT-6.2 Astra ~$176. For high-volume triage, extraction and first-pass code edits, the API is absurdly cheap.</p><p>The API also exposes <code>reasoning_effort</code> — <code>low</code>, <code>high</code> (default) or <code>xhigh</code>, plus <code>off</code> for fast unthinking answers. On local builds the equivalent is the thinking toggle in llama.cpp/Ollama. The trade-off is the usual one: API = convenience + no hardware floor, local = privacy + zero marginal cost + offline. For a desktop agent like Auralyne Flow that needs to see your screen and act on it, local stops being a preference and becomes the point.</p></div>
+                        </section>
+                        <section class="editorial-block" id="s6">
+                            <h2 class="editorial-h2" data-i18n="bq.s6t">Against Muse Glimmer 1.5 and the rest of the field</h2>
+                            <div class="article-body" data-i18n-html="bq.s6p"><p>The most interesting comparison right now is <strong>Muse Glimmer 1.5</strong> — Meta's 30B dense model, also Apache 2.0, also released in December 2026. Artificial Analysis scores it <strong>31 vs Qwen4's 25</strong>, the highest of any open weights model under 40B parameters, ahead of some models more than 30 times its size on agentic coding. Its secret weapon is token efficiency: it finishes index tasks with <strong>~74.5k output tokens vs Qwen4's ~278.7k</strong> — 3.7× less chain-of-thought sprawl, which translates to faster wall-clock completion even though dense decode is slower per token.</p><p>The trade-off is knowledge. Glimmer's AA-Omniscience accuracy sits at ~21% and it declines to answer 51% of questions — conservative, hallucination-conscious, but thin on closed-book facts. Qwen4 scores better on knowledge benchmarks and multilingual coverage. Practical read: <strong>pick Glimmer 1.5 for agentic coding loops</strong> where token burn and task completion matter, <strong>pick Qwen4-35B-A3B for chat, documents, multilingual work and multimodal input</strong>. Both run locally; both are Apache 2.0; the 'best' depends on what you actually do all day.</p></div>
+                        </section>
+                        <section class="editorial-block" id="s7">
+                            <h2 class="editorial-h2" data-i18n="bq.s7t">The verdict — and where it fits in Auralyne</h2>
+                            <div class="article-body" data-i18n-html="bq.s7p"><p>Qwen4-35B-A3B is the most capable open-weight model you can realistically run on a 24-32&nbsp;GB machine in 2026, and that is not a small claim — it trades blows with models four times its total size on agentic benchmarks while decoding at 3B speed. It is not a frontier model: Qwen4-Max, Claude and GPT still win on hard multi-step reasoning. But for local chat, document work, coding assistance and desktop automation, the gap has narrowed to 'very good' vs 'excellent', not 'toy' vs 'serious'.</p><p>In Auralyne, search <strong>qwen4</strong> in the model picker — Q4_K_M quants are in the catalog with the GPU fit checker estimating VRAM before you download. The context ladder applies (default 12k, tunable up), and the thinking toggle maps to the model's reasoning effort. Our honest recommendation: if your machine has 24&nbsp;GB+ of usable memory, this is the model to try first — and if agentic coding is your main workload, benchmark Muse Glimmer 1.5 side by side. Both are free, both are open, and both respect the machine they run on.</p></div>
+                        </section>
+                        <section class="editorial-block">
+                            <div class="summary-panel">
+                                <div class="summary-panel-head" data-i18n="bq.sumLabel">In short</div>
+                                <p style="margin:0;color:var(--text-primary);font-size:0.98rem;" data-i18n="bq.sum">Qwen4-35B-A3B is the most capable open-weight local model for 24-32GB machines in 2026: MoE speed of a 3B, knowledge of a 35B, multimodal input and a 1M context — all under Apache 2.0. It is not a frontier model, but it ties with models four times its size on several agentic benchmarks.</p>
+                            </div>
+                        </section>
+                    </article>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>Auralyne</h3>
+                    <ul>
+                        <li><a href="../features.html" data-i18n="nav.features">Features</a></li>
+                        <li><a href="../download.html" data-i18n="nav.download">Download</a></li>
+                        <li><a href="../blog.html" data-i18n="nav.blog">Blog</a></li>
+                        <li><a href="../changelog.html" data-i18n="ft.changelog">Changelog</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3 data-i18n="ft.hpriv">Privacy</h3>
+                    <ul>
+                        <li><a href="../google-privacy.html" data-i18n="ft.gdata">Google &amp; MCP data</a></li>
+                        <li><a href="../privacy.html" data-i18n="ft.priv">Privacy policy</a></li>
+                        <li><a href="../cookies.html" data-i18n="ft.cookies">Cookies</a></li>
+                        <li><a href="../legal-notice.html" data-i18n="ft.legal">Legal notice</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Open Source</h3>
+                    <ul>
+                        <li><a href="https://github.com/auralyne/auralyne" target="_blank" rel="noopener noreferrer" data-i18n="ft.ghrepo">GitHub repo</a></li>
+                        <li><a href="https://github.com/auralyne/auralyne/releases/" target="_blank" rel="noopener noreferrer" data-i18n="ft.releases">Releases</a></li>
+                        <li><a href="https://github.com/auralyne/auralyne/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer" data-i18n="ft.sec">Security policy</a></li>
+                        <li><a href="https://github.com/auralyne/auralyne/issues" target="_blank" rel="noopener noreferrer" data-i18n="ft.bug">Report a bug</a></li>
+                        <li><a href="../contact.html" data-i18n="ft.contact">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="wrap footer-bottom-inner">
+                <span data-i18n="ft.note">Auralyne · Local AI. Real hardware. Your ideas. (Built by Jorel · MIT License)</span>
+                <span><span data-gh-version>v0.1.35</span> · <span data-gh-stars>3</span> ★ on GitHub</span>
+            </div>
+        </div>
+
+        <div class="mistral-spectrum" aria-hidden="true">
+            <div class="spectrum-band spectrum-band--1"></div>
+            <div class="spectrum-band spectrum-band--2"></div>
+            <div class="spectrum-band spectrum-band--3">
+                <svg class="spectrum-pixel-sprout" width="44" height="40" viewBox="0 0 44 40" fill="none">
+                    <rect x="18" y="16" width="8" height="24" fill="#101013"/>
+                    <rect x="4" y="12" width="14" height="8" fill="#101013"/>
+                    <rect x="26" y="4" width="14" height="8" fill="#101013"/>
+                    <rect x="4" y="4" width="8" height="8" fill="#101013"/>
+                    <rect x="26" y="12" width="8" height="8" fill="#101013"/>
+                </svg>
+            </div>
+        </div>
+    </footer>
+
+    <script defer src="../i18n.js"></script>
+    <script defer src="../wildlife-bundle.js"></script>
+    <script defer src="../app.js"></script>
+</body>
+</html>

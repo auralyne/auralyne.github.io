@@ -22,6 +22,33 @@
     <link rel="alternate" hreflang="zh" href="https://auralyne.github.io/zh/download.html">
     <link rel="alternate" hreflang="ja" href="https://auralyne.github.io/ja/download.html">
     <link rel="alternate" hreflang="x-default" href="https://auralyne.github.io/download.html">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     <link rel="icon" type="image/png" href="../assets/auralyne-logo.png">
     <!-- Structured Data -->
     <script type="application/ld+json">
@@ -64,10 +91,9 @@
 
             <nav class="nav-links" id="nav-links" aria-label="Main navigation">
                 <a href="index.html#decouvrir" data-i18n="nav.discover">जानें</a>
-                <a href="index.html#simple" data-i18n="nav.simple">आसान इस्तेमाल</a>
-                <a href="index.html#connecteurs" data-i18n="nav.mcp">कनेक्टर</a>
+                <a href="download.html" data-i18n="nav.download">डाउनलोड</a>
                 <a href="/features.html" data-i18n="nav.features">विशेषताएँ</a>
-                <a href="google-privacy.html" class="nav-privacy" data-i18n="nav.privacy">Google और गोपनीयता</a>
+                <a href="/blog.html" data-i18n="nav.blog">ब्लॉग</a>
             </nav>
 
             <div class="nav-actions">
@@ -99,16 +125,12 @@
         <section class="dl-page">
             <div class="wrap">
                 <div class="dl-hero">
+                    <div id="wildlife-host" class="wildlife-host" aria-hidden="true"></div>
                     <span class="eyebrow eyebrow--green"><span data-gh-version>v0.1.35</span> · MIT · <span data-gh-stars>3</span> ★</span>
                     <h1 class="dl-title" data-i18n-html="dl.heroTitle">आपका AI.<br><em>आपके PC पर।</em></h1>
                     <p class="dl-lead" data-i18n="dl.pageLead">मुफ़्त, ओपन सोर्स और बिना खाते के। नीचे अपना सिस्टम चुनें — इंस्टॉलर बाकी संभाल लेगा।</p>
 
                     <div class="dl-hero-cta" id="dl-hero-cta"><!-- Filled dynamically by app.js --></div>
-
-                    <div class="dl-hero-meta">
-                        <span data-i18n="dl.heroMeta">Windows · Linux · macOS · ओपन सोर्स · ज़ीरो टेलीमेट्री</span>
-                        <a href="https://github.com/auralyne/auralyne/releases/" target="_blank" rel="noopener noreferrer" data-i18n="dl.allVersions">GitHub पर सभी वर्शन ↗</a>
-                    </div>
                 </div>
 
                 <!-- Per-OS file listings -->
@@ -191,37 +213,36 @@
                 <div class="footer-col">
                     <h3>Auralyne</h3>
                     <ul>
-                        <li><a href="download.html">Download</a></li>
-                        <li><a href="index.html#decouvrir">Philosophy</a></li>
-                        <li><a href="index.html#simple">No tech skills</a></li>
-                        <li><a href="index.html#connecteurs">MCP connectors</a></li>
+                        <li><a href="/features.html" data-i18n="nav.features">विशेषताएँ</a></li>
+                        <li><a href="download.html" data-i18n="nav.download">डाउनलोड</a></li>
+                        <li><a href="/blog.html" data-i18n="nav.blog">ब्लॉग</a></li>
+                        <li><a href="/changelog.html" data-i18n="ft.changelog">चेंजलॉग</a></li>
                     </ul>
                 </div>
                 <div class="footer-col">
-                    <h3>Privacy</h3>
+                    <h3 data-i18n="ft.hpriv">गोपनीयता</h3>
                     <ul>
-                        <li><a href="google-privacy.html">Google &amp; MCP data</a></li>
-                        <li><a href="privacy.html">Privacy policy</a></li>
-                        <li><a href="cookies.html">Cookies</a></li>
-                        <li><a href="legal-notice.html">Legal notice</a></li>
+                        <li><a href="google-privacy.html" data-i18n="ft.gdata">Google और MCP डेटा</a></li>
+                        <li><a href="privacy.html" data-i18n="ft.priv">गोपनीयता नीति</a></li>
+                        <li><a href="cookies.html" data-i18n="ft.cookies">कुकीज़</a></li>
+                        <li><a href="legal-notice.html" data-i18n="ft.legal">कानूनी सूचना</a></li>
                     </ul>
                 </div>
                 <div class="footer-col">
                     <h3>Open Source</h3>
                     <ul>
-                        <li><a href="https://github.com/auralyne/auralyne" target="_blank" rel="noopener noreferrer">GitHub repo</a></li>
-                        <li><a href="https://github.com/auralyne/auralyne/releases/" target="_blank" rel="noopener noreferrer">Releases</a></li>
-                        <li><a href="https://github.com/auralyne/auralyne/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">Security policy</a></li>
-                        <li><a href="https://github.com/auralyne/auralyne/issues" target="_blank" rel="noopener noreferrer">Report a bug</a></li>
-                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="https://github.com/auralyne/auralyne" target="_blank" rel="noopener noreferrer" data-i18n="ft.ghrepo">GitHub रिपॉज़िटरी</a></li>
+                        <li><a href="https://github.com/auralyne/auralyne/releases/" target="_blank" rel="noopener noreferrer" data-i18n="ft.releases">रिलीज़</a></li>
+                        <li><a href="https://github.com/auralyne/auralyne/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer" data-i18n="ft.sec">सुरक्षा नीति</a></li>
+                        <li><a href="https://github.com/auralyne/auralyne/issues" target="_blank" rel="noopener noreferrer" data-i18n="ft.bug">बग की रिपोर्ट करें</a></li>
+                        <li><a href="contact.html" data-i18n="ft.contact">संपर्क</a></li>
                     </ul>
                 </div>
             </div>
-        </div>
 
         <div class="footer-bottom">
             <div class="wrap footer-bottom-inner">
-                <span>Auralyne · Local AI. Real hardware. Your ideas. (Built by Jorel · MIT License)</span>
+                <span data-i18n="ft.note">Auralyne · लोकल AI. असली हार्डवेयर. आपके विचार. (Jorel द्वारा · MIT लाइसेंस)</span>
                 <span><span data-gh-version>v0.1.35</span> · <span data-gh-stars>3</span> ★ on GitHub</span>
             </div>
         </div>
@@ -311,6 +332,7 @@
     </div>
 
     <script defer src="../i18n.js"></script>
+    <script defer src="../wildlife-bundle.js"></script>
     <script defer src="../app.js"></script>
 </body>
 </html>

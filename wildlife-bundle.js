@@ -562,7 +562,10 @@
   // engine/PixelWildlife.js
   function mountWildlife(host) {
     if (!host) return null;
-    if (wildlifeShared && !wildlifeShared.destroyed()) {
+    // Site pages may legitimately have several hosts at once (article
+    // margins). The shared/adopt path is only for temporary takeover hosts;
+    // opt in via data-wildlife-adopt so margin hosts stay independent.
+    if (wildlifeShared && !wildlifeShared.destroyed() && host.hasAttribute("data-wildlife-adopt")) {
       wildlifeShared.adopt(host);
       return wildlifeShared.handle;
     }
@@ -1558,12 +1561,12 @@
         CONFIG.density = 0.3;
         CONFIG.bokeh = false;
       }
-      var host = document.getElementById("wildlife-host");
-      if (host) {
+      var hosts = document.querySelectorAll(".wildlife-host");
+      var fauna = new URLSearchParams(location.search).get("fauna");
+      hosts.forEach(function (host) {
         mountWildlife(host);
-        const fauna = new URLSearchParams(location.search).get("fauna");
         if (fauna) setWildlifeSpecies(fauna);
-      }
+      });
     }
   });
   require_wildlife_boot();

@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog — Auralyne | Notes de terrain sur l'IA locale</title>
+    <meta name="description" content="Le blog Auralyne : pourquoi nous construisons l&#39;IA locale, comment fonctionne Auralyne Flow, des tests de modèles honnêtes et des guides pratiques — gratuit, open source, privé par conception.">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+    <meta name="theme-color" content="#ddecd5" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#152114" media="(prefers-color-scheme: dark)">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), interest-cohort=(), browsing-topics=()">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://api.github.com; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests;">
+    <link rel="canonical" href="https://auralyne.github.io/fr/blog.html">
+    <link rel="alternate" hreflang="en" href="https://auralyne.github.io/blog.html">
+    <link rel="alternate" hreflang="fr" href="https://auralyne.github.io/fr/blog.html">
+    <link rel="alternate" hreflang="x-default" href="https://auralyne.github.io/blog.html">
+
+
+
+    <link rel="icon" type="image/png" href="../assets/auralyne-logo.png">
+
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:site_name" content="Auralyne">
+    <meta property="og:title" content="Blog — Auralyne | Notes de terrain sur l&#39;IA locale">
+    <meta property="og:description" content="Le blog Auralyne : pourquoi nous construisons l&#39;IA locale, comment fonctionne Auralyne Flow, des tests de modèles honnêtes et des guides pratiques — gratuit, open source, privé par conception.">
+    <meta property="og:url" content="https://auralyne.github.io/fr/blog.html">
+    <meta property="og:image" content="https://auralyne.github.io/assets/og-cover.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Auralyne app preview — local AI on PC">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Blog — Auralyne | Notes de terrain sur l&#39;IA locale">
+    <meta name="twitter:description" content="Le blog Auralyne : pourquoi nous construisons l&#39;IA locale, comment fonctionne Auralyne Flow, des tests de modèles honnêtes et des guides pratiques — gratuit, open source, privé par conception.">
+    <meta name="twitter:image" content="https://auralyne.github.io/assets/og-cover.png">
+
+    <link rel="dns-prefetch" href="https://api.github.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../styles.css">
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem("auralyne_site_theme");
+                var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+                if (saved === "dark" || (saved !== "light" && prefersDark)) {
+                    document.documentElement.classList.add("dark");
+                }
+            } catch (_) {}
+        })();
+    </script>
+</head>
+<body data-page="blog" data-i18n-title="off">
+    <header class="site-header">
+        <div class="nav-inner">
+            <a href="index.html" class="brand">
+                <img src="../assets/auralyne-logo.png" alt="Logo Auralyne" width="28" height="28" decoding="async">
+                <span>Auralyne</span>
+            </a>
+
+            <nav class="nav-links" id="nav-links" aria-label="Main navigation">
+                <a href="index.html#decouvrir" data-i18n="nav.discover">Découvrir</a>
+                <a href="download.html" data-i18n="nav.download">Télécharger</a>
+                <a href="features.html" data-i18n="nav.features">Fonctionnalités</a>
+                <a href="blog.html" data-i18n="nav.blog">Blog</a>
+            </nav>
+
+            <div class="nav-actions">
+                <select id="lang-select" class="lang-select" aria-label="Language">
+                    <option value="fr">FR</option>
+                    <option value="en">EN</option>
+                    <option value="es">ES</option>
+                    <option value="de">DE</option>
+                    <option value="pt">PT</option>
+                    <option value="hi">हिं</option>
+                    <option value="zh">中文</option>
+                    <option value="ja">日本語</option>
+                </select>
+                <button type="button" class="icon-btn" id="theme-toggle-btn" title="Toggle light / dark" aria-label="Toggle light / dark">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+                </button>
+                <a class="m-btn m-btn-primary" style="height:36px;padding:0 14px;font-size:0.84rem;" href="https://github.com/auralyne/auralyne" target="_blank" rel="noopener noreferrer">
+                    <span>GitHub</span>
+                    <svg class="px-arrow" viewBox="0 0 30 30" fill="none" aria-hidden="true"><path d="M13 5H9V9H13V5Z" fill="currentColor"/><path d="M17 9H13V13H17V9Z" fill="currentColor"/><path d="M21 13H17V17H21V13Z" fill="currentColor"/><path d="M17 17H13V21H17V17Z" fill="currentColor"/><path d="M13 21H9V25H13V21Z" fill="currentColor"/></svg>
+                </a>
+                <button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="Open menu" aria-expanded="false">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+    <main>
+        <section class="mistral-hero">
+            <div id="wildlife-host" class="wildlife-host" aria-hidden="true"></div>
+            <div class="wrap hero-inner">
+                <div class="hero-content">
+                    <span class="eyebrow" data-i18n="bl.eyebrow">bl.eyebrow</span>
+                    <h1 class="hero-title" data-i18n-html="bl.title">Notes de terrain<br>sur l'IA locale.</h1>
+                    <p class="hero-lead" data-i18n-html="bl.lead">Benchmarks, carnets de développement et comparatifs honnêtes de l'équipe qui construit Auralyne — pour celles et ceux qui préfèrent faire tourner l'IA sur leur propre machine.</p>
+                </div>
+                <div class="hero-bottom-bar">
+                    <span class="eyebrow" data-i18n="hero.pill">Licence MIT · Zéro télémétrie</span>
+                    <div class="hero-meta-row">
+                        <span data-i18n="hero.metaOs">Windows · Linux · macOS</span>
+                        <span>·</span>
+                        <a href="google-privacy.html" style="text-decoration:underline;" data-i18n="hero.metaPrivacy">Transparence Google</a>
+                        <span>·</span>
+                        <a href="https://github.com/auralyne/auralyne/releases/" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;" data-i18n="hero.metaReleases">Releases GitHub</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        
+        <div class="section-band">
+            <div class="wrap">
+                <div class="editorial-shell">
+                    <div class="editorial-main">
+                        <section class="editorial-block">
+                            <div class="blog-toolbar">
+                                <input type="search" id="blog-search" class="blog-search" data-i18n-ph="bl.search" placeholder="Rechercher un article…" aria-label="Search articles">
+                                <div class="blog-filters" id="blog-filters">
+                                    <button type="button" class="blog-chip is-active" data-cat="all" data-i18n="bl.catAll">Tous</button>
+                                    <button type="button" class="blog-chip" data-cat="product" data-i18n="bl.catProduct">Produit</button>
+                                    <button type="button" class="blog-chip" data-cat="guides" data-i18n="bl.catGuides">Guides</button>
+                                    <button type="button" class="blog-chip" data-cat="models" data-i18n="bl.catModels">Modèles</button>
+                                    <button type="button" class="blog-chip" data-cat="compare" data-i18n="bl.catCompare">Comparatifs</button>
+                                </div>
+                            </div>
+                            <p class="blog-empty" id="blog-empty" data-i18n="bl.noResults" hidden>Aucun article ne correspond — essayez une autre recherche ou catégorie.</p>
+                            <div class="blog-grid" id="blog-grid">
+                                <a class="blog-card m-card" href="blog/auralyne-vs-local-ai-apps.html" data-category="compare" data-search="auralyne vs lm studio ollama gpt4all jan msty local ai apps comparison which app">
+                                    <span class="blog-card-meta" data-i18n="bv.date">décembre 2026</span>
+                                    <h2 class="blog-card-title" data-i18n="bv.title">Auralyne vs LM Studio, Ollama, GPT4All, Jan et Msty</h2>
+                                    <p class="blog-card-ex" data-i18n="bv.excerpt">Toutes les apps d'IA locale comparées honnêtement : moteurs, confidentialité, documents, agents et prix — et où Auralyne se situe vraiment.</p>
+                                    <span class="blog-card-foot"><span class="blog-card-cat" data-i18n="bl.catCompare">Comparatifs</span><span class="blog-card-more" data-i18n="bl.read">bl.read</span></span>
+                                </a>
+                                <a class="blog-card m-card" href="blog/muse-glimmer-30b.html" data-category="models" data-search="muse glimmer 30b meta open source agentic model benchmark apache">
+                                    <span class="blog-card-meta" data-i18n="bg.date">décembre 2026</span>
+                                    <h2 class="blog-card-title" data-i18n="bg.title">Muse Glimmer 1.5 30B : le modèle local le plus fort de Meta, testé honnêtement</h2>
+                                    <p class="blog-card-ex" data-i18n="bg.excerpt">Un modèle dense 30B de Meta qui dépasse des modèles à poids ouverts 30× plus gros sur le code agentique — disséqué avec de vrais benchmarks, le vrai matériel requis et un verdict honnête.</p>
+                                    <span class="blog-card-foot"><span class="blog-card-cat" data-i18n="bl.catModels">Modèles</span><span class="blog-card-more" data-i18n="bl.read">bl.read</span></span>
+                                </a>
+                                <a class="blog-card m-card" href="blog/qwen4-35b-a3b.html" data-category="models" data-search="qwen4 35b a3b moe benchmark gguf local model memory vram vs muse glimmer alibaba">
+                                    <span class="blog-card-meta" data-i18n="bq.date">décembre 2026</span>
+                                    <h2 class="blog-card-title" data-i18n="bq.title">Qwen4-35B-A3B : ce que vaut vraiment le premier Qwen4 ouvert d'Alibaba</h2>
+                                    <p class="blog-card-ex" data-i18n="bq.excerpt">35 milliards de paramètres, 3 milliards actifs, un contexte de 1M de tokens et une licence Apache 2.0 — les premiers poids ouverts de la génération Qwen4, disséqués avec de vrais benchmarks, le vrai calcul mémoire et un verdict honnête.</p>
+                                    <span class="blog-card-foot"><span class="blog-card-cat" data-i18n="bl.catModels">Modèles</span><span class="blog-card-more" data-i18n="bl.read">bl.read</span></span>
+                                </a>
+                                <a class="blog-card m-card" href="blog/local-ai-in-practice.html" data-category="guides" data-search="local ai how it works hardware ram vram gpu quantization context guide beginner">
+                                    <span class="blog-card-meta" data-i18n="bf.date">décembre 2026</span>
+                                    <h2 class="blog-card-title" data-i18n="bf.title">L'IA locale en pratique : ce qui fonctionne vraiment en 2026</h2>
+                                    <p class="blog-card-ex" data-i18n="bf.excerpt">RAM vs VRAM, quantification, fenêtres de contexte et attentes réalistes — le guide de terrain que nous aurions aimé avoir au départ.</p>
+                                    <span class="blog-card-foot"><span class="blog-card-cat" data-i18n="bl.catGuides">Guides</span><span class="blog-card-more" data-i18n="bl.read">bl.read</span></span>
+                                </a>
+                                <a class="blog-card m-card" href="blog/auralyne-flow.html" data-category="product" data-search="auralyne flow desktop agent computer use screenshots mouse keyboard control">
+                                    <span class="blog-card-meta" data-i18n="ba.date">décembre 2026</span>
+                                    <h2 class="blog-card-title" data-i18n="ba.title">Auralyne Flow : un agent IA qui vit dans votre chat</h2>
+                                    <p class="blog-card-ex" data-i18n="ba.excerpt">Décrivez une tâche en langage naturel — Flow observe l'écran, planifie les étapes et pilote votre souris et votre clavier, pendant que vous gardez le contrôle.</p>
+                                    <span class="blog-card-foot"><span class="blog-card-cat" data-i18n="bl.catProduct">Produit</span><span class="blog-card-more" data-i18n="bl.read">bl.read</span></span>
+                                </a>
+                                <a class="blog-card m-card" href="blog/why-auralyne.html" data-category="product" data-search="why auralyne local ai private open source cloud chatgpt alternative story">
+                                    <span class="blog-card-meta" data-i18n="bw.date">décembre 2026</span>
+                                    <h2 class="blog-card-title" data-i18n="bw.title">Pourquoi nous avons créé Auralyne</h2>
+                                    <p class="blog-card-ex" data-i18n="bw.excerpt">L'IA cloud est pratique jusqu'à ce que vos données, votre portefeuille ou votre curiosité disent le contraire. Voici le raisonnement derrière un assistant local-first.</p>
+                                    <span class="blog-card-foot"><span class="blog-card-cat" data-i18n="bl.catProduct">Produit</span><span class="blog-card-more" data-i18n="bl.read">bl.read</span></span>
+                                </a>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>Auralyne</h3>
+                    <ul>
+                        <li><a href="features.html" data-i18n="nav.features">Fonctionnalités</a></li>
+                        <li><a href="download.html" data-i18n="nav.download">Télécharger</a></li>
+                        <li><a href="blog.html" data-i18n="nav.blog">Blog</a></li>
+                        <li><a href="changelog.html" data-i18n="ft.changelog">Journal des versions</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3 data-i18n="ft.hpriv">Confidentialité</h3>
+                    <ul>
+                        <li><a href="google-privacy.html" data-i18n="ft.gdata">Données Google &amp; MCP</a></li>
+                        <li><a href="privacy.html" data-i18n="ft.priv">Politique de confidentialité</a></li>
+                        <li><a href="cookies.html" data-i18n="ft.cookies">Cookies</a></li>
+                        <li><a href="legal-notice.html" data-i18n="ft.legal">Mentions légales</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Open Source</h3>
+                    <ul>
+                        <li><a href="https://github.com/auralyne/auralyne" target="_blank" rel="noopener noreferrer" data-i18n="ft.ghrepo">Dépôt GitHub</a></li>
+                        <li><a href="https://github.com/auralyne/auralyne/releases/" target="_blank" rel="noopener noreferrer" data-i18n="ft.releases">Releases</a></li>
+                        <li><a href="https://github.com/auralyne/auralyne/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer" data-i18n="ft.sec">Politique de sécurité</a></li>
+                        <li><a href="https://github.com/auralyne/auralyne/issues" target="_blank" rel="noopener noreferrer" data-i18n="ft.bug">Signaler un bug</a></li>
+                        <li><a href="contact.html" data-i18n="ft.contact">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="wrap footer-bottom-inner">
+                <span data-i18n="ft.note">Auralyne · IA locale, matériels réels, vos idées. (Créé par Jorel · Licence MIT)</span>
+                <span><span data-gh-version>v0.1.35</span> · <span data-gh-stars>3</span> ★ on GitHub</span>
+            </div>
+        </div>
+
+        <div class="mistral-spectrum" aria-hidden="true">
+            <div class="spectrum-band spectrum-band--1"></div>
+            <div class="spectrum-band spectrum-band--2"></div>
+            <div class="spectrum-band spectrum-band--3">
+                <svg class="spectrum-pixel-sprout" width="44" height="40" viewBox="0 0 44 40" fill="none">
+                    <rect x="18" y="16" width="8" height="24" fill="#101013"/>
+                    <rect x="4" y="12" width="14" height="8" fill="#101013"/>
+                    <rect x="26" y="4" width="14" height="8" fill="#101013"/>
+                    <rect x="4" y="4" width="8" height="8" fill="#101013"/>
+                    <rect x="26" y="12" width="8" height="8" fill="#101013"/>
+                </svg>
+            </div>
+        </div>
+    </footer>
+
+    <script defer src="../i18n.js"></script>
+    <script defer src="../wildlife-bundle.js"></script>
+    <script defer src="../app.js"></script>
+    <script>
+    (function () {
+        var grid = document.getElementById('blog-grid');
+        var search = document.getElementById('blog-search');
+        var chips = document.querySelectorAll('#blog-filters .blog-chip');
+        var empty = document.getElementById('blog-empty');
+        if (!grid || !search) return;
+        var cards = Array.prototype.slice.call(grid.querySelectorAll('.blog-card'));
+        var cat = 'all';
+        function apply() {
+            var q = search.value.trim().toLowerCase();
+            var visible = 0;
+            cards.forEach(function (c) {
+                var okCat = cat === 'all' || c.getAttribute('data-category') === cat;
+                var okQ = !q || (c.getAttribute('data-search') || '').indexOf(q) !== -1
+                    || c.textContent.toLowerCase().indexOf(q) !== -1;
+                var show = okCat && okQ;
+                c.style.display = show ? '' : 'none';
+                if (show) visible++;
+            });
+            if (empty) empty.hidden = visible > 0;
+        }
+        search.addEventListener('input', apply);
+        chips.forEach(function (chip) {
+            chip.addEventListener('click', function () {
+                chips.forEach(function (c) { c.classList.remove('is-active'); });
+                chip.classList.add('is-active');
+                cat = chip.getAttribute('data-category');
+                apply();
+            });
+        });
+    })();
+    </script>
+</body>
+</html>

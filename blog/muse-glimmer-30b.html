@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muse Glimmer 1.5 30B review — benchmarks, hardware needs and honest verdict</title>
+    <meta name="description" content="Muse Glimmer 1.5 is Meta&#39;s 30B dense open model: highest Intelligence Index under 40B (31), 1M context, Apache 2.0. Real agentic coding benchmarks, memory math, weaknesses and who should run it.">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+    <meta name="theme-color" content="#ddecd5" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#152114" media="(prefers-color-scheme: dark)">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), interest-cohort=(), browsing-topics=()">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://api.github.com; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests;">
+    <link rel="canonical" href="https://auralyne.github.io/blog/muse-glimmer-30b.html">
+    <link rel="alternate" hreflang="en" href="https://auralyne.github.io/blog/muse-glimmer-30b.html">
+    <link rel="alternate" hreflang="fr" href="https://auralyne.github.io/fr/blog/muse-glimmer-30b.html">
+    <link rel="alternate" hreflang="x-default" href="https://auralyne.github.io/blog/muse-glimmer-30b.html">
+    >
+    >
+    >
+    <link rel="icon" type="image/png" href="../assets/auralyne-logo.png">
+
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:site_name" content="Auralyne">
+    <meta property="og:title" content="Muse Glimmer 1.5 30B review — benchmarks, hardware needs and honest verdict">
+    <meta property="og:description" content="Muse Glimmer 1.5 is Meta&#39;s 30B dense open model: highest Intelligence Index under 40B (31), 1M context, Apache 2.0. Real agentic coding benchmarks, memory math, weaknesses and who should run it.">
+    <meta property="og:url" content="https://auralyne.github.io/blog/muse-glimmer-30b.html">
+    <meta property="og:image" content="https://auralyne.github.io/assets/og-cover.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Auralyne app preview — local AI on PC">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Muse Glimmer 1.5 30B review — benchmarks, hardware needs and honest verdict">
+    <meta name="twitter:description" content="Muse Glimmer 1.5 is Meta&#39;s 30B dense open model: highest Intelligence Index under 40B (31), 1M context, Apache 2.0. Real agentic coding benchmarks, memory math, weaknesses and who should run it.">
+    <meta name="twitter:image" content="https://auralyne.github.io/assets/og-cover.png">
+
+    <link rel="dns-prefetch" href="https://api.github.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../styles.css">
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem("auralyne_site_theme");
+                var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+                if (saved === "dark" || (saved !== "light" && prefersDark)) {
+                    document.documentElement.classList.add("dark");
+                }
+            } catch (_) {}
+        })();
+    </script>
+    <!-- ld-article -->
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"Article","headline":"Muse Glimmer 1.5 30B review — benchmarks, hardware needs and honest verdict","description":"Muse Glimmer 1.5 is Meta's 30B dense open model: highest Intelligence Index under 40B (31), 1M context, Apache 2.0. Real agentic coding benchmarks, memory math, weaknesses and who should run it.","inLanguage":"en","datePublished":"2026-12-23","dateModified":"2026-12-23","author":{"@type":"Organization","name":"Auralyne"},"publisher":{"@type":"Organization","name":"Auralyne","logo":{"@type":"ImageObject","url":"https://auralyne.github.io/assets/auralyne-logo.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://auralyne.github.io/blog/muse-glimmer-30b.html"},"image":"https://auralyne.github.io/assets/og-cover.png"}
+    </script>
+</head></head></head></head></head>
+<body data-page="blog-post" data-i18n-title="off">
+    <header class="site-header">
+        <div class="nav-inner">
+            <a href="../index.html" class="brand">
+                <img src="../assets/auralyne-logo.png" alt="Logo Auralyne" width="28" height="28" decoding="async">
+                <span>Auralyne</span>
+            </a>
+
+            <nav class="nav-links" id="nav-links" aria-label="Main navigation">
+                <a href="../index.html#decouvrir" data-i18n="nav.discover">Explore</a>
+                <a href="../download.html" data-i18n="nav.download">Download</a>
+                <a href="../features.html" data-i18n="nav.features">Features</a>
+                <a href="../blog.html" data-i18n="nav.blog">Blog</a>
+            </nav>
+
+            <div class="nav-actions">
+                <select id="lang-select" class="lang-select" aria-label="Language">
+                    <option value="fr">FR</option>
+                    <option value="en">EN</option>
+                    <option value="es">ES</option>
+                    <option value="de">DE</option>
+                    <option value="pt">PT</option>
+                    <option value="hi">हिं</option>
+                    <option value="zh">中文</option>
+                    <option value="ja">日本語</option>
+                </select>
+                <button type="button" class="icon-btn" id="theme-toggle-btn" title="Toggle light / dark" aria-label="Toggle light / dark">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+                </button>
+                <a class="m-btn m-btn-primary" style="height:36px;padding:0 14px;font-size:0.84rem;" href="https://github.com/auralyne/auralyne" target="_blank" rel="noopener noreferrer">
+                    <span>GitHub</span>
+                    <svg class="px-arrow" viewBox="0 0 30 30" fill="none" aria-hidden="true"><path d="M13 5H9V9H13V5Z" fill="currentColor"/><path d="M17 9H13V13H17V9Z" fill="currentColor"/><path d="M21 13H17V17H21V13Z" fill="currentColor"/><path d="M17 17H13V21H17V17Z" fill="currentColor"/><path d="M13 21H9V25H13V21Z" fill="currentColor"/></svg>
+                </a>
+                <button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="Open menu" aria-expanded="false">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+    <main>
+        <div class="article-stage">
+            <div class="article-margins" aria-hidden="true">
+                <div class="wildlife-host"></div>
+            </div>
+            <div class="wrap article-wrap">
+                <div class="article-grid">
+                    <aside class="article-toc">
+                        <span class="article-toc-label" data-i18n="bl.toc">On this page</span>
+                        <nav>
+                        <a href="#s1" data-i18n="bg.s1t">What it actually is</a>
+                        <a href="#s2" data-i18n="bg.s2t">Dense anatomy: 52 layers and a very cheap KV cache</a>
+                        <a href="#s3" data-i18n="bg.s3t">The benchmarks: agentic coding, honestly scored</a>
+                        <a href="#s4" data-i18n="bg.s4t">Where it falls down — read this before you download</a>
+                        <a href="#s5" data-i18n="bg.s5t">Running it locally: what actually works</a>
+                        <a href="#s6" data-i18n="bg.s6t">Glimmer 1.5 vs Qwen4-35B-A3B: which one is yours</a>
+                        <a href="#s7" data-i18n="bg.s7t">The verdict — and where it fits in Auralyne</a>
+                        </nav>
+                    </aside>
+                    <article class="article-col">
+                        <header class="article-head">
+                            <h1 class="article-title" data-i18n="bg.title">Muse Glimmer 1.5 30B: Meta's strongest local model, honestly reviewed</h1>
+                            <p class="article-meta"><span data-i18n="bg.date">December 2026</span> &middot; <span data-i18n="bg.read">11 min read</span></p>
+                        </header>
+                        <hr class="article-sep">
+                        <section class="editorial-block" id="s1">
+                            <h2 class="editorial-h2" data-i18n="bg.s1t">What it actually is</h2>
+                            <div class="article-body" data-i18n-html="bg.s1p"><p>Released by Meta Superintelligence Labs on <strong>December 18, 2026</strong>, Muse Glimmer 1.5 is a <strong>30-billion-parameter dense multimodal model</strong> under Apache 2.0 — free for commercial use, fine-tuning and redistribution. 'Dense' matters here: unlike the mixture-of-experts Qwen4-35B-A3B, every parameter fires for every token. That makes it slower per token but more predictable per quality, and it is the same 29.6B backbone as the original Muse Glimmer, overhauled for agentic work.</p><p>Inputs are text, image and video; output is text. The context window jumped from 131k tokens in version 1.0 to <strong>1,048,576</strong>. A ~1.8B ViT-G/14 vision encoder handles the visual side. Meta does not serve it on its own API at launch — you run it yourself or through third-party providers like DeepInfra.</p></div>
+                        </section>
+                        <section class="editorial-block" id="s2">
+                            <h2 class="editorial-h2" data-i18n="bg.s2t">Dense anatomy: 52 layers and a very cheap KV cache</h2>
+                            <div class="article-body" data-i18n-html="bg.s2p"><p>The text decoder keeps the 52-layer architecture of Muse Glimmer 1.0 but restructures attention into a repeating pattern of <strong>three local (sliding-window) layers for every one global layer</strong>. That ratio is the trick: 39 of the 52 layers only attend to a small local window, so the KV cache stays around <strong>13&nbsp;KiB per token in FP16</strong> — an order of magnitude leaner than a full-attention model of the same size. Practical consequence: <strong>300K+ tokens of context fit in 24&nbsp;GB of VRAM</strong>, which is what makes the 1M headline usable on a single consumer GPU.</p><p>Meta also ships a <strong>DFlash-2 speculative drafter (~1.88&nbsp;GB)</strong> — a small companion model that guesses tokens ahead so the big model verifies instead of generating from scratch. Community testing reports noticeably faster decode with it loaded. Combined with dense-but-lean attention, the result is a model that is slow on paper per token but finishes real tasks fast because it thinks less.</p></div>
+                        </section>
+                        <section class="editorial-block" id="s3">
+                            <h2 class="editorial-h2" data-i18n="bg.s3t">The benchmarks: agentic coding, honestly scored</h2>
+                            <div class="article-body" data-i18n-html="bg.s3p"><p>Artificial Analysis v5.1 (independent, December 2026) gives Muse Glimmer 1.5 a score of <strong>31 on its Intelligence Index</strong> — the highest of any open weights model under 40B parameters, seven points ahead of Qwen4-35B-A3B's 25 and ahead of open models more than 30× its size. The gains over Muse Glimmer 1.0 are dramatic: the index jumped from 6 to 31, Terminal-Bench 4.1 from 0.5% to 34.8%, FrontierCode-AA from 1.3% to 26.2%.</p><p>The standout numbers: <strong>DeepSWE 74.1</strong>, <strong>FrontierCode-AA 26.2</strong> — roughly level with Kimi K3.1 Pro (25.5) despite that model having 2.8 trillion parameters — <strong>Terminal-Bench 4.1 at 34.8%</strong>, and AutomationBench-AA at 65.0. On OSWorld (computer use) it scores 32.1 vs Qwen4's 17.2. This is a model built for agents that use tools, not for answering trivia.</p><p>And here is the real story: token efficiency. Glimmer completes index tasks with <strong>~74.5k output tokens vs Qwen4's ~278.7k</strong> — 3.7× less chain-of-thought. Artificial Analysis measured it at 117 minutes per index task vs a 30.8-minute median, so it is not fast — but it finishes with far less rambling. For agentic loops where every token costs context window, that efficiency compounds.</p></div>
+                        </section>
+                        <section class="editorial-block" id="s4">
+                            <h2 class="editorial-h2" data-i18n="bg.s4t">Where it falls down — read this before you download</h2>
+                            <div class="article-body" data-i18n-html="bg.s4p"><p>Knowledge is the weakness, and it is a real one. On AA-Omniscience — closed-book factual accuracy — Glimmer 1.5 scores ~21% and <strong>declines to answer 51% of questions</strong>. That conservatism cuts hallucination (34% vs 84% for version 1.0) but also means it frequently says 'I don't know' where Qwen4 would take a reasoned guess. Multilingual coverage is thinner too.</p><p>Prose is the other casualty. Users across community reports describe the writing as <strong>robotically terse</strong> — efficient for code and tool calls, flat for creative writing, emails and roleplay. If you want a model that writes nicely, this is not it.</p><p>Speed per task is also a caveat: 117 minutes per intelligence-index task is nearly 4× the median. The model thinks carefully (or refuses to), and wall-clock time reflects that. And hardware-wise it is not lightweight: <strong>24-32&nbsp;GB of VRAM or 32-64&nbsp;GB of unified memory</strong> is the realistic floor for the good quants; 16&nbsp;GB means dropping to 3-bit and accepting the quality hit.</p></div>
+                        </section>
+                        <section class="editorial-block" id="s5">
+                            <h2 class="editorial-h2" data-i18n="bg.s5t">Running it locally: what actually works</h2>
+                            <div class="article-body" data-i18n-html="bg.s5p"><p>GGUF quants are available across the usual runtimes — llama.cpp, Ollama, vLLM, SGLang. A Q4_K_M build of the 29.6B backbone lands around ~18&nbsp;GB, which fits a 24&nbsp;GB card with room for a large context thanks to that lean KV cache. The recommended pairing is <strong>Q4_K_M + the DFlash-2 drafter</strong>: the drafter's 1.88&nbsp;GB buys back decode speed that dense attention would otherwise tax.</p><ul><li><strong>24&nbsp;GB GPU:</strong> Q4_K_M + drafter, 100-300K context comfortably.</li><li><strong>32-64&nbsp;GB Apple Silicon / unified memory:</strong> Q5/Q6 quants, full context headroom — the best experience.</li><li><strong>16&nbsp;GB GPU:</strong> Q3 quants only; usable for agentic tasks, degraded for knowledge work.</li><li><strong>CPU-only:</strong> technically possible, practically painful — dense 30B decode on CPU is minutes per response.</li></ul><p>Reasoning effort matters more than usual here: the model supports low/high/xhigh tiers, and the default xhigh produces the benchmark numbers but also the longest thinking traces. For interactive use, dropping to high or low dramatically cuts time-to-answer.</p></div>
+                        </section>
+                        <section class="editorial-block" id="s6">
+                            <h2 class="editorial-h2" data-i18n="bg.s6t">Glimmer 1.5 vs Qwen4-35B-A3B: which one is yours</h2>
+                            <div class="article-body" data-i18n-html="bg.s6p"><p>These two are the open-weight finalists of late 2026, and they are genuinely different animals. <strong>Glimmer 1.5 wins on agentic coding</strong> — higher intelligence index (31 vs 25), dramatically less thinking-token burn, better computer-use scores. <strong>Qwen4-35B-A3B wins on knowledge, multilingual coverage and multimodal headroom</strong> — better closed-book accuracy, stronger multilingual benchmarks, and a MoE architecture that decodes faster per token on the same hardware.</p><p>The practical matrix: if your day is <strong>coding agents, tool use, multi-step automation</strong> — Glimmer 1.5. If your day is <strong>chat, documents, translation, image understanding, general knowledge work</strong> — Qwen4-35B-A3B. Both are Apache 2.0, both fit in 24&nbsp;GB with quants, and both are in Auralyne's catalog. The honest answer is that the best local model is the one matched to your actual workload, not the one with the biggest benchmark number.</p></div>
+                        </section>
+                        <section class="editorial-block" id="s7">
+                            <h2 class="editorial-h2" data-i18n="bg.s7t">The verdict — and where it fits in Auralyne</h2>
+                            <div class="article-body" data-i18n-html="bg.s7p"><p>Muse Glimmer 1.5 is the strongest local agentic-coding model under 40B parameters, full stop — it beats open models 30× its size on the benchmarks that matter for tool-using agents, and it does it while burning a fraction of the thinking tokens. Its weaknesses are real but specific: closed-book knowledge, creative prose, and patience-requiring latency. If those are not your workload, it is the pick.</p><p>In Auralyne, search <strong>glimmer</strong> or <strong>muse</strong> in the model picker — GGUF quants are in the catalog with fit checking before download. For coding agents and desktop automation tasks (including Auralyne Flow workflows), this is the model we would benchmark first on a 24&nbsp;GB+ machine. Pair it with Qwen4-35B-A3B for the knowledge-and-chat side and you have the two best open local models of 2026 running on your own hardware — free, private, and honest about what they are.</p></div>
+                        </section>
+                        <section class="editorial-block">
+                            <div class="summary-panel">
+                                <div class="summary-panel-head" data-i18n="bg.sumLabel">In short</div>
+                                <p style="margin:0;color:var(--text-primary);font-size:0.98rem;" data-i18n="bg.sum">Muse Glimmer 1.5 is the strongest local agentic-coding model under 40B parameters: dense 30B, Apache 2.0, 1M context, and it finishes tasks with ~3.7× fewer thinking tokens than Qwen4-35B-A3B. Weak on closed-book knowledge and creative prose — pick it for coding agents, not for trivia.</p>
+                            </div>
+                        </section>
+                    </article>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>Auralyne</h3>
+                    <ul>
+                        <li><a href="../features.html" data-i18n="nav.features">Features</a></li>
+                        <li><a href="../download.html" data-i18n="nav.download">Download</a></li>
+                        <li><a href="../blog.html" data-i18n="nav.blog">Blog</a></li>
+                        <li><a href="../changelog.html" data-i18n="ft.changelog">Changelog</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3 data-i18n="ft.hpriv">Privacy</h3>
+                    <ul>
+                        <li><a href="../google-privacy.html" data-i18n="ft.gdata">Google &amp; MCP data</a></li>
+                        <li><a href="../privacy.html" data-i18n="ft.priv">Privacy policy</a></li>
+                        <li><a href="../cookies.html" data-i18n="ft.cookies">Cookies</a></li>
+                        <li><a href="../legal-notice.html" data-i18n="ft.legal">Legal notice</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Open Source</h3>
+                    <ul>
+                        <li><a href="https://github.com/auralyne/auralyne" target="_blank" rel="noopener noreferrer" data-i18n="ft.ghrepo">GitHub repo</a></li>
+                        <li><a href="https://github.com/auralyne/auralyne/releases/" target="_blank" rel="noopener noreferrer" data-i18n="ft.releases">Releases</a></li>
+                        <li><a href="https://github.com/auralyne/auralyne/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer" data-i18n="ft.sec">Security policy</a></li>
+                        <li><a href="https://github.com/auralyne/auralyne/issues" target="_blank" rel="noopener noreferrer" data-i18n="ft.bug">Report a bug</a></li>
+                        <li><a href="../contact.html" data-i18n="ft.contact">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="wrap footer-bottom-inner">
+                <span data-i18n="ft.note">Auralyne · Local AI. Real hardware. Your ideas. (Built by Jorel · MIT License)</span>
+                <span><span data-gh-version>v0.1.35</span> · <span data-gh-stars>3</span> ★ on GitHub</span>
+            </div>
+        </div>
+
+        <div class="mistral-spectrum" aria-hidden="true">
+            <div class="spectrum-band spectrum-band--1"></div>
+            <div class="spectrum-band spectrum-band--2"></div>
+            <div class="spectrum-band spectrum-band--3">
+                <svg class="spectrum-pixel-sprout" width="44" height="40" viewBox="0 0 44 40" fill="none">
+                    <rect x="18" y="16" width="8" height="24" fill="#101013"/>
+                    <rect x="4" y="12" width="14" height="8" fill="#101013"/>
+                    <rect x="26" y="4" width="14" height="8" fill="#101013"/>
+                    <rect x="4" y="4" width="8" height="8" fill="#101013"/>
+                    <rect x="26" y="12" width="8" height="8" fill="#101013"/>
+                </svg>
+            </div>
+        </div>
+    </footer>
+
+    <script defer src="../i18n.js"></script>
+    <script defer src="../wildlife-bundle.js"></script>
+    <script defer src="../app.js"></script>
+</body>
+</html>

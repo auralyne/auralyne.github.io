@@ -46,7 +46,14 @@ const PAGES = [
     /* New SEO pages — English + French only for now (partial rollout). */
     { file: "features.html", slug: "features.html", titleKey: "fx.seoTitle", descKey: "fx.seoDesc", langs: ["en", "fr"] },
     { file: "changelog.html", slug: "changelog.html", titleKey: "cl.seoTitle", descKey: "cl.seoDesc", langs: ["en", "fr"] },
-    { file: "guides/what-is-local-ai.html", slug: "guides/what-is-local-ai.html", titleKey: "gd.seoTitle", descKey: "gd.seoDesc", langs: ["en", "fr"] },
+    { file: "guides/what-is-local-ai.html", slug: "guides/what-is-local-ai.html", titleKey: "gd.seoTitle", descKey: "gd.seoDesc", langs: ["en", "fr"], schema: "TechArticle" },
+    { file: "blog.html", slug: "blog.html", titleKey: "bl.seoTitle", descKey: "bl.seoDesc", langs: ["en", "fr"] },
+    { file: "blog/auralyne-flow.html", slug: "blog/auralyne-flow.html", titleKey: "ba.seoTitle", descKey: "ba.seoDesc", langs: ["en", "fr"], schema: "Article" },
+    { file: "blog/why-auralyne.html", slug: "blog/why-auralyne.html", titleKey: "bw.seoTitle", descKey: "bw.seoDesc", langs: ["en", "fr"], schema: "Article" },
+    { file: "blog/local-ai-in-practice.html", slug: "blog/local-ai-in-practice.html", titleKey: "bf.seoTitle", descKey: "bf.seoDesc", langs: ["en", "fr"], schema: "Article" },
+    { file: "blog/qwen4-35b-a3b.html", slug: "blog/qwen4-35b-a3b.html", titleKey: "bq.seoTitle", descKey: "bq.seoDesc", langs: ["en", "fr"], schema: "Article" },
+    { file: "blog/muse-glimmer-30b.html", slug: "blog/muse-glimmer-30b.html", titleKey: "bg.seoTitle", descKey: "bg.seoDesc", langs: ["en", "fr"], schema: "Article" },
+    { file: "blog/auralyne-vs-local-ai-apps.html", slug: "blog/auralyne-vs-local-ai-apps.html", titleKey: "bv.seoTitle", descKey: "bv.seoDesc", langs: ["en", "fr"], schema: "Article" },
 ];
 
 /* slug → set of languages that have a prerendered page (for link fixing) */
@@ -169,6 +176,32 @@ function fixPageLinks(html, lang) {
     );
 }
 
+/* Article/TechArticle JSON-LD for blog posts and guides — idempotent via
+   the ld-article marker so re-running stays clean. */
+function injectArticleLd(html, page, lang) {
+    if (!page.schema) return html;
+    html = html.replace(/\s*<!-- ld-article -->[\s\S]*?<\/script>/, "");
+    const ld = {
+        "@context": "https://schema.org",
+        "@type": page.schema,
+        "headline": t(lang, page.titleKey),
+        "description": t(lang, page.descKey),
+        "inLanguage": lang,
+        "datePublished": "2026-12-23",
+        "dateModified": new Date().toISOString().slice(0, 10),
+        "author": { "@type": "Organization", "name": "Auralyne" },
+        "publisher": {
+            "@type": "Organization",
+            "name": "Auralyne",
+            "logo": { "@type": "ImageObject", "url": `${BASE}/assets/auralyne-logo.png` }
+        },
+        "mainEntityOfPage": { "@type": "WebPage", "@id": urlFor(lang, page.slug) },
+        "image": `${BASE}/assets/og-cover.png`
+    };
+    const block = `    <!-- ld-article -->\n    <script type="application/ld+json">\n    ${JSON.stringify(ld)}\n    </script>\n`;
+    return html.replace("</head>", `${block}</head>`);
+}
+
 let written = 0;
 const sitemapUrls = [];
 for (const page of PAGES) {
@@ -177,6 +210,7 @@ for (const page of PAGES) {
         let html = applyHead(src, page, lang);
         html = applyPlaceholders(html, lang);
         html = applyI18n(html, lang);
+        html = injectArticleLd(html, page, lang);
         if (lang !== "en") {
             html = prefixAssets(html, page.slug);
             html = fixPageLinks(html, lang);

@@ -2121,6 +2121,20 @@ html.dark .modal-dialog {
         display: grid;
     }
 
+    /* Very small phones: the nav actions overflow the bar and push the
+       menu button offscreen. Compact the language select and drop the
+       GitHub button (still reachable in the footer). */
+    @media (max-width: 560px) {
+        .nav-actions .m-btn {
+            display: none;
+        }
+        .lang-select {
+            height: 32px;
+            padding: 0 6px;
+            max-width: 68px;
+        }
+    }
+
     .download-actions .m-btn {
         width: 100%;
     }
@@ -2194,5 +2208,505 @@ html.dark .modal-dialog {
 @media (max-width: 640px) {
     .contact-grid {
         grid-template-columns: 1fr;
+    }
+}
+
+/* ==================== Blog index ==================== */
+.blog-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 16px;
+    margin-top: 18px;
+}
+
+.blog-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    text-decoration: none;
+    color: inherit;
+}
+
+.blog-card-meta {
+    font-family: var(--font-mono, monospace);
+    font-size: 0.74rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-tertiary);
+}
+
+.blog-card-title {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin: 0;
+    color: var(--text-primary);
+    line-height: 1.3;
+}
+
+.blog-card-ex {
+    margin: 0;
+    font-size: 0.92rem;
+    color: var(--text-tertiary);
+    flex: 1;
+}
+
+.blog-card-more {
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--auralyne-green);
+    margin-top: 4px;
+}
+
+/* ==================== Blog article ==================== */
+.article-stage {
+    position: relative;
+    overflow: hidden;
+}
+
+.article-stage .wildlife-host {
+    position: absolute;
+    inset: 0;
+}
+
+.article-col {
+    position: relative;
+    z-index: 2;
+}
+
+.article-head {
+    margin-bottom: 40px;
+}
+
+.article-back {
+    display: inline-block;
+    font-size: 0.84rem;
+    color: var(--text-tertiary);
+    text-decoration: none;
+    margin-bottom: 22px;
+}
+
+.article-back:hover {
+    color: var(--text-primary);
+}
+
+.article-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.9rem, 4vw, 2.7rem);
+    font-weight: 700;
+    line-height: 1.15;
+    margin: 10px 0 14px;
+    color: var(--text-primary);
+}
+
+.article-meta {
+    font-size: 0.85rem;
+    color: var(--text-tertiary);
+    margin: 0;
+}
+
+/* ==================== Compact page hero (subpages) ==================== */
+.page-hero {
+    position: relative;
+    height: auto;
+    min-height: 68vh;
+    min-height: 68svh;
+    background: var(--bg-primary);
+    width: 100%;
+    border-bottom: 1px solid var(--border-primary);
+    overflow: hidden;
+}
+
+.page-hero .hero-inner {
+    height: auto;
+    min-height: 68vh;
+    min-height: 68svh;
+    justify-content: center;
+    padding-top: calc(var(--nav-h) + 40px);
+    padding-bottom: 56px;
+}
+
+.page-hero .hero-content {
+    flex: none;
+    padding-top: 0;
+    padding-bottom: 0;
+    max-width: 720px;
+}
+
+.page-hero .hero-title {
+    font-size: clamp(1.9rem, 3.4vw, 3rem);
+    margin: 12px 0 14px;
+}
+
+.page-hero .hero-lead {
+    font-size: clamp(0.98rem, 1.2vw, 1.08rem);
+    max-width: 56ch;
+}
+
+.page-hero .hero-bottom-bar {
+    margin-top: clamp(28px, 4vh, 44px);
+}
+
+/* ==================== Download hero wildlife ==================== */
+/* Full-viewport hero: breaks out of .wrap so the wildlife layer covers the
+   whole screen, like the homepage mistral-hero. */
+.dl-hero {
+    position: relative;
+    width: 100vw;
+    max-width: none;
+    margin: 0 0 clamp(56px, 8vw, 96px) calc(50% - 50vw);
+    height: 100vh;
+    height: 100svh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+    padding: calc(var(--nav-h) + 24px) 24px 48px;
+    box-sizing: border-box;
+}
+
+.dl-hero > :not(.wildlife-host) {
+    position: relative;
+    z-index: 1;
+}
+
+.dl-hero .dl-title,
+.dl-hero .dl-lead,
+.dl-hero .dl-hero-cta,
+.dl-hero .dl-hero-meta,
+.dl-hero .eyebrow {
+    max-width: 780px;
+}
+
+.dl-page {
+    padding-top: 0;
+}
+
+/* ==================== Blog toolbar / filters ==================== */
+.blog-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 22px;
+}
+
+.blog-search {
+    flex: 1 1 260px;
+    max-width: 420px;
+    padding: 10px 16px;
+    border-radius: 10px;
+    border: 1px solid var(--border-primary);
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 0.92rem;
+}
+
+.blog-search:focus {
+    outline: none;
+    border-color: var(--auralyne-green);
+}
+
+.blog-filters {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.blog-chip {
+    padding: 7px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--border-primary);
+    background: transparent;
+    color: var(--text-secondary);
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all .15s ease;
+}
+
+.blog-chip:hover {
+    border-color: var(--auralyne-green);
+    color: var(--text-primary);
+}
+
+.blog-chip.is-active {
+    background: var(--auralyne-green);
+    border-color: var(--auralyne-green);
+    color: #fff;
+}
+
+.blog-empty {
+    color: var(--text-tertiary);
+    font-size: 0.92rem;
+    margin: 8px 0 0;
+}
+
+.blog-card {
+    min-height: 100%;
+}
+
+.blog-card-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 10px;
+}
+
+.blog-card-cat {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--auralyne-green);
+    border: 1px solid color-mix(in srgb, var(--auralyne-green) 40%, transparent);
+    border-radius: 999px;
+    padding: 3px 10px;
+}
+
+.blog-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (max-width: 1100px) {
+    .blog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 720px) {
+    .blog-grid { grid-template-columns: 1fr; }
+}
+
+/* ==================== Article layout (margins + TOC) ==================== */
+.article-stage {
+    position: relative;
+    overflow: hidden;
+    background: var(--bg-primary);
+}
+
+.article-margins {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* .wildlife-host is position:absolute by default (hero use) — inside the
+   margins strip it must go back into flow so flex can split left/right. */
+/* One wildlife layer spans the whole stage. The article column paints an
+   opaque background above it, so creatures roam underneath the text and
+   reappear in the margins — no hard edges, no clipping, no fade masks. */
+.article-margins .wildlife-host {
+    position: absolute;
+    inset: 0;
+}
+
+/* Article composition only — the TOC lives in the left margin, outside it.
+   Matches .wrap/--max-w so the whole block aligns with the navbar bar. */
+.article-margins .article-center-gap {
+    flex: 0 0 min(var(--max-w), 100%);
+}
+
+.article-wrap {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    /* Opaque: hides the wildlife layer passing underneath the article. */
+    background: var(--bg-primary);
+}
+
+/* Single full-width column inside the .wrap container (same width +
+   padding as the navbar bar). The TOC is position:fixed in the viewport's
+   left margin — it takes no space from the text. */
+.article-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+    padding: 150px 0 128px;
+    box-sizing: border-box;
+}
+
+.article-toc {
+    width: 220px;
+    /* Fixed, not sticky: .article-stage's overflow:hidden would break
+       sticky, and the TOC must stay put wherever the reader scrolls.
+       It floats in the viewport margin left of the navbar bar — only
+       visible on screens wide enough to have one (see media query). */
+    position: fixed;
+    left: max(12px, calc((100vw - var(--max-w)) / 2 - 244px));
+    /* Aligned with the article title's first line (~y=155 at scroll top). */
+    top: calc(var(--nav-h) + 93px);
+    max-height: calc(100vh - var(--nav-h) - 110px);
+    overflow-y: auto;
+    padding: 10px 14px;
+    border-radius: 12px;
+    background: color-mix(in srgb, var(--bg-primary) 78%, transparent);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+.article-toc-label {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-tertiary);
+    margin-bottom: 14px;
+}
+
+.article-toc nav {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.article-toc a {
+    display: block;
+    padding: 7px 14px;
+    border-left: 2px solid var(--border-primary);
+    font-size: 0.85rem;
+    line-height: 1.4;
+    color: var(--text-tertiary);
+    text-decoration: none;
+    transition: color .15s ease, border-color .15s ease;
+}
+
+.article-toc a:hover,
+.article-toc a.active {
+    color: var(--text-primary);
+    border-left-color: var(--auralyne-green);
+}
+
+.article-toc a.active {
+    font-weight: 600;
+}
+
+.article-col {
+    min-width: 0;
+    width: 100%;
+}
+
+.article-head {
+    margin-bottom: 8px;
+}
+
+.article-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4vw, 2.9rem);
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    margin: 0 0 16px;
+    color: var(--text-primary);
+}
+
+.article-meta {
+    font-size: 0.88rem;
+    color: var(--text-tertiary);
+    margin: 0;
+}
+
+.article-sep {
+    border: none;
+    border-top: 1px solid var(--border-primary);
+    margin: 26px 0 0;
+}
+
+/* Editorial rhythm inside the article column: generous section spacing,
+   comfortable body text. Overrides the shared .editorial-block padding
+   and .editorial-h2 margins which are tuned for the homepage blocks. */
+.article-col .editorial-block {
+    padding: 0;
+    border-bottom: none;
+    margin-bottom: clamp(88px, 9vw, 112px);
+}
+
+.article-col .editorial-block:last-child {
+    margin-bottom: 0;
+}
+
+.article-col .editorial-h2 {
+    font-size: clamp(1.7rem, 2.6vw, 2.2rem);
+    font-weight: 600;
+    margin: 0 0 28px;
+}
+
+.article-body {
+    font-size: 1.0625rem;
+    line-height: 1.8;
+    color: var(--text-secondary);
+}
+
+.article-body p {
+    margin: 0 0 26px;
+}
+
+.article-body p:last-child {
+    margin-bottom: 0;
+}
+
+.article-body ul {
+    margin: 0 0 26px;
+    padding-left: 22px;
+}
+
+.article-body li {
+    margin-bottom: 8px;
+}
+
+.article-body strong {
+    color: var(--text-primary);
+}
+
+/* The floating TOC lives in the viewport margin left of the navbar bar.
+   That margin only exists on very wide screens (~1850px+); below that the
+   TOC becomes a compact static block above the article. */
+@media (max-width: 1840px) {
+    .article-margins { display: none; }
+    .article-toc {
+        position: static;
+        width: auto;
+        max-width: none;
+        margin: 0 0 32px;
+        padding: 16px 18px;
+        border: 1px solid var(--border-primary);
+        border-radius: 12px;
+        background: var(--bg-secondary);
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+    }
+    .article-toc nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 4px;
+    }
+    .article-toc a {
+        border-left: none;
+        border-bottom: 2px solid var(--border-primary);
+        padding: 5px 10px;
+    }
+    .article-toc a.active {
+        border-left-color: var(--border-primary);
+        border-bottom-color: var(--auralyne-green);
+    }
+}
+
+/* Mobile: tighter side padding. */
+@media (max-width: 860px) {
+    .article-grid {
+        max-width: 680px;
+        padding: 96px 20px 80px;
+    }
+    .article-col {
+        grid-column: auto;
+        max-width: none;
     }
 }

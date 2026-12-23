@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>L'IA locale en pratique — matériel, modèles et attentes réalistes</title>
+    <meta name="description" content="Guide pratique pour faire tourner l&#39;IA en local en 2026 : RAM et VRAM nécessaires, quantification expliquée, attentes de vitesse réalistes et modèles adaptés à chaque machine.">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+    <meta name="theme-color" content="#ddecd5" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#152114" media="(prefers-color-scheme: dark)">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), interest-cohort=(), browsing-topics=()">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://api.github.com; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests;">
+    <link rel="canonical" href="https://auralyne.github.io/fr/blog/local-ai-in-practice.html">
+    <link rel="alternate" hreflang="en" href="https://auralyne.github.io/blog/local-ai-in-practice.html">
+    <link rel="alternate" hreflang="fr" href="https://auralyne.github.io/fr/blog/local-ai-in-practice.html">
+    <link rel="alternate" hreflang="x-default" href="https://auralyne.github.io/blog/local-ai-in-practice.html">
+    >
+    >
+    >
+    <link rel="icon" type="image/png" href="../../assets/auralyne-logo.png">
+
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:site_name" content="Auralyne">
+    <meta property="og:title" content="L&#39;IA locale en pratique — matériel, modèles et attentes réalistes">
+    <meta property="og:description" content="Guide pratique pour faire tourner l&#39;IA en local en 2026 : RAM et VRAM nécessaires, quantification expliquée, attentes de vitesse réalistes et modèles adaptés à chaque machine.">
+    <meta property="og:url" content="https://auralyne.github.io/fr/blog/local-ai-in-practice.html">
+    <meta property="og:image" content="https://auralyne.github.io/assets/og-cover.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Auralyne app preview — local AI on PC">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="L&#39;IA locale en pratique — matériel, modèles et attentes réalistes">
+    <meta name="twitter:description" content="Guide pratique pour faire tourner l&#39;IA en local en 2026 : RAM et VRAM nécessaires, quantification expliquée, attentes de vitesse réalistes et modèles adaptés à chaque machine.">
+    <meta name="twitter:image" content="https://auralyne.github.io/assets/og-cover.png">
+
+    <link rel="dns-prefetch" href="https://api.github.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../styles.css">
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem("auralyne_site_theme");
+                var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+                if (saved === "dark" || (saved !== "light" && prefersDark)) {
+                    document.documentElement.classList.add("dark");
+                }
+            } catch (_) {}
+        })();
+    </script>
+    <!-- ld-article -->
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"Article","headline":"L'IA locale en pratique — matériel, modèles et attentes réalistes","description":"Guide pratique pour faire tourner l'IA en local en 2026 : RAM et VRAM nécessaires, quantification expliquée, attentes de vitesse réalistes et modèles adaptés à chaque machine.","inLanguage":"fr","datePublished":"2026-12-23","dateModified":"2026-12-23","author":{"@type":"Organization","name":"Auralyne"},"publisher":{"@type":"Organization","name":"Auralyne","logo":{"@type":"ImageObject","url":"https://auralyne.github.io/assets/auralyne-logo.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://auralyne.github.io/fr/blog/local-ai-in-practice.html"},"image":"https://auralyne.github.io/assets/og-cover.png"}
+    </script>
+</head></head></head></head></head>
+<body data-page="blog-post" data-i18n-title="off">
+    <header class="site-header">
+        <div class="nav-inner">
+            <a href="../index.html" class="brand">
+                <img src="../../assets/auralyne-logo.png" alt="Logo Auralyne" width="28" height="28" decoding="async">
+                <span>Auralyne</span>
+            </a>
+
+            <nav class="nav-links" id="nav-links" aria-label="Main navigation">
+                <a href="../index.html#decouvrir" data-i18n="nav.discover">Découvrir</a>
+                <a href="../download.html" data-i18n="nav.download">Télécharger</a>
+                <a href="../features.html" data-i18n="nav.features">Fonctionnalités</a>
+                <a href="../blog.html" data-i18n="nav.blog">Blog</a>
+            </nav>
+
+            <div class="nav-actions">
+                <select id="lang-select" class="lang-select" aria-label="Language">
+                    <option value="fr">FR</option>
+                    <option value="en">EN</option>
+                    <option value="es">ES</option>
+                    <option value="de">DE</option>
+                    <option value="pt">PT</option>
+                    <option value="hi">हिं</option>
+                    <option value="zh">中文</option>
+                    <option value="ja">日本語</option>
+                </select>
+                <button type="button" class="icon-btn" id="theme-toggle-btn" title="Toggle light / dark" aria-label="Toggle light / dark">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+                </button>
+                <a class="m-btn m-btn-primary" style="height:36px;padding:0 14px;font-size:0.84rem;" href="https://github.com/auralyne/auralyne" target="_blank" rel="noopener noreferrer">
+                    <span>GitHub</span>
+                    <svg class="px-arrow" viewBox="0 0 30 30" fill="none" aria-hidden="true"><path d="M13 5H9V9H13V5Z" fill="currentColor"/><path d="M17 9H13V13H17V9Z" fill="currentColor"/><path d="M21 13H17V17H21V13Z" fill="currentColor"/><path d="M17 17H13V21H17V17Z" fill="currentColor"/><path d="M13 21H9V25H13V21Z" fill="currentColor"/></svg>
+                </a>
+                <button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="Open menu" aria-expanded="false">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+    <main>
+        <div class="article-stage">
+            <div class="article-margins" aria-hidden="true">
+                <div class="wildlife-host"></div>
+            </div>
+            <div class="wrap article-wrap">
+                <div class="article-grid">
+                    <aside class="article-toc">
+                        <span class="article-toc-label" data-i18n="bl.toc">Sur cette page</span>
+                        <nav>
+                        <a href="#s1" data-i18n="bf.s1t">Ce que « IA locale » veut vraiment dire</a>
+                        <a href="#s2" data-i18n="bf.s2t">Les trois chiffres qui comptent : RAM, VRAM, bande passante</a>
+                        <a href="#s3" data-i18n="bf.s3t">La quantification, expliquée sans jargon</a>
+                        <a href="#s4" data-i18n="bf.s4t">Fenêtres de contexte et le coût caché de la mémoire</a>
+                        <a href="#s5" data-i18n="bf.s5t">Des attentes de vitesse réalistes</a>
+                        <a href="#s6" data-i18n="bf.s6t">Choisir un modèle pour votre machine</a>
+                        <a href="#s7" data-i18n="bf.s7t">Les runtimes : llama.cpp, Ollama, LM Studio — et les apps</a>
+                        <a href="#s8" data-i18n="bf.s8t">Ce dans quoi l'IA locale est réellement bonne — et pas</a>
+                        <a href="#s9" data-i18n="bf.s9t">Pour commencer : une checklist raisonnable</a>
+                        </nav>
+                    </aside>
+                    <article class="article-col">
+                        <header class="article-head">
+                            <h1 class="article-title" data-i18n="bf.title">L'IA locale en pratique : ce qui fonctionne vraiment en 2026</h1>
+                            <p class="article-meta"><span data-i18n="bf.date">décembre 2026</span> &middot; <span data-i18n="bf.read">10 min de lecture</span></p>
+                        </header>
+                        <hr class="article-sep">
+                        <section class="editorial-block" id="s1">
+                            <h2 class="editorial-h2" data-i18n="bf.s1t">Ce que « IA locale » veut vraiment dire</h2>
+                            <div class="article-body" data-i18n-html="bf.s1p"><p>« IA locale » signifie que les poids du modèle vivent sur votre machine et que l'inférence s'y produit aussi. Aucun prompt ne quitte votre ordinateur, aucune clé API n'est requise, et tout fonctionne câble réseau débranché. Ce que cela ne veut pas dire, c'est que le logiciel est simple — faire tourner correctement un modèle de 30 milliards de paramètres demande plus de réflexion qu'un clic sur télécharger, mais beaucoup moins qu'avant.</p><p>Les pièces sont : un fichier de modèle (généralement au format GGUF), un runtime qui le charge et l'exécute (llama.cpp, Ollama, LM Studio, ou une app comme Auralyne qui en intègre un), et assez de mémoire pour contenir le modèle plus son espace de travail. Réussissez ces trois points et l'IA locale est remarquablement accessible en 2026.</p></div>
+                        </section>
+                        <section class="editorial-block" id="s2">
+                            <h2 class="editorial-h2" data-i18n="bf.s2t">Les trois chiffres qui comptent : RAM, VRAM, bande passante</h2>
+                            <div class="article-body" data-i18n-html="bf.s2p"><p>Chaque modèle local a besoin de mémoire, et il y en a deux sortes. La <strong>VRAM</strong> (la mémoire dédiée du GPU) est rapide — les modèles qui tiennent entièrement en VRAM tournent à la vitesse du GPU. La <strong>RAM</strong> est plus lente mais plus grande — les modèles qui débordent dans la RAM système fonctionnent quand même, à une fraction de la vitesse. Un modèle a besoin d'environ la taille de son fichier plus de la place de travail ; un modèle Q4 de 17&nbsp;Go veut ~20&nbsp;Go de mémoire au total.</p><p>Le troisième chiffre est la bande passante — la vitesse à laquelle les données atteignent les unités de calcul. C'est pourquoi un GPU de 6&nbsp;Go associé à 64&nbsp;Go de RAM rapide peut faire tourner un modèle 30B à des vitesses utilisables : le modèle vit surtout en RAM et le GPU calcule sur ce qui tient. C'est aussi pourquoi une RAM rapide et bon marché compte plus qu'un GPU légèrement plus rapide pour les grands modèles.</p></div>
+                        </section>
+                        <section class="editorial-block" id="s3">
+                            <h2 class="editorial-h2" data-i18n="bf.s3t">La quantification, expliquée sans jargon</h2>
+                            <div class="article-body" data-i18n-html="bf.s3p"><p>Les poids d'un modèle sont stockés sous forme de nombres, et ces nombres peuvent être stockés à différentes précisions. La pleine précision (FP16) utilise 2 octets par poids ; Q8 en utilise 1 ; Q4 en utilise un demi. La quantification est l'art de réduire ces nombres — et des quants modernes comme Q4_K_M perdent étonnamment peu de qualité tout en divisant l'empreinte mémoire par deux. Un modèle 30B en Q4_K_M (~17&nbsp;Go) est souvent indiscernable de son parent FP16 sur les tâches quotidiennes.</p><p>La règle pratique : descendez aussi bas que possible tant que la qualité tient. Pour la plupart des gens, Q4_K_M ou Q5_K_M est le point idéal — assez gros pour préserver la nuance, assez petit pour tenir sur du vrai matériel. Q8 est pour les perfectionnistes avec de la mémoire à revendre ; IQ2 et en dessous pour les contraintes extrêmes où l'on accepte une perte de qualité visible.</p></div>
+                        </section>
+                        <section class="editorial-block" id="s4">
+                            <h2 class="editorial-h2" data-i18n="bf.s4t">Fenêtres de contexte et le coût caché de la mémoire</h2>
+                            <div class="article-body" data-i18n-html="bf.s4p"><p>La fenêtre de contexte est la quantité de texte que le modèle peut 'voir' à la fois — votre prompt plus l'historique de conversation plus les documents joints. Plus c'est grand, mieux c'est jusqu'à ce que ça ne l'est plus : chaque token en contexte consomme de la mémoire KV-cache en plus des poids du modèle, et ce cache croît quadratiquement en coût d'attention. Un modèle qui tient en 8&nbsp;Go de VRAM à 4k de contexte peut exiger 12&nbsp;Go à 32k.</p><p>Auralyne expose cela honnêtement : vous choisissez une taille de contexte par modèle, les valeurs par défaut sont raisonnables (12k tokens), et l'app réessaie proprement à moitié de contexte si un lancement manque de VRAM. La leçon pour toute installation locale : le contexte est un budget, pas une fonctionnalité gratuite. Les longs documents se gèrent mieux par retrieval — rechercher et injecter les passages pertinents — que d'étirer la fenêtre jusqu'à son point de rupture.</p></div>
+                        </section>
+                        <section class="editorial-block" id="s5">
+                            <h2 class="editorial-h2" data-i18n="bf.s5t">Des attentes de vitesse réalistes</h2>
+                            <div class="article-body" data-i18n-html="bf.s5p"><p>Les tokens par seconde sont le chiffre qui décide si l'IA locale semble utilisable. En ordre de grandeur en 2026 : un modèle 4B sur un GPU milieu de gamme fait 60-100+ tok/s — plus vite que vous ne lisez. Un modèle dense 30B sur une carte 24&nbsp;Go fait 20-40 tok/s — confortable pour chatter, lent pour les longues générations. Un MoE 30B avec ~3B de paramètres actifs peut dépasser 100 tok/s sur le même matériel car seule une fraction des poids est touchée par token.</p><p>Ce qui tue la vitesse, c'est le déchargement : quand un modèle ne tient pas en VRAM, des couches tournent sur CPU et chaque token paie un péage de bande passante PCIe ou RAM. Le remède n'est pas forcément un GPU plus rapide — c'est un quant plus petit, un modèle avec moins de paramètres actifs, ou plus de RAM pour réduire la pénalité de déchargement. Les apps comme Auralyne affichent le tok/s estimé avant de vous engager sur un modèle, ce qui évite beaucoup de déceptions.</p></div>
+                        </section>
+                        <section class="editorial-block" id="s6">
+                            <h2 class="editorial-h2" data-i18n="bf.s6t">Choisir un modèle pour votre machine</h2>
+                            <div class="article-body" data-i18n-html="bf.s6p"><ul><li><strong>8&nbsp;Go de VRAM ou moins :</strong> modèles de classe 4B en Q4-Q5 (Llama, Qwen, Gemma petits) — rapides, réellement utiles pour chatter et les tâches légères.</li><li><strong>12-16&nbsp;Go de VRAM :</strong> modèles 8-14B en Q4, ou MoE 30B avec assistance CPU — le point idéal pour la plupart des gens.</li><li><strong>24&nbsp;Go+ de VRAM :</strong> modèles denses 30B en Q4-Q6, ou MoE entièrement sur GPU — qualité proche de la frontière pour beaucoup de tâches.</li><li><strong>Apple Silicon / mémoire unifiée :</strong> les machines de 32-64&nbsp;Go font bien tourner les modèles classe 30B ; la bande passante est plus faible que NVIDIA mais la capacité est généreuse.</li><li><strong>CPU seul :</strong> petits modèles seulement (≤8B), et comptez quelques tok/s à deux chiffres bas — correct pour les tâches de fond, pénible pour chatter.</li></ul><p>L'erreur est de viser trop haut. Un modèle 4B que vous utilisez vraiment bat un modèle 70B qui met cinq minutes à charger et rampe à 3 tok/s.</p></div>
+                        </section>
+                        <section class="editorial-block" id="s7">
+                            <h2 class="editorial-h2" data-i18n="bf.s7t">Les runtimes : llama.cpp, Ollama, LM Studio — et les apps</h2>
+                            <div class="article-body" data-i18n-html="bf.s7p"><p>Sous chaque app d'IA locale se trouve un runtime — le moteur qui charge réellement le modèle et génère les tokens. <strong>llama.cpp</strong> est l'implémentation de référence : le plus rapide, le plus configurable, utilisé par presque tout le reste. <strong>Ollama</strong> l'enrobe dans un CLI amical et une API locale. <strong>LM Studio</strong> l'enrobe dans une GUI soignée. Des apps comme <strong>Auralyne</strong> vont plus loin : elles intègrent le runtime, gèrent le catalogue de modèles et ajoutent la couche qui fait de l'IA locale un produit — chat, documents, outils, agents.</p><p>La comparaison honnête : les runtimes bruts donnent du contrôle et rien d'autre. Les apps gérées donnent de la commodité et des degrés variables de dépendance. Le bon choix dépend de si vous voulez bricoler ou travailler — et beaucoup commencent avec une app puis descendent au runtime quand ils ont besoin de contrôle.</p></div>
+                        </section>
+                        <section class="editorial-block" id="s8">
+                            <h2 class="editorial-h2" data-i18n="bf.s8t">Ce dans quoi l'IA locale est réellement bonne — et pas</h2>
+                            <div class="article-body" data-i18n-html="bf.s8p"><p><strong>Bonne à :</strong> la rédaction et le résumé privés, l'aide au code sur votre propre codebase, le Q&amp;R documentaire sur vos fichiers, l'automatisation répétitive du bureau, l'usage hors ligne, une utilisation illimitée pour un coût matériel fixe, et tout ce où envoyer des données au cloud est inacceptable.</p><p><strong>Pas bonne à :</strong> les tâches de raisonnement les plus difficiles où les modèles de frontière gagnent encore, la connaissance en temps réel (les modèles locaux ne savent que ce pour quoi ils ont été entraînés), et les situations où il faut une disponibilité garantie ou une montée en charge élastique. L'IA locale n'est pas un remplacement du cloud — c'est un autre point de la courbe de compromis, et pour la plupart des travaux personnels et professionnels, elle a franchi le seuil du 'suffisamment bon'.</p></div>
+                        </section>
+                        <section class="editorial-block" id="s9">
+                            <h2 class="editorial-h2" data-i18n="bf.s9t">Pour commencer : une checklist raisonnable</h2>
+                            <div class="article-body" data-i18n-html="bf.s9p"><ol><li><strong>Vérifiez d'abord votre mémoire.</strong> La RAM totale + la VRAM décident de votre plafond plus que tout le reste.</li><li><strong>Choisissez une app, pas un runtime.</strong> Auralyne, LM Studio ou Ollama — quelque chose qui gère les modèles et vous donne un chat. Vous pourrez descendre plus bas ensuite.</li><li><strong>Commencez petit.</strong> Un modèle 4B qui charge en secondes et répond à 80 tok/s vous apprend plus qu'un 70B qui met dix minutes à télécharger.</li><li><strong>Adaptez le contexte à la tâche.</strong> 8-16k tokens couvrent la plupart des chats ; les documents ont besoin de retrieval plus que de fenêtres géantes.</li><li><strong>Essayez votre vrai travail pendant une semaine.</strong> Rédigez un email, résumez un PDF, posez une question sur votre code — jugez sur l'utilité, pas sur les benchmarks.</li><li><strong>Puis montez en puissance.</strong> Modèle plus grand, contexte plus grand, fonctions d'agent — une fois les bases naturelles.</li></ol></div>
+                        </section>
+                        <section class="editorial-block">
+                            <div class="summary-panel">
+                                <div class="summary-panel-head" data-i18n="bf.sumLabel">En résumé</div>
+                                <p style="margin:0;color:var(--text-primary);font-size:0.98rem;" data-i18n="bf.sum">L'IA locale fonctionne aujourd'hui sur du matériel ordinaire — mais elle récompense la compréhension de trois choses : la mémoire, la quantification et des attentes de vitesse honnêtes.</p>
+                            </div>
+                        </section>
+                    </article>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>Auralyne</h3>
+                    <ul>
+                        <li><a href="../features.html" data-i18n="nav.features">Fonctionnalités</a></li>
+                        <li><a href="../download.html" data-i18n="nav.download">Télécharger</a></li>
+                        <li><a href="../blog.html" data-i18n="nav.blog">Blog</a></li>
+                        <li><a href="../changelog.html" data-i18n="ft.changelog">Journal des versions</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3 data-i18n="ft.hpriv">Confidentialité</h3>
+                    <ul>
+                        <li><a href="../google-privacy.html" data-i18n="ft.gdata">Données Google &amp; MCP</a></li>
+                        <li><a href="../privacy.html" data-i18n="ft.priv">Politique de confidentialité</a></li>
+                        <li><a href="../cookies.html" data-i18n="ft.cookies">Cookies</a></li>
+                        <li><a href="../legal-notice.html" data-i18n="ft.legal">Mentions légales</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Open Source</h3>
+                    <ul>
+                        <li><a href="https://github.com/auralyne/auralyne" target="_blank" rel="noopener noreferrer" data-i18n="ft.ghrepo">Dépôt GitHub</a></li>
+                        <li><a href="https://github.com/auralyne/auralyne/releases/" target="_blank" rel="noopener noreferrer" data-i18n="ft.releases">Releases</a></li>
+                        <li><a href="https://github.com/auralyne/auralyne/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer" data-i18n="ft.sec">Politique de sécurité</a></li>
+                        <li><a href="https://github.com/auralyne/auralyne/issues" target="_blank" rel="noopener noreferrer" data-i18n="ft.bug">Signaler un bug</a></li>
+                        <li><a href="../contact.html" data-i18n="ft.contact">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="wrap footer-bottom-inner">
+                <span data-i18n="ft.note">Auralyne · IA locale, matériels réels, vos idées. (Créé par Jorel · Licence MIT)</span>
+                <span><span data-gh-version>v0.1.35</span> · <span data-gh-stars>3</span> ★ on GitHub</span>
+            </div>
+        </div>
+
+        <div class="mistral-spectrum" aria-hidden="true">
+            <div class="spectrum-band spectrum-band--1"></div>
+            <div class="spectrum-band spectrum-band--2"></div>
+            <div class="spectrum-band spectrum-band--3">
+                <svg class="spectrum-pixel-sprout" width="44" height="40" viewBox="0 0 44 40" fill="none">
+                    <rect x="18" y="16" width="8" height="24" fill="#101013"/>
+                    <rect x="4" y="12" width="14" height="8" fill="#101013"/>
+                    <rect x="26" y="4" width="14" height="8" fill="#101013"/>
+                    <rect x="4" y="4" width="8" height="8" fill="#101013"/>
+                    <rect x="26" y="12" width="8" height="8" fill="#101013"/>
+                </svg>
+            </div>
+        </div>
+    </footer>
+
+    <script defer src="../../i18n.js"></script>
+    <script defer src="../../wildlife-bundle.js"></script>
+    <script defer src="../../app.js"></script>
+</body>
+</html>

@@ -15,7 +15,13 @@
     <link rel="canonical" href="https://auralyne.github.io/features.html">
     <link rel="alternate" hreflang="en" href="https://auralyne.github.io/features.html">
     <link rel="alternate" hreflang="fr" href="https://auralyne.github.io/fr/features.html">
-    <link rel="alternate" hreflang="x-default" href="https://auralyne.github.io/features.html">
+    <link rel="alternate" hreflang="x-default" href="https://auralyne.github.io/features.html">
+
+
+
+
+
+
     <link rel="icon" type="image/png" href="assets/auralyne-logo.png">
 
     <meta property="og:type" content="website">
@@ -61,10 +67,9 @@
 
             <nav class="nav-links" id="nav-links" aria-label="Main navigation">
                 <a href="index.html#decouvrir" data-i18n="nav.discover">Explore</a>
-                <a href="index.html#simple" data-i18n="nav.simple">Zero setup</a>
-                <a href="index.html#connecteurs" data-i18n="nav.mcp">Connectors</a>
+                <a href="download.html" data-i18n="nav.download">Download</a>
                 <a href="features.html" data-i18n="nav.features">Features</a>
-                <a href="google-privacy.html" class="nav-privacy" data-i18n="nav.privacy">Google &amp; Privacy</a>
+                <a href="blog.html" data-i18n="nav.blog">Blog</a>
             </nav>
 
             <div class="nav-actions">
@@ -93,32 +98,14 @@
     </header>
 
     <main>
-        <section class="mistral-hero" style="min-height:auto;padding:96px 0 56px;">
-            <div class="wrap hero-inner" style="justify-content:flex-start;">
+        <!-- ==================== COMPACT PAGE HERO ==================== -->
+        <section class="page-hero">
+            <div id="wildlife-host" class="wildlife-host" aria-hidden="true"></div>
+            <div class="wrap hero-inner">
                 <div class="hero-content">
                     <span class="eyebrow" data-i18n="fx.eyebrow">Features</span>
                     <h1 class="hero-title" data-i18n-html="fx.title">Local AI that<br>respects your machine.</h1>
                     <p class="hero-lead" data-i18n-html="fx.lead">Auralyne is a free, open-source desktop app that runs AI models directly on your computer. No subscription, no account, no data leaving your PC — just a calm workspace for chatting with AI, reading your files and automating your desktop.</p>
-                    <div class="hero-actions">
-                        <a class="m-btn m-btn-primary" href="download.html">
-                            <span data-i18n="nav.download">Download</span>
-                            <svg class="px-arrow" viewBox="0 0 30 30" fill="none" aria-hidden="true"><path d="M13 5H9V9H13V5Z" fill="currentColor"/><path d="M17 9H13V13H17V9Z" fill="currentColor"/><path d="M21 13H17V17H21V13Z" fill="currentColor"/><path d="M17 17H13V21H17V17Z" fill="currentColor"/><path d="M13 21H9V25H13V21Z" fill="currentColor"/></svg>
-                        </a>
-                        <a class="m-btn m-btn-secondary" href="https://github.com/auralyne/auralyne" target="_blank" rel="noopener noreferrer">
-                            <span>GitHub</span>
-                            <svg class="px-arrow" viewBox="0 0 30 30" fill="none" aria-hidden="true"><path d="M13 5H9V9H13V5Z" fill="currentColor"/><path d="M17 9H13V13H17V9Z" fill="currentColor"/><path d="M21 13H17V17H21V13Z" fill="currentColor"/><path d="M17 17H13V21H17V17Z" fill="currentColor"/><path d="M13 21H9V25H13V21Z" fill="currentColor"/></svg>
-                        </a>
-                    </div>
-                    <div class="hero-bottom-bar">
-                        <span class="eyebrow" data-i18n="hero.pill">MIT License · Zero telemetry</span>
-                        <div class="hero-meta-row">
-                            <span data-i18n="hero.metaOs">Windows · Linux · macOS</span>
-                            <span>·</span>
-                            <a href="google-privacy.html" style="text-decoration:underline;" data-i18n="hero.metaPrivacy">Google transparency</a>
-                            <span>·</span>
-                            <a href="https://github.com/auralyne/auralyne/releases/" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;" data-i18n="hero.metaReleases">GitHub Releases</a>
-                        </div>
-                    </div>
                 </div>
             </div>
         </section>
@@ -145,51 +132,6 @@
                                     <h3 data-i18n="fx.p3t">Free forever</h3>
                                     <p data-i18n="fx.p3p">MIT-licensed, no subscription, no paywall. Download it, run it, audit the code — it is yours.</p>
                                 </article>
-                                <article class="m-card">
-                                    <h3 data-i18n="fx.p4t">Built for everyone</h3>
-                                    <p data-i18n="fx.p4p">A calm workspace for casual users, real horsepower for enthusiasts, and open tools for developers who want to stay in control.</p>
-                                </article>
-                                <article class="m-card">
-                                    <h3 data-i18n="fx.p5t">Offline capable</h3>
-                                    <p data-i18n="fx.p5p">Once your model is downloaded, chatting works with the network cable unplugged. Cloud features are opt-in, never required.</p>
-                                </article>
-                                <article class="m-card">
-                                    <h3 data-i18n="fx.p6t">Yours to extend</h3>
-                                    <p data-i18n="fx.p6p">Skills, MCP connectors and the Python SDK let you wire Auralyne into your own tools and workflows.</p>
-                                </article>
-                            </div>
-                        </section>
-
-                        <!-- Engine -->
-                        <section class="editorial-block">
-                            <span class="eyebrow eyebrow--green" data-i18n="fx.engine.eyebrow">Under the hood</span>
-                            <h2 class="editorial-h2" data-i18n="fx.engine.title">An engine that manages itself.</h2>
-                            <p class="editorial-p" data-i18n="fx.engine.lead">Auralyne ships with llama.cpp — the same inference engine used by the open-source community — wrapped in a layer that removes every bit of friction.</p>
-                            <div class="grid-3">
-                                <article class="m-card">
-                                    <h3 data-i18n="fx.e1t">Automatic model selection</h3>
-                                    <p data-i18n="fx.e1p">Auralyne reads your GPU and RAM, then picks the right model and quantization for your hardware — suggested, downloaded and ready in one click. Override it anytime.</p>
-                                </article>
-                                <article class="m-card">
-                                    <h3 data-i18n="fx.e2t">Runtime management</h3>
-                                    <p data-i18n="fx.e2p">The llama.cpp runtime is downloaded automatically, matched to your OS and GPU backend (Vulkan, CUDA, Metal), and hot-swapped when settings change.</p>
-                                </article>
-                                <article class="m-card">
-                                    <h3 data-i18n="fx.e3t">Conversation compaction</h3>
-                                    <p data-i18n="fx.e3p">Long chats are automatically summarized instead of truncated — you keep the context without burning your context window.</p>
-                                </article>
-                                <article class="m-card">
-                                    <h3 data-i18n="fx.e4t">Instant capabilities</h3>
-                                    <p data-i18n="fx.e4p">Reasoning levels, vision support and context size are detected from the model file the moment you select it — no waiting for the engine to load.</p>
-                                </article>
-                                <article class="m-card">
-                                    <h3 data-i18n="fx.e5t">Context tiers</h3>
-                                    <p data-i18n="fx.e5p">Fine-tune the context window per model — from 1k to unlimited — and Auralyne retries gracefully if your VRAM pushes back.</p>
-                                </article>
-                                <article class="m-card">
-                                    <h3 data-i18n="fx.e6t">Reasoning control</h3>
-                                    <p data-i18n="fx.e6p">Models that support it expose effort levels (low to xhigh) right in the picker, so you trade speed for depth on every message.</p>
-                                </article>
                             </div>
                         </section>
 
@@ -211,17 +153,27 @@
                                     <h3 data-i18n="fx.f3t">Sees its own work</h3>
                                     <p data-i18n="fx.f3p">It grabs fresh screenshots whenever it needs them — before tricky steps, after acting — and the pointer glides to its targets like a real hand.</p>
                                 </article>
+                            </div>
+                            <p style="margin-top:18px;"><a href="blog/auralyne-flow.html" data-i18n="fx.flow.link">Read the full Flow deep dive →</a></p>
+                        </section>
+
+                        <!-- Engine -->
+                        <section class="editorial-block">
+                            <span class="eyebrow eyebrow--green" data-i18n="fx.engine.eyebrow">Under the hood</span>
+                            <h2 class="editorial-h2" data-i18n="fx.engine.title">An engine that manages itself.</h2>
+                            <p class="editorial-p" data-i18n="fx.engine.lead">Auralyne ships with llama.cpp — the same inference engine used by the open-source community — wrapped in a layer that removes every bit of friction.</p>
+                            <div class="grid-3">
                                 <article class="m-card">
-                                    <h3 data-i18n="fx.f4t">Your pace, your rules</h3>
-                                    <p data-i18n="fx.f4p">Screenshot cadence (every 1–10 actions) and JPEG quality are yours to tune in Settings. Esc twice or STOP always wins.</p>
+                                    <h3 data-i18n="fx.e1t">Automatic model selection</h3>
+                                    <p data-i18n="fx.e1p">Auralyne reads your GPU and RAM, then picks the right model and quantization for your hardware — suggested, downloaded and ready in one click. Override it anytime.</p>
                                 </article>
                                 <article class="m-card">
-                                    <h3 data-i18n="fx.f5t">Runs on your model</h3>
-                                    <p data-i18n="fx.f5p">Fully local with llama.cpp or any connected API provider — same brain, your choice of where it thinks.</p>
+                                    <h3 data-i18n="fx.e3t">Conversation compaction</h3>
+                                    <p data-i18n="fx.e3p">Long chats are automatically summarized instead of truncated — you keep the context without burning your context window.</p>
                                 </article>
                                 <article class="m-card">
-                                    <h3 data-i18n="fx.f6t">MIT licensed</h3>
-                                    <p data-i18n="fx.f6p">Auralyne Flow started life as the open-source Free Fall project, reworked and adapted for Auralyne — audit it, fork it, extend it.</p>
+                                    <h3 data-i18n="fx.e5t">Context tiers</h3>
+                                    <p data-i18n="fx.e5p">Fine-tune the context window per model — 12k by default, scaling up to 1M tokens or whatever the model supports — and Auralyne retries gracefully if your VRAM pushes back.</p>
                                 </article>
                             </div>
                         </section>
@@ -237,10 +189,6 @@
                                     <p data-i18n="fx.t1p">PDF, Word, Excel, PowerPoint, EPUB, EML and SQLite files are parsed locally — ask questions about contracts, notes and spreadsheets without uploading anything.</p>
                                 </article>
                                 <article class="m-card">
-                                    <h3 data-i18n="fx.t2t">File tools</h3>
-                                    <p data-i18n="fx.t2p">The agent can search, read, create and organize files on your machine through structured tools — with your approval where it counts.</p>
-                                </article>
-                                <article class="m-card">
                                     <h3 data-i18n="fx.t3t">MCP connectors</h3>
                                     <p data-i18n="fx.t3p">Connect Gmail, Google Drive and Calendar with one click. Tokens are encrypted locally and revocable anytime — see exactly what is shared.</p>
                                 </article>
@@ -248,36 +196,7 @@
                                     <h3 data-i18n="fx.t4t">Skills</h3>
                                     <p data-i18n="fx.t4p">Bundled and installable skills teach Auralyne specific workflows — from Blender automation to document pipelines — discoverable in the Marketplace.</p>
                                 </article>
-                                <article class="m-card">
-                                    <h3 data-i18n="fx.t5t">API providers</h3>
-                                    <p data-i18n="fx.t5p">Prefer a hosted model? Connect OpenAI-compatible, Anthropic or Gemini endpoints and keep the same workspace, tools and Flow agent.</p>
-                                </article>
-                                <article class="m-card">
-                                    <h3 data-i18n="fx.t6t">Python SDK</h3>
-                                    <p data-i18n="fx.t6p">Embed Auralyne's engine in your own scripts and apps — the same local inference, headless.</p>
-                                </article>
                             </div>
-                        </section>
-
-                        <!-- Privacy -->
-                        <section class="editorial-block">
-                            <span class="eyebrow eyebrow--green" data-i18n="fx.privacy.eyebrow">Privacy</span>
-                            <h2 class="editorial-h2" data-i18n="fx.privacy.title">Private because of how it is built.</h2>
-                            <div class="grid-3">
-                                <article class="m-card">
-                                    <h3 data-i18n="fx.pr1t">Zero telemetry</h3>
-                                    <p data-i18n="fx.pr1p">No analytics, no crash reports leaving your machine, no usage tracking. What happens on your PC stays on your PC.</p>
-                                </article>
-                                <article class="m-card">
-                                    <h3 data-i18n="fx.pr2t">Encrypted tokens</h3>
-                                    <p data-i18n="fx.pr2p">Google connector tokens are stored encrypted on your device and can be revoked in two clicks — read the exact permissions before connecting.</p>
-                                </article>
-                                <article class="m-card">
-                                    <h3 data-i18n="fx.pr3t">Open source</h3>
-                                    <p data-i18n="fx.pr3p">MIT license, public repository, reproducible builds. Every claim on this page is auditable in the code.</p>
-                                </article>
-                            </div>
-                            <p style="margin-top:24px;"><a href="google-privacy.html" data-i18n="fx.privacy.link">Read the full Google &amp; privacy explainer →</a></p>
                         </section>
 
                         <!-- CTA -->
@@ -307,38 +226,36 @@
                 <div class="footer-col">
                     <h3>Auralyne</h3>
                     <ul>
-                        <li><a href="features.html">Features</a></li>
-                        <li><a href="download.html">Download</a></li>
-                        <li><a href="changelog.html">Changelog</a></li>
-                        <li><a href="index.html#decouvrir">Philosophy</a></li>
-                        <li><a href="index.html#connecteurs">MCP connectors</a></li>
+                        <li><a href="features.html" data-i18n="nav.features">Features</a></li>
+                        <li><a href="download.html" data-i18n="nav.download">Download</a></li>
+                        <li><a href="blog.html" data-i18n="nav.blog">Blog</a></li>
+                        <li><a href="changelog.html" data-i18n="ft.changelog">Changelog</a></li>
                     </ul>
                 </div>
                 <div class="footer-col">
-                    <h3>Privacy</h3>
+                    <h3 data-i18n="ft.hpriv">Privacy</h3>
                     <ul>
-                        <li><a href="google-privacy.html">Google &amp; MCP data</a></li>
-                        <li><a href="privacy.html">Privacy policy</a></li>
-                        <li><a href="cookies.html">Cookies</a></li>
-                        <li><a href="legal-notice.html">Legal notice</a></li>
+                        <li><a href="google-privacy.html" data-i18n="ft.gdata">Google &amp; MCP data</a></li>
+                        <li><a href="privacy.html" data-i18n="ft.priv">Privacy policy</a></li>
+                        <li><a href="cookies.html" data-i18n="ft.cookies">Cookies</a></li>
+                        <li><a href="legal-notice.html" data-i18n="ft.legal">Legal notice</a></li>
                     </ul>
                 </div>
                 <div class="footer-col">
                     <h3>Open Source</h3>
                     <ul>
-                        <li><a href="https://github.com/auralyne/auralyne" target="_blank" rel="noopener noreferrer">GitHub repo</a></li>
-                        <li><a href="https://github.com/auralyne/auralyne/releases/" target="_blank" rel="noopener noreferrer">Releases</a></li>
-                        <li><a href="https://github.com/auralyne/auralyne/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">Security policy</a></li>
-                        <li><a href="https://github.com/auralyne/auralyne/issues" target="_blank" rel="noopener noreferrer">Report a bug</a></li>
-                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="https://github.com/auralyne/auralyne" target="_blank" rel="noopener noreferrer" data-i18n="ft.ghrepo">GitHub repo</a></li>
+                        <li><a href="https://github.com/auralyne/auralyne/releases/" target="_blank" rel="noopener noreferrer" data-i18n="ft.releases">Releases</a></li>
+                        <li><a href="https://github.com/auralyne/auralyne/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer" data-i18n="ft.sec">Security policy</a></li>
+                        <li><a href="https://github.com/auralyne/auralyne/issues" target="_blank" rel="noopener noreferrer" data-i18n="ft.bug">Report a bug</a></li>
+                        <li><a href="contact.html" data-i18n="ft.contact">Contact</a></li>
                     </ul>
                 </div>
             </div>
-        </div>
 
         <div class="footer-bottom">
             <div class="wrap footer-bottom-inner">
-                <span>Auralyne · Local AI. Real hardware. Your ideas. (Built by Jorel · MIT License)</span>
+                <span data-i18n="ft.note">Auralyne · Local AI. Real hardware. Your ideas. (Built by Jorel · MIT License)</span>
                 <span><span data-gh-version>v0.1.69</span> · <span data-gh-stars>3</span> ★ on GitHub</span>
             </div>
         </div>
@@ -346,5 +263,6 @@
 
     <script src="app.js" defer></script>
     <script src="i18n.js" defer></script>
+    <script defer src="wildlife-bundle.js"></script>
 </body>
 </html>

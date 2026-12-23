@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auralyne Flow — un agent IA de bureau local dans votre chat</title>
+    <meta name="description" content="Auralyne Flow est un agent de bureau intégré au chat : décrivez une tâche et il observe l&#39;écran, planifie et agit avec de vraies entrées souris et clavier — 100 % local, licence MIT.">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+    <meta name="theme-color" content="#ddecd5" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#152114" media="(prefers-color-scheme: dark)">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), interest-cohort=(), browsing-topics=()">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://api.github.com; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests;">
+    <link rel="canonical" href="https://auralyne.github.io/fr/blog/auralyne-flow.html">
+    <link rel="alternate" hreflang="en" href="https://auralyne.github.io/blog/auralyne-flow.html">
+    <link rel="alternate" hreflang="fr" href="https://auralyne.github.io/fr/blog/auralyne-flow.html">
+    <link rel="alternate" hreflang="x-default" href="https://auralyne.github.io/blog/auralyne-flow.html">
+    >
+    >
+    >
+    <link rel="icon" type="image/png" href="../../assets/auralyne-logo.png">
+
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:site_name" content="Auralyne">
+    <meta property="og:title" content="Auralyne Flow — un agent IA de bureau local dans votre chat">
+    <meta property="og:description" content="Auralyne Flow est un agent de bureau intégré au chat : décrivez une tâche et il observe l&#39;écran, planifie et agit avec de vraies entrées souris et clavier — 100 % local, licence MIT.">
+    <meta property="og:url" content="https://auralyne.github.io/fr/blog/auralyne-flow.html">
+    <meta property="og:image" content="https://auralyne.github.io/assets/og-cover.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Auralyne app preview — local AI on PC">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Auralyne Flow — un agent IA de bureau local dans votre chat">
+    <meta name="twitter:description" content="Auralyne Flow est un agent de bureau intégré au chat : décrivez une tâche et il observe l&#39;écran, planifie et agit avec de vraies entrées souris et clavier — 100 % local, licence MIT.">
+    <meta name="twitter:image" content="https://auralyne.github.io/assets/og-cover.png">
+
+    <link rel="dns-prefetch" href="https://api.github.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../styles.css">
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem("auralyne_site_theme");
+                var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+                if (saved === "dark" || (saved !== "light" && prefersDark)) {
+                    document.documentElement.classList.add("dark");
+                }
+            } catch (_) {}
+        })();
+    </script>
+    <!-- ld-article -->
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"Article","headline":"Auralyne Flow — un agent IA de bureau local dans votre chat","description":"Auralyne Flow est un agent de bureau intégré au chat : décrivez une tâche et il observe l'écran, planifie et agit avec de vraies entrées souris et clavier — 100 % local, licence MIT.","inLanguage":"fr","datePublished":"2026-12-23","dateModified":"2026-12-23","author":{"@type":"Organization","name":"Auralyne"},"publisher":{"@type":"Organization","name":"Auralyne","logo":{"@type":"ImageObject","url":"https://auralyne.github.io/assets/auralyne-logo.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://auralyne.github.io/fr/blog/auralyne-flow.html"},"image":"https://auralyne.github.io/assets/og-cover.png"}
+    </script>
+</head></head></head></head></head>
+<body data-page="blog-post" data-i18n-title="off">
+    <header class="site-header">
+        <div class="nav-inner">
+            <a href="../index.html" class="brand">
+                <img src="../../assets/auralyne-logo.png" alt="Logo Auralyne" width="28" height="28" decoding="async">
+                <span>Auralyne</span>
+            </a>
+
+            <nav class="nav-links" id="nav-links" aria-label="Main navigation">
+                <a href="../index.html#decouvrir" data-i18n="nav.discover">Découvrir</a>
+                <a href="../download.html" data-i18n="nav.download">Télécharger</a>
+                <a href="../features.html" data-i18n="nav.features">Fonctionnalités</a>
+                <a href="../blog.html" data-i18n="nav.blog">Blog</a>
+            </nav>
+
+            <div class="nav-actions">
+                <select id="lang-select" class="lang-select" aria-label="Language">
+                    <option value="fr">FR</option>
+                    <option value="en">EN</option>
+                    <option value="es">ES</option>
+                    <option value="de">DE</option>
+                    <option value="pt">PT</option>
+                    <option value="hi">हिं</option>
+                    <option value="zh">中文</option>
+                    <option value="ja">日本語</option>
+                </select>
+                <button type="button" class="icon-btn" id="theme-toggle-btn" title="Toggle light / dark" aria-label="Toggle light / dark">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+                </button>
+                <a class="m-btn m-btn-primary" style="height:36px;padding:0 14px;font-size:0.84rem;" href="https://github.com/auralyne/auralyne" target="_blank" rel="noopener noreferrer">
+                    <span>GitHub</span>
+                    <svg class="px-arrow" viewBox="0 0 30 30" fill="none" aria-hidden="true"><path d="M13 5H9V9H13V5Z" fill="currentColor"/><path d="M17 9H13V13H17V9Z" fill="currentColor"/><path d="M21 13H17V17H21V13Z" fill="currentColor"/><path d="M17 17H13V21H17V17Z" fill="currentColor"/><path d="M13 21H9V25H13V21Z" fill="currentColor"/></svg>
+                </a>
+                <button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="Open menu" aria-expanded="false">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+    <main>
+        <div class="article-stage">
+            <div class="article-margins" aria-hidden="true">
+                <div class="wildlife-host"></div>
+            </div>
+            <div class="wrap article-wrap">
+                <div class="article-grid">
+                    <aside class="article-toc">
+                        <span class="article-toc-label" data-i18n="bl.toc">Sur cette page</span>
+                        <nav>
+                        <a href="#s1" data-i18n="ba.s1t">Ce qu'est Flow</a>
+                        <a href="#s2" data-i18n="ba.s2t">Comment une tâche s'exécute vraiment</a>
+                        <a href="#s3" data-i18n="ba.s3t">Des captures à la demande, pas de la surveillance</a>
+                        <a href="#s4" data-i18n="ba.s4t">De vraies entrées, un vrai contrôle</a>
+                        <a href="#s5" data-i18n="ba.s5t">Mémoire et continuité du chat</a>
+                        <a href="#s6" data-i18n="ba.s6t">Local par défaut, cloud quand vous choisissez</a>
+                        <a href="#s7" data-i18n="ba.s7t">Ce dans quoi il est réellement bon</a>
+                        <a href="#s8" data-i18n="ba.s8t">Les limites, honnêtement</a>
+                        <a href="#s9" data-i18n="ba.s9t">Où va Flow</a>
+                        </nav>
+                    </aside>
+                    <article class="article-col">
+                        <header class="article-head">
+                            <h1 class="article-title" data-i18n="ba.title">Auralyne Flow : un agent IA qui vit dans votre chat</h1>
+                            <p class="article-meta"><span data-i18n="ba.date">décembre 2026</span> &middot; <span data-i18n="ba.read">8 min de lecture</span></p>
+                        </header>
+                        <hr class="article-sep">
+                        <section class="editorial-block" id="s1">
+                            <h2 class="editorial-h2" data-i18n="ba.s1t">Ce qu'est Flow</h2>
+                            <div class="article-body" data-i18n-html="ba.s1p"><p>Auralyne Flow est un agent de bureau qui vit dans le chat. Au lieu de répondre à des questions, il agit : vous décrivez un objectif en langage naturel, et Flow observe votre écran, planifie les étapes et pilote de vraies entrées souris et clavier pour les exécuter. C'est la différence entre demander à une IA « comment renommer ces 200 fichiers » et lui dire « renomme ces fichiers par date » en la regardant travailler.</p><p>Flow est intégré à Auralyne plutôt que greffé comme une application séparée. La même fenêtre qui héberge vos conversations héberge l'agent, le même modèle local qui répond à vos questions peut piloter la boucle, et les mêmes garanties de confidentialité s'appliquent : captures d'écran et décisions peuvent rester entièrement sur votre machine.</p></div>
+                        </section>
+                        <section class="editorial-block" id="s2">
+                            <h2 class="editorial-h2" data-i18n="ba.s2t">Comment une tâche s'exécute vraiment</h2>
+                            <div class="article-body" data-i18n-html="ba.s2p"><p>Chaque session Flow suit une boucle que vous pouvez suivre : observer, décider, agir, vérifier. L'agent capture ce qui est à l'écran — uniquement quand il en a besoin — raisonne sur l'état actuel, émet une action (un clic, une frappe, un glisser-déposer), puis regarde à nouveau pour vérifier le résultat. Il n'agit pas à l'aveugle ; chaque étape est conditionnée par ce que l'écran montre réellement.</p><p>C'est cette boucle qui permet à Flow de gérer des tâches qu'un enregistreur de macros ne peut pas faire. Une macro rejoue des coordonnées fixes et casse dès qu'une fenêtre bouge. Flow lit l'écran à chaque fois : il peut trouver un bouton déplacé, lire une boîte de dialogue d'erreur ou remarquer qu'une fenêtre modale est apparue et doit être fermée avant de continuer.</p></div>
+                        </section>
+                        <section class="editorial-block" id="s3">
+                            <h2 class="editorial-h2" data-i18n="ba.s3t">Des captures à la demande, pas de la surveillance</h2>
+                            <div class="article-body" data-i18n-html="ba.s3p"><p>La capture d'écran est la partie sensible de tout agent de bureau, donc Flow la traite avec prudence. Les captures ont lieu à la demande — quand la boucle a besoin de voir l'écran — pas sur une minuterie, et elles sont traitées dans le cadre de la tâche plutôt que stockées comme un flux de surveillance. Avec un modèle local, les images ne quittent jamais votre machine.</p><p>La même approche prudente façonne la couche d'entrée. Le mouvement du pointeur est humanisé — le curseur glisse vers sa cible avec un easing naturel au lieu de se téléporter — et la cadence des actions est ajustable, pour que le travail répétitif rapide ne ressemble ni ne se sente comme un bot. Ces détails comptent : ils gardent Flow fiable sur de vrais bureaux où les fenêtres se chevauchent, les dialogues surgissent et le timing n'est jamais parfait.</p></div>
+                        </section>
+                        <section class="editorial-block" id="s4">
+                            <h2 class="editorial-h2" data-i18n="ba.s4t">De vraies entrées, un vrai contrôle</h2>
+                            <div class="article-body" data-i18n-html="ba.s4p"><p>Flow pilote la même souris et le même clavier que vous — au niveau du système d'exploitation, pas via des API d'automatisation d'interface fragiles. Cela signifie qu'il fonctionne dans n'importe quelle application, y compris celles qui n'ont aucune interface d'automatisation. Le compromis est la responsabilité : de vraies entrées peuvent causer de vrais dégâts, c'est pourquoi les contrôles sont volontairement francs.</p><p>Vous pouvez arrêter une exécution instantanément avec Échap ou le bouton STOP. Vous pouvez regarder chaque action au moment où elle se produit. Les sessions sont journalisées, donc une exécution peut être rejouée et examinée ensuite — utile à la fois pour déboguer et pour vérifier ce que l'agent a fait pendant que vous ne regardiez pas chaque clic.</p></div>
+                        </section>
+                        <section class="editorial-block" id="s5">
+                            <h2 class="editorial-h2" data-i18n="ba.s5t">Mémoire et continuité du chat</h2>
+                            <div class="article-body" data-i18n-html="ba.s5p"><p>Flow ne traite pas chaque tâche comme un one-shot amnésique. Il partage le contexte de conversation du chat dans lequel il vit, donc les instructions de suivi (« fais la même chose pour l'autre dossier ») fonctionnent naturellement. L'agent se souvient de ce qu'il a déjà fait dans une session, ce qui lui permet de récupérer d'un mauvais virage au lieu de repartir de zéro.</p><p>D'une session à l'autre, Auralyne conserve l'historique des chats et les réglages par modèle — taille de contexte, niveau de raisonnement — pour que l'espace de travail paraisse continu. Le choix du modèle vous appartient : Flow peut tourner sur un modèle cloud de pointe pour un maximum de capacité ou sur un modèle local pour un maximum de confidentialité, et le choix se fait par conversation, pas globalement.</p></div>
+                        </section>
+                        <section class="editorial-block" id="s6">
+                            <h2 class="editorial-h2" data-i18n="ba.s6t">Local par défaut, cloud quand vous choisissez</h2>
+                            <div class="article-body" data-i18n-html="ba.s6p"><p>Parce que Flow tourne dans Auralyne, il hérite du modèle de confidentialité de l'app. Avec un modèle local — un Qwen3 ou un Gemma via llama.cpp — toute la boucle reste sur votre machine : captures, raisonnement, décisions. Rien n'est envoyé. C'est réellement inhabituel pour un agent de bureau ; la plupart des concurrents exigent soit un modèle cloud, soit un mode local réduit à un artefact.</p><p>Les modèles cloud restent disponibles pour les tâches qui en ont besoin, et l'app est honnête sur le compromis : un modèle local de 30B est remarquablement capable mais n'égale pas un modèle hébergé de pointe sur les tâches de raisonnement les plus difficiles. Pour l'automatisation répétitive du bureau — gestion de fichiers, formulaires, saisie de données, navigation dans les applications — les modèles locaux suffisent déjà largement, et l'avantage confidentialité est total.</p></div>
+                        </section>
+                        <section class="editorial-block" id="s7">
+                            <h2 class="editorial-h2" data-i18n="ba.s7t">Ce dans quoi il est réellement bon</h2>
+                            <div class="article-body" data-i18n-html="ba.s7p"><ul><li><strong>Les tâches répétitives du bureau</strong> — renommer des fichiers, ranger les téléchargements dans des dossiers, dégager un bureau encombré, renommer des photos par date.</li><li><strong>Formulaires et saisie de données</strong> — copier des valeurs entre applications, remplir des formulaires web depuis des données locales, rapprocher un tableur d'un autre.</li><li><strong>Tâches de navigation</strong> — « ouvre les réglages et active le mode sombre », « trouve le bouton d'export dans cette app et exporte en PDF ».</li><li><strong>Workflows multi-étapes</strong> — « résume ce PDF et enregistre le résumé comme note à côté », ce qui enchaîne lecture, raisonnement et opérations sur fichiers.</li></ul><p>Le fil conducteur : des tâches faciles pour un humain mais fastidieuses, où les étapes varient juste assez pour qu'une macro fixe échoue. C'est exactement la niche qu'occupe un agent local capable de voir.</p></div>
+                        </section>
+                        <section class="editorial-block" id="s8">
+                            <h2 class="editorial-h2" data-i18n="ba.s8t">Les limites, honnêtement</h2>
+                            <div class="article-body" data-i18n-html="ba.s8p"><p>Flow est jeune, et nous préférons sous-promettre plutôt que survendre. Les tâches complexes qui exigent un raisonnement profond à travers de nombreuses applications — « audite ce code et corrige la race condition » — restent mieux servies par un modèle de pointe dans un outil de code dédié. Les très longues tâches accumulent des erreurs ; l'agent est plus fiable sur des objectifs vérifiables visuellement en une douzaine d'étapes environ.</p><p>La vitesse est l'autre limite honnête. Un modèle local qui prend deux secondes par décision rend une tâche de dix étapes longue de trente secondes d'agent — acceptable pour les corvées, notable pour le travail urgent. Et comme tout agent vision, Flow peut être dérouté par des mises en page inhabituelles, de minuscules éléments d'interface ou des applications qui s'affichent bizarrement. Le journal de session existe précisément pour voir où il a déraillé.</p></div>
+                        </section>
+                        <section class="editorial-block" id="s9">
+                            <h2 class="editorial-h2" data-i18n="ba.s9t">Où va Flow</h2>
+                            <div class="article-body" data-i18n-html="ba.s9p"><p>La trajectoire est claire : des tâches plus longues, une meilleure planification, des boucles plus serrées. Chaque release affine le cycle observer-décider-agir — une gestion des captures plus intelligente, une meilleure récupération quand une action échoue, une recherche de cibles plus fiable. L'extension Free Fall, née de la même recherche sur les agents, montre jusqu'où peut aller le travail autonome multi-étapes sous Windows.</p><p>L'état final vers lequel nous construisons est un agent à qui vous pouvez déléguer du vrai travail — pas seulement des corvées, mais des projets — avec les mêmes garanties : local par défaut, arrêtable toujours, honnête sur ses limites. Si cela ressemble à l'IA que vous voulez sur votre bureau, téléchargez Auralyne et confiez à Flow une tâche qu'il peut terminer.</p></div>
+                        </section>
+                        <section class="editorial-block">
+                            <div class="summary-panel">
+                                <div class="summary-panel-head" data-i18n="ba.sumLabel">En résumé</div>
+                                <p style="margin:0;color:var(--text-primary);font-size:0.98rem;" data-i18n="ba.sum">Flow transforme le chat en ligne de commande de votre bureau : des tâches en langage naturel, exécutées en local, avec vous sur le bouton d'arrêt.</p>
+                            </div>
+                        </section>
+                    </article>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>Auralyne</h3>
+                    <ul>
+                        <li><a href="../features.html" data-i18n="nav.features">Fonctionnalités</a></li>
+                        <li><a href="../download.html" data-i18n="nav.download">Télécharger</a></li>
+                        <li><a href="../blog.html" data-i18n="nav.blog">Blog</a></li>
+                        <li><a href="../changelog.html" data-i18n="ft.changelog">Journal des versions</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3 data-i18n="ft.hpriv">Confidentialité</h3>
+                    <ul>
+                        <li><a href="../google-privacy.html" data-i18n="ft.gdata">Données Google &amp; MCP</a></li>
+                        <li><a href="../privacy.html" data-i18n="ft.priv">Politique de confidentialité</a></li>
+                        <li><a href="../cookies.html" data-i18n="ft.cookies">Cookies</a></li>
+                        <li><a href="../legal-notice.html" data-i18n="ft.legal">Mentions légales</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Open Source</h3>
+                    <ul>
+                        <li><a href="https://github.com/auralyne/auralyne" target="_blank" rel="noopener noreferrer" data-i18n="ft.ghrepo">Dépôt GitHub</a></li>
+                        <li><a href="https://github.com/auralyne/auralyne/releases/" target="_blank" rel="noopener noreferrer" data-i18n="ft.releases">Releases</a></li>
+                        <li><a href="https://github.com/auralyne/auralyne/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer" data-i18n="ft.sec">Politique de sécurité</a></li>
+                        <li><a href="https://github.com/auralyne/auralyne/issues" target="_blank" rel="noopener noreferrer" data-i18n="ft.bug">Signaler un bug</a></li>
+                        <li><a href="../contact.html" data-i18n="ft.contact">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="wrap footer-bottom-inner">
+                <span data-i18n="ft.note">Auralyne · IA locale, matériels réels, vos idées. (Créé par Jorel · Licence MIT)</span>
+                <span><span data-gh-version>v0.1.35</span> · <span data-gh-stars>3</span> ★ on GitHub</span>
+            </div>
+        </div>
+
+        <div class="mistral-spectrum" aria-hidden="true">
+            <div class="spectrum-band spectrum-band--1"></div>
+            <div class="spectrum-band spectrum-band--2"></div>
+            <div class="spectrum-band spectrum-band--3">
+                <svg class="spectrum-pixel-sprout" width="44" height="40" viewBox="0 0 44 40" fill="none">
+                    <rect x="18" y="16" width="8" height="24" fill="#101013"/>
+                    <rect x="4" y="12" width="14" height="8" fill="#101013"/>
+                    <rect x="26" y="4" width="14" height="8" fill="#101013"/>
+                    <rect x="4" y="4" width="8" height="8" fill="#101013"/>
+                    <rect x="26" y="12" width="8" height="8" fill="#101013"/>
+                </svg>
+            </div>
+        </div>
+    </footer>
+
+    <script defer src="../../i18n.js"></script>
+    <script defer src="../../wildlife-bundle.js"></script>
+    <script defer src="../../app.js"></script>
+</body>
+</html>

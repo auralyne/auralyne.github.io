@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pourquoi nous avons créé Auralyne — un assistant IA local, gratuit et privé</title>
+    <meta name="description" content="L&#39;histoire d&#39;Auralyne : pourquoi nous pensons que l&#39;IA doit tourner sur votre propre machine — gratuite, open source, privée par architecture.">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+    <meta name="theme-color" content="#ddecd5" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#152114" media="(prefers-color-scheme: dark)">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), interest-cohort=(), browsing-topics=()">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://api.github.com; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests;">
+    <link rel="canonical" href="https://auralyne.github.io/fr/blog/why-auralyne.html">
+    <link rel="alternate" hreflang="en" href="https://auralyne.github.io/blog/why-auralyne.html">
+    <link rel="alternate" hreflang="fr" href="https://auralyne.github.io/fr/blog/why-auralyne.html">
+    <link rel="alternate" hreflang="x-default" href="https://auralyne.github.io/blog/why-auralyne.html">
+    >
+    >
+    >
+    <link rel="icon" type="image/png" href="../../assets/auralyne-logo.png">
+
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:site_name" content="Auralyne">
+    <meta property="og:title" content="Pourquoi nous avons créé Auralyne — un assistant IA local, gratuit et privé">
+    <meta property="og:description" content="L&#39;histoire d&#39;Auralyne : pourquoi nous pensons que l&#39;IA doit tourner sur votre propre machine — gratuite, open source, privée par architecture.">
+    <meta property="og:url" content="https://auralyne.github.io/fr/blog/why-auralyne.html">
+    <meta property="og:image" content="https://auralyne.github.io/assets/og-cover.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Auralyne app preview — local AI on PC">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Pourquoi nous avons créé Auralyne — un assistant IA local, gratuit et privé">
+    <meta name="twitter:description" content="L&#39;histoire d&#39;Auralyne : pourquoi nous pensons que l&#39;IA doit tourner sur votre propre machine — gratuite, open source, privée par architecture.">
+    <meta name="twitter:image" content="https://auralyne.github.io/assets/og-cover.png">
+
+    <link rel="dns-prefetch" href="https://api.github.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../styles.css">
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem("auralyne_site_theme");
+                var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+                if (saved === "dark" || (saved !== "light" && prefersDark)) {
+                    document.documentElement.classList.add("dark");
+                }
+            } catch (_) {}
+        })();
+    </script>
+    <!-- ld-article -->
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"Article","headline":"Pourquoi nous avons créé Auralyne — un assistant IA local, gratuit et privé","description":"L'histoire d'Auralyne : pourquoi nous pensons que l'IA doit tourner sur votre propre machine — gratuite, open source, privée par architecture.","inLanguage":"fr","datePublished":"2026-12-23","dateModified":"2026-12-23","author":{"@type":"Organization","name":"Auralyne"},"publisher":{"@type":"Organization","name":"Auralyne","logo":{"@type":"ImageObject","url":"https://auralyne.github.io/assets/auralyne-logo.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://auralyne.github.io/fr/blog/why-auralyne.html"},"image":"https://auralyne.github.io/assets/og-cover.png"}
+    </script>
+</head></head></head></head></head>
+<body data-page="blog-post" data-i18n-title="off">
+    <header class="site-header">
+        <div class="nav-inner">
+            <a href="../index.html" class="brand">
+                <img src="../../assets/auralyne-logo.png" alt="Logo Auralyne" width="28" height="28" decoding="async">
+                <span>Auralyne</span>
+            </a>
+
+            <nav class="nav-links" id="nav-links" aria-label="Main navigation">
+                <a href="../index.html#decouvrir" data-i18n="nav.discover">Découvrir</a>
+                <a href="../download.html" data-i18n="nav.download">Télécharger</a>
+                <a href="../features.html" data-i18n="nav.features">Fonctionnalités</a>
+                <a href="../blog.html" data-i18n="nav.blog">Blog</a>
+            </nav>
+
+            <div class="nav-actions">
+                <select id="lang-select" class="lang-select" aria-label="Language">
+                    <option value="fr">FR</option>
+                    <option value="en">EN</option>
+                    <option value="es">ES</option>
+                    <option value="de">DE</option>
+                    <option value="pt">PT</option>
+                    <option value="hi">हिं</option>
+                    <option value="zh">中文</option>
+                    <option value="ja">日本語</option>
+                </select>
+                <button type="button" class="icon-btn" id="theme-toggle-btn" title="Toggle light / dark" aria-label="Toggle light / dark">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+                </button>
+                <a class="m-btn m-btn-primary" style="height:36px;padding:0 14px;font-size:0.84rem;" href="https://github.com/auralyne/auralyne" target="_blank" rel="noopener noreferrer">
+                    <span>GitHub</span>
+                    <svg class="px-arrow" viewBox="0 0 30 30" fill="none" aria-hidden="true"><path d="M13 5H9V9H13V5Z" fill="currentColor"/><path d="M17 9H13V13H17V9Z" fill="currentColor"/><path d="M21 13H17V17H21V13Z" fill="currentColor"/><path d="M17 17H13V21H17V17Z" fill="currentColor"/><path d="M13 21H9V25H13V21Z" fill="currentColor"/></svg>
+                </a>
+                <button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="Open menu" aria-expanded="false">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+    <main>
+        <div class="article-stage">
+            <div class="article-margins" aria-hidden="true">
+                <div class="wildlife-host"></div>
+            </div>
+            <div class="wrap article-wrap">
+                <div class="article-grid">
+                    <aside class="article-toc">
+                        <span class="article-toc-label" data-i18n="bl.toc">Sur cette page</span>
+                        <nav>
+                        <a href="#s1" data-i18n="bw.s1t">Le marché conclu avec le cloud</a>
+                        <a href="#s2" data-i18n="bw.s2t">Ce qui a changé : les modèles locaux ont grandi</a>
+                        <a href="#s3" data-i18n="bw.s3t">Une confidentialité structurelle, pas promise</a>
+                        <a href="#s4" data-i18n="bw.s4t">Gratuit veut dire gratuit</a>
+                        <a href="#s5" data-i18n="bw.s5t">Vos fichiers, vos outils, vos extensions</a>
+                        <a href="#s6" data-i18n="bw.s6t">Auralyne Flow : l'agent à l'intérieur</a>
+                        <a href="#s7" data-i18n="bw.s7t">Construit au grand jour</a>
+                        <a href="#s8" data-i18n="bw.s8t">Pour qui c'est fait — et pour qui ça ne l'est pas</a>
+                        <a href="#s9" data-i18n="bw.s9t">Ce qui vient ensuite</a>
+                        </nav>
+                    </aside>
+                    <article class="article-col">
+                        <header class="article-head">
+                            <h1 class="article-title" data-i18n="bw.title">Pourquoi nous avons créé Auralyne</h1>
+                            <p class="article-meta"><span data-i18n="bw.date">décembre 2026</span> &middot; <span data-i18n="bw.read">9 min de lecture</span></p>
+                        </header>
+                        <hr class="article-sep">
+                        <section class="editorial-block" id="s1">
+                            <h2 class="editorial-h2" data-i18n="bw.s1t">Le marché conclu avec le cloud</h2>
+                            <div class="article-body" data-i18n-html="bw.s1p"><p>À un moment donné, 'utiliser l'IA' est devenu discrètement 'louer l'IA'. Chaque question posée à un assistant cloud est un prompt, une pièce jointe ou une capture d'écran qui quitte votre machine, traverse un réseau que vous ne contrôlez pas et atterrit sur une infrastructure exploitée par une entreprise dont le modèle économique est votre engagement. Nous n'avons pas choisi ce marché consciemment — c'était simplement la seule option disponible pendant longtemps.</p><p>Les coûts ne sont pas seulement des questions abstraites de confidentialité. Il y a l'abonnement qui se renouvelle que vous utilisiez le produit ou non. Il y a la limite de débit qui arrive au milieu d'une longue tâche. Il y a le modèle qui change sous vos pieds du jour au lendemain, parce qu'une mise à jour côté serveur ne vous regarde pas. Et il y a la prise de conscience progressive que les questions les plus personnelles — santé, argent, travail, famille — dorment désormais dans les journaux de quelqu'un d'autre.</p></div>
+                        </section>
+                        <section class="editorial-block" id="s2">
+                            <h2 class="editorial-h2" data-i18n="bw.s2t">Ce qui a changé : les modèles locaux ont grandi</h2>
+                            <div class="article-body" data-i18n-html="bw.s2p"><p>Pendant des années, 'faire tourner l'IA en local' voulait dire télécharger un jouet faible qui peinait à finir une phrase. Ce n'est plus vrai. L'écosystème des poids ouverts a mûri à une vitesse vertigineuse : des modèles comme Qwen3, Gemma et Mistral font tourner des charges de travail réellement utiles sur des GPU grand public, des architectures mixture-of-experts comme Qwen3-30B-A3B offrent un raisonnement solide tout en n'activant qu'une fraction de leurs paramètres, et des techniques de quantification comme GGUF permettent à un modèle de 30 milliards de paramètres de tenir dans 17&nbsp;Go de VRAM.</p><p>Le goulot d'étranglement n'a jamais vraiment été les modèles — c'était le logiciel autour. Faire tourner un LLM local signifiait installer llama.cpp, le compiler, apprendre les flags, gérer les tailles de contexte et espérer que rien ne plante. Puissant, oui, mais plus proche d'un projet de hobbyiste que d'un produit. Il manquait une application qui traite l'inférence locale comme une citoyenne de première classe : gestion des modèles, outils documentaires, mémoire, interface utilisable. C'est le vide qu'Auralyne entend combler.</p></div>
+                        </section>
+                        <section class="editorial-block" id="s3">
+                            <h2 class="editorial-h2" data-i18n="bw.s3t">Une confidentialité structurelle, pas promise</h2>
+                            <div class="article-body" data-i18n-html="bw.s3p"><p>La plupart des produits d'IA 'privée' vous demandent de faire confiance à une politique. Auralyne supprime la question : le modèle tourne sur votre machine, vos documents sont indexés en local, et il n'y a pas de télémétrie à désactiver parce qu'il n'y en a pas. Quand vous débranchez le câble réseau, l'assistant continue de fonctionner — ce n'est pas un argument marketing, c'est ainsi que l'architecture est construite.</p><p>Il y a une nuance importante que nous tenons à énoncer clairement : Auralyne peut optionnellement se connecter à des services Google — Gmail, Drive, Agenda — parce que certaines tâches en ont réellement besoin. Ces connecteurs sont opt-in, clairement étiquetés et documentés sur une page de transparence dédiée. 'Privé par défaut, cloud uniquement quand vous le demandez' est le contrat réel, et nous préférons que vous nous teniez à cette phrase plutôt qu'à une promesse vague de confidentialité.</p></div>
+                        </section>
+                        <section class="editorial-block" id="s4">
+                            <h2 class="editorial-h2" data-i18n="bw.s4t">Gratuit veut dire gratuit</h2>
+                            <div class="article-body" data-i18n-html="bw.s4p"><p>Auralyne est un logiciel libre sous licence MIT. Pas de compte, pas d'abonnement, pas de 'formule pro', pas de fonctionnalité qui se débloque après paiement. Le code est sur GitHub, les releases sont publiques, et n'importe qui peut auditer ce que fait réellement l'application — y compris nous, puisque nous sommes ceux qui l'avons écrite.</p><p>Cela compte plus qu'il n'y paraît. Un assistant IA local gratuit mais fermé n'est que du freeware ; un assistant ouvert mais bridé est du shareware. L'intérêt d'associer 'gratuit' et 'ouvert' est que le produit appartient à ses utilisateurs. Si un modèle tourne mal sur votre matériel, vous pouvez voir pourquoi. Si une fonctionnalité manque, vous pouvez la construire. Le logiciel est un bien commun, pas un entonnoir de conversion.</p></div>
+                        </section>
+                        <section class="editorial-block" id="s5">
+                            <h2 class="editorial-h2" data-i18n="bw.s5t">Vos fichiers, vos outils, vos extensions</h2>
+                            <div class="article-body" data-i18n-html="bw.s5p"><p>Un assistant qui ne peut pas lire vos documents est un jouet. Auralyne traite vos fichiers comme du contexte : déposez des PDF, des notes et du code, et le modèle répond en tenant compte de vos documents — indexés et recherchés en local, jamais envoyés. Au-delà des documents, l'app parle MCP, le protocole ouvert de connecteurs d'outils, pour atteindre des services et des outils locaux via une interface standardisée plutôt que des intégrations sur mesure.</p><p>La même extensibilité s'applique aux skills — des capacités packagées que le modèle peut invoquer — et au catalogue de modèles locaux, qui couvre des runtimes comme llama.cpp pour que vous choisissiez le moteur adapté à votre matériel. Le principe de conception est constant : Auralyne est un espace de travail, pas un jardin clos. Tout ce que vous feriez avec un assistant cloud, vous devriez pouvoir le faire ici — à vos conditions.</p></div>
+                        </section>
+                        <section class="editorial-block" id="s6">
+                            <h2 class="editorial-h2" data-i18n="bw.s6t">Auralyne Flow : l'agent à l'intérieur</h2>
+                            <div class="article-body" data-i18n-html="bw.s6p"><p>La pièce la plus ambitieuse d'Auralyne est Flow — un agent de bureau qui vit dans le chat. Vous décrivez une tâche en langage naturel (« organise ces captures d'écran dans des dossiers », « remplis ce formulaire depuis le tableur »), et Flow observe votre écran, planifie les étapes et pilote de vraies entrées souris et clavier pour les exécuter — pendant que vous regardez et pouvez intervenir à tout moment.</p><p>Flow est volontairement conservateur : les captures ont lieu à la demande, le mouvement du pointeur est humanisé, chaque action peut être arrêtée avec Échap ou un bouton STOP, et toute la boucle peut tourner sur un modèle local pour que même les décisions de l'agent restent sur votre machine. C'est l'expression la plus claire de ce que nous pensons que l'IA sur votre bureau devrait être — pas une marionnette distante, mais un outil qui agit là où vous êtes, sous vos yeux.</p></div>
+                        </section>
+                        <section class="editorial-block" id="s7">
+                            <h2 class="editorial-h2" data-i18n="bw.s7t">Construit au grand jour</h2>
+                            <div class="article-body" data-i18n-html="bw.s7p"><p>Auralyne est développé publiquement. Le dépôt est public dès le premier jour, la roadmap vit dans les issues et les notes de version, et le changelog est écrit pour des humains, pas pour le marketing. Chaque release livre des installateurs pour Windows, Linux et macOS — y compris des builds ARM64 — et le même mécanisme de mise à jour qui livre les nouvelles versions aux utilisateurs vérifie ce qu'il installe.</p><p>Nous nous imposons le standard que nous demandons au logiciel : transparents sur ce qui fonctionne et ce qui ne fonctionne pas. Les modèles locaux ont de vraies limites — ils sont plus lents que les modèles cloud de pointe sur les tâches de raisonnement difficiles, ils ont besoin de RAM ou de VRAM pour tourner, et ils n'égaleront pas un géant hébergé sur tous les benchmarks. Auralyne ne cache pas ces faits ; il vous donne les contrôles pour vivre avec, et il s'améliore à chaque release.</p></div>
+                        </section>
+                        <section class="editorial-block" id="s8">
+                            <h2 class="editorial-h2" data-i18n="bw.s8t">Pour qui c'est fait — et pour qui ça ne l'est pas</h2>
+                            <div class="article-body" data-i18n-html="bw.s8p"><p>Auralyne s'adresse aux gens qui veulent un assistant IA réellement utile sans céder leurs données, leur portefeuille ou leur curiosité à un abonnement. Si vous avez un ordinateur raisonnablement moderne — 16&nbsp;Go de RAM constituent un plancher confortable — vous pouvez faire tourner des modèles performants dès aujourd'hui. Les développeurs ont MCP et une API locale ; les rédacteurs ont les outils documentaires ; les soucieux de confidentialité ont une architecture qui ne demande pas d'être crue sur parole.</p><p>Ce n'est pas pour tout le monde, et nous préférons le dire. Si votre travail exige l'absolu de la qualité de raisonnement et que l'inférence locale ne vous intéresse pas, un modèle cloud de pointe vous servira mieux. Le pari d'Auralyne est différent : pour la grande majorité des tâches quotidiennes — rédaction, résumé, aide au code, organisation de fichiers, automatisation du bureau — un modèle local bien choisi suffit déjà, et les avantages en confidentialité et en coût ne sont pas comparables.</p></div>
+                        </section>
+                        <section class="editorial-block" id="s9">
+                            <h2 class="editorial-h2" data-i18n="bw.s9t">Ce qui vient ensuite</h2>
+                            <div class="article-body" data-i18n-html="bw.s9p"><p>Le paysage de l'IA locale bouge vite, et Auralyne bouge avec lui. De nouveaux modèles ouverts apparaissent chaque mois ; nous les ajoutons au catalogue, affinons les runtimes et gardons l'interface honnête sur ce que chaque modèle sait faire. Flow s'affine à chaque release — meilleure planification, entrées plus douces, tâches plus longues. Et l'histoire de confidentialité continue de se resserrer : moins d'appels réseau, un consentement plus clair, une meilleure documentation.</p><p>Si l'un de ces points vous parle, le moyen le plus rapide de se faire une opinion est de l'utiliser. Téléchargez Auralyne, choisissez un modèle adapté à votre machine et servez-vous-en pendant une semaine sur du vrai travail. Le projet vit de vos retours — issues, pull requests et simples conversations sur ce que l'IA locale devrait devenir.</p></div>
+                        </section>
+                        <section class="editorial-block">
+                            <div class="summary-panel">
+                                <div class="summary-panel-head" data-i18n="bw.sumLabel">En résumé</div>
+                                <p style="margin:0;color:var(--text-primary);font-size:0.98rem;" data-i18n="bw.sum">Auralyne existe pour qu'un assistant IA performant puisse vivre entièrement sur votre ordinateur — gratuit, privé, open source, et à vous pour l'étendre.</p>
+                            </div>
+                        </section>
+                    </article>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>Auralyne</h3>
+                    <ul>
+                        <li><a href="../features.html" data-i18n="nav.features">Fonctionnalités</a></li>
+                        <li><a href="../download.html" data-i18n="nav.download">Télécharger</a></li>
+                        <li><a href="../blog.html" data-i18n="nav.blog">Blog</a></li>
+                        <li><a href="../changelog.html" data-i18n="ft.changelog">Journal des versions</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3 data-i18n="ft.hpriv">Confidentialité</h3>
+                    <ul>
+                        <li><a href="../google-privacy.html" data-i18n="ft.gdata">Données Google &amp; MCP</a></li>
+                        <li><a href="../privacy.html" data-i18n="ft.priv">Politique de confidentialité</a></li>
+                        <li><a href="../cookies.html" data-i18n="ft.cookies">Cookies</a></li>
+                        <li><a href="../legal-notice.html" data-i18n="ft.legal">Mentions légales</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Open Source</h3>
+                    <ul>
+                        <li><a href="https://github.com/auralyne/auralyne" target="_blank" rel="noopener noreferrer" data-i18n="ft.ghrepo">Dépôt GitHub</a></li>
+                        <li><a href="https://github.com/auralyne/auralyne/releases/" target="_blank" rel="noopener noreferrer" data-i18n="ft.releases">Releases</a></li>
+                        <li><a href="https://github.com/auralyne/auralyne/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer" data-i18n="ft.sec">Politique de sécurité</a></li>
+                        <li><a href="https://github.com/auralyne/auralyne/issues" target="_blank" rel="noopener noreferrer" data-i18n="ft.bug">Signaler un bug</a></li>
+                        <li><a href="../contact.html" data-i18n="ft.contact">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="wrap footer-bottom-inner">
+                <span data-i18n="ft.note">Auralyne · IA locale, matériels réels, vos idées. (Créé par Jorel · Licence MIT)</span>
+                <span><span data-gh-version>v0.1.35</span> · <span data-gh-stars>3</span> ★ on GitHub</span>
+            </div>
+        </div>
+
+        <div class="mistral-spectrum" aria-hidden="true">
+            <div class="spectrum-band spectrum-band--1"></div>
+            <div class="spectrum-band spectrum-band--2"></div>
+            <div class="spectrum-band spectrum-band--3">
+                <svg class="spectrum-pixel-sprout" width="44" height="40" viewBox="0 0 44 40" fill="none">
+                    <rect x="18" y="16" width="8" height="24" fill="#101013"/>
+                    <rect x="4" y="12" width="14" height="8" fill="#101013"/>
+                    <rect x="26" y="4" width="14" height="8" fill="#101013"/>
+                    <rect x="4" y="4" width="8" height="8" fill="#101013"/>
+                    <rect x="26" y="12" width="8" height="8" fill="#101013"/>
+                </svg>
+            </div>
+        </div>
+    </footer>
+
+    <script defer src="../../i18n.js"></script>
+    <script defer src="../../wildlife-bundle.js"></script>
+    <script defer src="../../app.js"></script>
+</body>
+</html>

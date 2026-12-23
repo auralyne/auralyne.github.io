@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Local AI in practice — hardware, models and realistic expectations</title>
+    <meta name="description" content="A practical guide to running AI locally in 2026: how much RAM and VRAM you need, what quantization means, realistic speed expectations, and which models fit which machines.">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+    <meta name="theme-color" content="#ddecd5" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#152114" media="(prefers-color-scheme: dark)">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), interest-cohort=(), browsing-topics=()">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://api.github.com; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests;">
+    <link rel="canonical" href="https://auralyne.github.io/blog/local-ai-in-practice.html">
+    <link rel="alternate" hreflang="en" href="https://auralyne.github.io/blog/local-ai-in-practice.html">
+    <link rel="alternate" hreflang="fr" href="https://auralyne.github.io/fr/blog/local-ai-in-practice.html">
+    <link rel="alternate" hreflang="x-default" href="https://auralyne.github.io/blog/local-ai-in-practice.html">
+    >
+    >
+    >
+    <link rel="icon" type="image/png" href="../assets/auralyne-logo.png">
+
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:site_name" content="Auralyne">
+    <meta property="og:title" content="Local AI in practice — hardware, models and realistic expectations">
+    <meta property="og:description" content="A practical guide to running AI locally in 2026: how much RAM and VRAM you need, what quantization means, realistic speed expectations, and which models fit which machines.">
+    <meta property="og:url" content="https://auralyne.github.io/blog/local-ai-in-practice.html">
+    <meta property="og:image" content="https://auralyne.github.io/assets/og-cover.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Auralyne app preview — local AI on PC">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Local AI in practice — hardware, models and realistic expectations">
+    <meta name="twitter:description" content="A practical guide to running AI locally in 2026: how much RAM and VRAM you need, what quantization means, realistic speed expectations, and which models fit which machines.">
+    <meta name="twitter:image" content="https://auralyne.github.io/assets/og-cover.png">
+
+    <link rel="dns-prefetch" href="https://api.github.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../styles.css">
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem("auralyne_site_theme");
+                var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+                if (saved === "dark" || (saved !== "light" && prefersDark)) {
+                    document.documentElement.classList.add("dark");
+                }
+            } catch (_) {}
+        })();
+    </script>
+    <!-- ld-article -->
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"Article","headline":"Local AI in practice — hardware, models and realistic expectations","description":"A practical guide to running AI locally in 2026: how much RAM and VRAM you need, what quantization means, realistic speed expectations, and which models fit which machines.","inLanguage":"en","datePublished":"2026-12-23","dateModified":"2026-12-23","author":{"@type":"Organization","name":"Auralyne"},"publisher":{"@type":"Organization","name":"Auralyne","logo":{"@type":"ImageObject","url":"https://auralyne.github.io/assets/auralyne-logo.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://auralyne.github.io/blog/local-ai-in-practice.html"},"image":"https://auralyne.github.io/assets/og-cover.png"}
+    </script>
+</head></head></head></head></head>
+<body data-page="blog-post" data-i18n-title="off">
+    <header class="site-header">
+        <div class="nav-inner">
+            <a href="../index.html" class="brand">
+                <img src="../assets/auralyne-logo.png" alt="Logo Auralyne" width="28" height="28" decoding="async">
+                <span>Auralyne</span>
+            </a>
+
+            <nav class="nav-links" id="nav-links" aria-label="Main navigation">
+                <a href="../index.html#decouvrir" data-i18n="nav.discover">Explore</a>
+                <a href="../download.html" data-i18n="nav.download">Download</a>
+                <a href="../features.html" data-i18n="nav.features">Features</a>
+                <a href="../blog.html" data-i18n="nav.blog">Blog</a>
+            </nav>
+
+            <div class="nav-actions">
+                <select id="lang-select" class="lang-select" aria-label="Language">
+                    <option value="fr">FR</option>
+                    <option value="en">EN</option>
+                    <option value="es">ES</option>
+                    <option value="de">DE</option>
+                    <option value="pt">PT</option>
+                    <option value="hi">हिं</option>
+                    <option value="zh">中文</option>
+                    <option value="ja">日本語</option>
+                </select>
+                <button type="button" class="icon-btn" id="theme-toggle-btn" title="Toggle light / dark" aria-label="Toggle light / dark">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+                </button>
+                <a class="m-btn m-btn-primary" style="height:36px;padding:0 14px;font-size:0.84rem;" href="https://github.com/auralyne/auralyne" target="_blank" rel="noopener noreferrer">
+                    <span>GitHub</span>
+                    <svg class="px-arrow" viewBox="0 0 30 30" fill="none" aria-hidden="true"><path d="M13 5H9V9H13V5Z" fill="currentColor"/><path d="M17 9H13V13H17V9Z" fill="currentColor"/><path d="M21 13H17V17H21V13Z" fill="currentColor"/><path d="M17 17H13V21H17V17Z" fill="currentColor"/><path d="M13 21H9V25H13V21Z" fill="currentColor"/></svg>
+                </a>
+                <button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="Open menu" aria-expanded="false">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+    <main>
+        <div class="article-stage">
+            <div class="article-margins" aria-hidden="true">
+                <div class="wildlife-host"></div>
+            </div>
+            <div class="wrap article-wrap">
+                <div class="article-grid">
+                    <aside class="article-toc">
+                        <span class="article-toc-label" data-i18n="bl.toc">On this page</span>
+                        <nav>
+                        <a href="#s1" data-i18n="bf.s1t">What 'local AI' actually means</a>
+                        <a href="#s2" data-i18n="bf.s2t">The three numbers that matter: RAM, VRAM, bandwidth</a>
+                        <a href="#s3" data-i18n="bf.s3t">Quantization, explained without the jargon</a>
+                        <a href="#s4" data-i18n="bf.s4t">Context windows and the hidden cost of memory</a>
+                        <a href="#s5" data-i18n="bf.s5t">Realistic speed expectations</a>
+                        <a href="#s6" data-i18n="bf.s6t">Choosing a model for your machine</a>
+                        <a href="#s7" data-i18n="bf.s7t">Runtimes: llama.cpp, Ollama, LM Studio — and apps</a>
+                        <a href="#s8" data-i18n="bf.s8t">What local AI is genuinely good at — and not</a>
+                        <a href="#s9" data-i18n="bf.s9t">Getting started: a sane checklist</a>
+                        </nav>
+                    </aside>
+                    <article class="article-col">
+                        <header class="article-head">
+                            <h1 class="article-title" data-i18n="bf.title">Local AI in practice: what actually works in 2026</h1>
+                            <p class="article-meta"><span data-i18n="bf.date">December 2026</span> &middot; <span data-i18n="bf.read">10 min read</span></p>
+                        </header>
+                        <hr class="article-sep">
+                        <section class="editorial-block" id="s1">
+                            <h2 class="editorial-h2" data-i18n="bf.s1t">What 'local AI' actually means</h2>
+                            <div class="article-body" data-i18n-html="bf.s1p"><p>'Local AI' means the model's weights live on your machine and inference happens there too. No prompt leaves your computer, no API key is required, and the whole thing works with the network cable unplugged. What it does not mean is that the software is simple — running a 30-billion-parameter model well takes more thought than clicking download, but far less than it used to.</p><p>The pieces are: a model file (usually GGUF format), a runtime that loads and executes it (llama.cpp, Ollama, LM Studio, or an app like Auralyne that bundles one), and enough memory to hold the model plus its working space. Get those three right and local AI is remarkably accessible in 2026.</p></div>
+                        </section>
+                        <section class="editorial-block" id="s2">
+                            <h2 class="editorial-h2" data-i18n="bf.s2t">The three numbers that matter: RAM, VRAM, bandwidth</h2>
+                            <div class="article-body" data-i18n-html="bf.s2p"><p>Every local model needs memory, and there are two kinds. <strong>VRAM</strong> (your GPU's dedicated memory) is fast — models that fit entirely in VRAM run at the speed of the GPU. <strong>RAM</strong> is slower but bigger — models that spill into system RAM still work, at a fraction of the speed. A model needs roughly its file size plus working room; a 17&nbsp;GB Q4 model wants ~20&nbsp;GB of memory total.</p><p>The third number is bandwidth — how fast data can reach the compute units. This is why a 6&nbsp;GB GPU paired with 64&nbsp;GB of fast RAM can run a 30B model at usable speeds: the model lives mostly in RAM and the GPU computes on what fits. It is also why cheap fast RAM matters more than a slightly faster GPU for large models.</p></div>
+                        </section>
+                        <section class="editorial-block" id="s3">
+                            <h2 class="editorial-h2" data-i18n="bf.s3t">Quantization, explained without the jargon</h2>
+                            <div class="article-body" data-i18n-html="bf.s3p"><p>Model weights are stored as numbers, and those numbers can be stored at different precisions. Full precision (FP16) uses 2 bytes per weight; Q8 uses 1 byte; Q4 uses half a byte. Quantization is the art of shrinking those numbers — and modern quants like Q4_K_M lose surprisingly little quality while halving the memory footprint. A 30B model at Q4_K_M (~17&nbsp;GB) is often indistinguishable from its FP16 parent on everyday tasks.</p><p>The practical rule: go as small as you can while quality holds. For most people Q4_K_M or Q5_K_M is the sweet spot — big enough to preserve nuance, small enough to fit on real hardware. Q8 is for perfectionists with memory to spare; IQ2 and below are for extreme constraints where you accept visible quality loss.</p></div>
+                        </section>
+                        <section class="editorial-block" id="s4">
+                            <h2 class="editorial-h2" data-i18n="bf.s4t">Context windows and the hidden cost of memory</h2>
+                            <div class="article-body" data-i18n-html="bf.s4p"><p>The context window is how much text the model can 'see' at once — your prompt plus conversation history plus any documents you attach. Bigger is better until it is not: every token in context consumes KV-cache memory on top of the model weights, and that cache grows quadratically in attention cost. A model that fits in 8&nbsp;GB of VRAM at 4k context may need 12&nbsp;GB at 32k.</p><p>Auralyne exposes this honestly: you pick a context size per model, defaults are sane (12k tokens), and the app retries cleanly at half context if a spawn runs out of VRAM. The lesson for any local setup: context is a budget, not a free feature. Long documents are better handled by retrieval — searching and injecting the relevant chunks — than by stretching the window to its breaking point.</p></div>
+                        </section>
+                        <section class="editorial-block" id="s5">
+                            <h2 class="editorial-h2" data-i18n="bf.s5t">Realistic speed expectations</h2>
+                            <div class="article-body" data-i18n-html="bf.s5p"><p>Tokens per second is the number that decides whether local AI feels usable. As a rough guide in 2026: a 4B model on a mid-range GPU does 60-100+ tok/s — faster than you can read. A 30B dense model on a 24&nbsp;GB card does 20-40 tok/s — comfortable for chat, slow for long generations. A 30B MoE with ~3B active parameters can hit 100+ tok/s on the same hardware because only a fraction of the weights are touched per token.</p><p>What kills speed is offloading: when a model does not fit in VRAM, layers run on CPU and every token pays a PCIe or RAM bandwidth tax. The fix is not a faster GPU necessarily — it is a smaller quant, a model with fewer active parameters, or more RAM so the offload penalty shrinks. Apps like Auralyne show estimated tok/s before you commit to a model, which saves a lot of disappointment.</p></div>
+                        </section>
+                        <section class="editorial-block" id="s6">
+                            <h2 class="editorial-h2" data-i18n="bf.s6t">Choosing a model for your machine</h2>
+                            <div class="article-body" data-i18n-html="bf.s6p"><ul><li><strong>8&nbsp;GB VRAM or less:</strong> 4B-class models at Q4-Q5 (Llama, Qwen, Gemma small) — fast, genuinely useful for chat and light tasks.</li><li><strong>12-16&nbsp;GB VRAM:</strong> 8-14B models at Q4, or 30B MoE models with CPU assist — the sweet spot for most people.</li><li><strong>24&nbsp;GB+ VRAM:</strong> 30B dense models at Q4-Q6, or MoE models fully on GPU — near-frontier quality for many tasks.</li><li><strong>Apple Silicon / unified memory:</strong> 32-64&nbsp;GB machines run 30B-class models well; bandwidth is lower than NVIDIA but capacity is generous.</li><li><strong>CPU-only:</strong> small models only (≤8B), and expect single-digit to low-double-digit tok/s — fine for background tasks, painful for chat.</li></ul><p>The mistake is aiming too high. A 4B model you actually use beats a 70B model that takes five minutes to load and crawls at 3 tok/s.</p></div>
+                        </section>
+                        <section class="editorial-block" id="s7">
+                            <h2 class="editorial-h2" data-i18n="bf.s7t">Runtimes: llama.cpp, Ollama, LM Studio — and apps</h2>
+                            <div class="article-body" data-i18n-html="bf.s7p"><p>Underneath every local AI app sits a runtime — the engine that actually loads the model and generates tokens. <strong>llama.cpp</strong> is the reference implementation: fastest, most configurable, used by almost everything else. <strong>Ollama</strong> wraps it in a friendly CLI and local API. <strong>LM Studio</strong> wraps it in a polished GUI. Apps like <strong>Auralyne</strong> go further: they bundle the runtime, manage the model catalog, and add the layer that makes local AI a product — chat, documents, tools, agents.</p><p>The honest comparison: raw runtimes give you control and nothing else. Managed apps give you convenience and varying degrees of lock-in. The right choice depends on whether you want to tinker or to work — and many people start with an app and drop to the runtime when they need control.</p></div>
+                        </section>
+                        <section class="editorial-block" id="s8">
+                            <h2 class="editorial-h2" data-i18n="bf.s8t">What local AI is genuinely good at — and not</h2>
+                            <div class="article-body" data-i18n-html="bf.s8p"><p><strong>Good at:</strong> private drafting and summarization, coding help on your own codebase, document Q&amp;A over your files, repetitive desktop automation, offline use, unlimited usage for a fixed hardware cost, and anything where sending data to a cloud is unacceptable.</p><p><strong>Not good at:</strong> the absolute hardest reasoning tasks where frontier models still win, real-time knowledge (local models know only what they were trained on), and situations where you need guaranteed uptime or elastic scale. Local AI is not a cloud replacement — it is a different point on the trade-off curve, and for most personal and professional work it is now past the 'good enough' threshold.</p></div>
+                        </section>
+                        <section class="editorial-block" id="s9">
+                            <h2 class="editorial-h2" data-i18n="bf.s9t">Getting started: a sane checklist</h2>
+                            <div class="article-body" data-i18n-html="bf.s9p"><ol><li><strong>Check your memory first.</strong> Total RAM + VRAM decides your ceiling more than anything else.</li><li><strong>Pick an app, not a runtime.</strong> Auralyne, LM Studio or Ollama — something that manages models and gives you a chat. You can go lower-level later.</li><li><strong>Start small.</strong> A 4B model that loads in seconds and answers at 80 tok/s teaches you more than a 70B that takes ten minutes to download.</li><li><strong>Match context to task.</strong> 8-16k tokens covers most chat; documents need retrieval more than giant windows.</li><li><strong>Try your real work for a week.</strong> Draft an email, summarize a PDF, ask about your code — judge on usefulness, not benchmarks.</li><li><strong>Then scale up.</strong> Bigger model, bigger context, agent features — once the basics feel natural.</li></ol></div>
+                        </section>
+                        <section class="editorial-block">
+                            <div class="summary-panel">
+                                <div class="summary-panel-head" data-i18n="bf.sumLabel">In short</div>
+                                <p style="margin:0;color:var(--text-primary);font-size:0.98rem;" data-i18n="bf.sum">Local AI works today on ordinary hardware — but it rewards understanding three things: memory, quantization, and honest speed expectations.</p>
+                            </div>
+                        </section>
+                    </article>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>Auralyne</h3>
+                    <ul>
+                        <li><a href="../features.html" data-i18n="nav.features">Features</a></li>
+                        <li><a href="../download.html" data-i18n="nav.download">Download</a></li>
+                        <li><a href="../blog.html" data-i18n="nav.blog">Blog</a></li>
+                        <li><a href="../changelog.html" data-i18n="ft.changelog">Changelog</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3 data-i18n="ft.hpriv">Privacy</h3>
+                    <ul>
+                        <li><a href="../google-privacy.html" data-i18n="ft.gdata">Google &amp; MCP data</a></li>
+                        <li><a href="../privacy.html" data-i18n="ft.priv">Privacy policy</a></li>
+                        <li><a href="../cookies.html" data-i18n="ft.cookies">Cookies</a></li>
+                        <li><a href="../legal-notice.html" data-i18n="ft.legal">Legal notice</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Open Source</h3>
+                    <ul>
+                        <li><a href="https://github.com/auralyne/auralyne" target="_blank" rel="noopener noreferrer" data-i18n="ft.ghrepo">GitHub repo</a></li>
+                        <li><a href="https://github.com/auralyne/auralyne/releases/" target="_blank" rel="noopener noreferrer" data-i18n="ft.releases">Releases</a></li>
+                        <li><a href="https://github.com/auralyne/auralyne/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer" data-i18n="ft.sec">Security policy</a></li>
+                        <li><a href="https://github.com/auralyne/auralyne/issues" target="_blank" rel="noopener noreferrer" data-i18n="ft.bug">Report a bug</a></li>
+                        <li><a href="../contact.html" data-i18n="ft.contact">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="wrap footer-bottom-inner">
+                <span data-i18n="ft.note">Auralyne · Local AI. Real hardware. Your ideas. (Built by Jorel · MIT License)</span>
+                <span><span data-gh-version>v0.1.35</span> · <span data-gh-stars>3</span> ★ on GitHub</span>
+            </div>
+        </div>
+
+        <div class="mistral-spectrum" aria-hidden="true">
+            <div class="spectrum-band spectrum-band--1"></div>
+            <div class="spectrum-band spectrum-band--2"></div>
+            <div class="spectrum-band spectrum-band--3">
+                <svg class="spectrum-pixel-sprout" width="44" height="40" viewBox="0 0 44 40" fill="none">
+                    <rect x="18" y="16" width="8" height="24" fill="#101013"/>
+                    <rect x="4" y="12" width="14" height="8" fill="#101013"/>
+                    <rect x="26" y="4" width="14" height="8" fill="#101013"/>
+                    <rect x="4" y="4" width="8" height="8" fill="#101013"/>
+                    <rect x="26" y="12" width="8" height="8" fill="#101013"/>
+                </svg>
+            </div>
+        </div>
+    </footer>
+
+    <script defer src="../i18n.js"></script>
+    <script defer src="../wildlife-bundle.js"></script>
+    <script defer src="../app.js"></script>
+</body>
+</html>

@@ -770,4 +770,102 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://auralyne.github.io/fr/guides/what-is-local-ai.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://auralyne.github.io/guides/what-is-local-ai.html"/>
   </url>
+  <url>
+    <loc>https://auralyne.github.io/blog.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://auralyne.github.io/blog.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://auralyne.github.io/fr/blog.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://auralyne.github.io/blog.html"/>
+  </url>
+  <url>
+    <loc>https://auralyne.github.io/fr/blog.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://auralyne.github.io/blog.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://auralyne.github.io/fr/blog.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://auralyne.github.io/blog.html"/>
+  </url>
+  <url>
+    <loc>https://auralyne.github.io/blog/auralyne-flow.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://auralyne.github.io/blog/auralyne-flow.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://auralyne.github.io/fr/blog/auralyne-flow.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://auralyne.github.io/blog/auralyne-flow.html"/>
+  </url>
+  <url>
+    <loc>https://auralyne.github.io/fr/blog/auralyne-flow.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://auralyne.github.io/blog/auralyne-flow.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://auralyne.github.io/fr/blog/auralyne-flow.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://auralyne.github.io/blog/auralyne-flow.html"/>
+  </url>
+  <url>
+    <loc>https://auralyne.github.io/blog/why-auralyne.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://auralyne.github.io/blog/why-auralyne.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://auralyne.github.io/fr/blog/why-auralyne.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://auralyne.github.io/blog/why-auralyne.html"/>
+  </url>
+  <url>
+    <loc>https://auralyne.github.io/fr/blog/why-auralyne.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://auralyne.github.io/blog/why-auralyne.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://auralyne.github.io/fr/blog/why-auralyne.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://auralyne.github.io/blog/why-auralyne.html"/>
+  </url>
+  <url>
+    <loc>https://auralyne.github.io/blog/local-ai-in-practice.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://auralyne.github.io/blog/local-ai-in-practice.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://auralyne.github.io/fr/blog/local-ai-in-practice.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://auralyne.github.io/blog/local-ai-in-practice.html"/>
+  </url>
+  <url>
+    <loc>https://auralyne.github.io/fr/blog/local-ai-in-practice.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://auralyne.github.io/blog/local-ai-in-practice.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://auralyne.github.io/fr/blog/local-ai-in-practice.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://auralyne.github.io/blog/local-ai-in-practice.html"/>
+  </url>
+  <url>
+    <loc>https://auralyne.github.io/blog/qwen4-35b-a3b.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://auralyne.github.io/blog/qwen4-35b-a3b.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://auralyne.github.io/fr/blog/qwen4-35b-a3b.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://auralyne.github.io/blog/qwen4-35b-a3b.html"/>
+  </url>
+  <url>
+    <loc>https://auralyne.github.io/fr/blog/qwen4-35b-a3b.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://auralyne.github.io/blog/qwen4-35b-a3b.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://auralyne.github.io/fr/blog/qwen4-35b-a3b.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://auralyne.github.io/blog/qwen4-35b-a3b.html"/>
+  </url>
+  <url>
+    <loc>https://auralyne.github.io/blog/muse-glimmer-30b.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://auralyne.github.io/blog/muse-glimmer-30b.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://auralyne.github.io/fr/blog/muse-glimmer-30b.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://auralyne.github.io/blog/muse-glimmer-30b.html"/>
+  </url>
+  <url>
+    <loc>https://auralyne.github.io/fr/blog/muse-glimmer-30b.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://auralyne.github.io/blog/muse-glimmer-30b.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://auralyne.github.io/fr/blog/muse-glimmer-30b.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://auralyne.github.io/blog/muse-glimmer-30b.html"/>
+  </url>
+  <url>
+    <loc>https://auralyne.github.io/blog/auralyne-vs-local-ai-apps.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://auralyne.github.io/blog/auralyne-vs-local-ai-apps.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://auralyne.github.io/fr/blog/auralyne-vs-local-ai-apps.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://auralyne.github.io/blog/auralyne-vs-local-ai-apps.html"/>
+  </url>
+  <url>
+    <loc>https://auralyne.github.io/fr/blog/auralyne-vs-local-ai-apps.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://auralyne.github.io/blog/auralyne-vs-local-ai-apps.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://auralyne.github.io/fr/blog/auralyne-vs-local-ai-apps.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://auralyne.github.io/blog/auralyne-vs-local-ai-apps.html"/>
+  </url>
 </urlset>
