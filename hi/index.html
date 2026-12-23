@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auralyne — आपके PC पर आपका निजी, लोकल AI साथी</title>
+    <meta name="description" content="Auralyne Windows, Linux और macOS के लिए एक मुफ़्त, ओपन-सोर्स AI डेस्कटॉप ऐप है। अपने PC पर लोकल LLM ऑफ़लाइन चलाएँ — ChatGPT का एक निजी विकल्प जो आपके दस्तावेज़ पढ़ता है और Gmail, Drive व Calendar जोड़ता है। बिना खाता, बिना सब्सक्रिप्शन।">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+    <meta name="theme-color" content="#ddecd5" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#152114" media="(prefers-color-scheme: dark)">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), interest-cohort=(), browsing-topics=()">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://api.github.com; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests;">
+    <link rel="canonical" href="https://auralyne.github.io/hi/">
+    <link rel="alternate" hreflang="fr" href="https://auralyne.github.io/fr/">
+    <link rel="alternate" hreflang="en" href="https://auralyne.github.io/">
+    <link rel="alternate" hreflang="es" href="https://auralyne.github.io/es/">
+    <link rel="alternate" hreflang="de" href="https://auralyne.github.io/de/">
+    <link rel="alternate" hreflang="pt" href="https://auralyne.github.io/pt/">
+    <link rel="alternate" hreflang="hi" href="https://auralyne.github.io/hi/">
+    <link rel="alternate" hreflang="zh" href="https://auralyne.github.io/zh/">
+    <link rel="alternate" hreflang="ja" href="https://auralyne.github.io/ja/">
+    <link rel="alternate" hreflang="x-default" href="https://auralyne.github.io/">
+    <link rel="icon" type="image/png" href="../assets/auralyne-logo.png">
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="hi_IN">
+    <meta property="og:site_name" content="Auralyne">
+    <meta property="og:title" content="Auralyne — आपके PC पर आपका निजी, लोकल AI साथी">
+    <meta property="og:description" content="Auralyne Windows, Linux और macOS के लिए एक मुफ़्त, ओपन-सोर्स AI डेस्कटॉप ऐप है। अपने PC पर लोकल LLM ऑफ़लाइन चलाएँ — ChatGPT का एक निजी विकल्प जो आपके दस्तावेज़ पढ़ता है और Gmail, Drive व Calendar जोड़ता है। बिना खाता, बिना सब्सक्रिप्शन।">
+    <meta property="og:url" content="https://auralyne.github.io/hi/">
+    <meta property="og:image" content="https://auralyne.github.io/assets/og-cover.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Auralyne app preview — local AI on PC">
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Auralyne — आपके PC पर आपका निजी, लोकल AI साथी">
+    <meta name="twitter:description" content="Auralyne Windows, Linux और macOS के लिए एक मुफ़्त, ओपन-सोर्स AI डेस्कटॉप ऐप है। अपने PC पर लोकल LLM ऑफ़लाइन चलाएँ — ChatGPT का एक निजी विकल्प जो आपके दस्तावेज़ पढ़ता है और Gmail, Drive व Calendar जोड़ता है। बिना खाता, बिना सब्सक्रिप्शन।">
+    <meta name="twitter:image" content="https://auralyne.github.io/assets/og-cover.png">
+
+    <!-- Structured Data (Google Rich Results) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "inLanguage": "hi",
+      "@type": "SoftwareApplication",
+      "name": "Auralyne",
+      "applicationCategory": "ProductivityApplication",
+      "operatingSystem": "Windows 10, Windows 11, Linux, macOS 13+ (Apple Silicon)",
+      "softwareVersion": "0.1.68",
+      "license": "https://opensource.org/licenses/MIT",
+      "url": "https://auralyne.github.io/",
+      "downloadUrl": "https://github.com/auralyne/auralyne/releases/",
+      "codeRepository": "https://github.com/auralyne/auralyne",
+      "author": { "@type": "Person", "name": "Jorel" },
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+      "description": "Open-source desktop app that runs AI models locally on your computer via llama.cpp and connects MCP tools like Gmail, Google Calendar and Google Drive."
+    }
+    </script>
+
+    <link rel="dns-prefetch" href="https://api.github.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../styles.css">
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem("auralyne_site_theme");
+                var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+                if (saved === "dark" || (saved !== "light" && prefersDark)) {
+                    document.documentElement.classList.add("dark");
+                }
+            } catch (_) {}
+        })();
+    </script>
+</head>
+<body>
+    <!-- Floating Always-On-Top Header -->
+    <header class="site-header">
+        <div class="nav-inner">
+            <a href="index.html" class="brand">
+                <img src="../assets/auralyne-logo.png" alt="Logo Auralyne" width="28" height="28" decoding="async">
+                <span>Auralyne</span>
+            </a>
+
+            <nav class="nav-links" id="nav-links" aria-label="Main navigation">
+                <a href="#decouvrir" data-i18n="nav.discover">जानें</a>
+                <a href="#simple" data-i18n="nav.simple">आसान इस्तेमाल</a>
+                <a href="#connecteurs" data-i18n="nav.mcp">कनेक्टर</a>
+                <a href="google-privacy.html" class="nav-privacy" data-i18n="nav.privacy">Google और गोपनीयता</a>
+            </nav>
+
+            <div class="nav-actions">
+                <select id="lang-select" class="lang-select" aria-label="Language">
+                    <option value="fr">FR</option>
+                    <option value="en">EN</option>
+                    <option value="es">ES</option>
+                    <option value="de">DE</option>
+                    <option value="pt">PT</option>
+                    <option value="hi">हिं</option>
+                    <option value="zh">中文</option>
+                    <option value="ja">日本語</option>
+                </select>
+                <button type="button" class="icon-btn" id="theme-toggle-btn" title="Toggle light / dark" aria-label="Toggle light / dark">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+                </button>
+                <a class="m-btn m-btn-primary" style="height:36px;padding:0 14px;font-size:0.84rem;" href="https://github.com/auralyne/auralyne" target="_blank" rel="noopener noreferrer">
+                    <span>GitHub</span>
+                    <svg class="px-arrow" viewBox="0 0 30 30" fill="none" aria-hidden="true"><path d="M13 5H9V9H13V5Z" fill="currentColor"/><path d="M17 9H13V13H17V9Z" fill="currentColor"/><path d="M21 13H17V17H21V13Z" fill="currentColor"/><path d="M17 17H13V21H17V17Z" fill="currentColor"/><path d="M13 21H9V25H13V21Z" fill="currentColor"/></svg>
+                </a>
+                <button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="Open menu" aria-expanded="false">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- ==================== HERO VERT AURALYNE ==================== -->
+        <section class="mistral-hero" id="download">
+            <div id="wildlife-host" class="wildlife-host" aria-hidden="true"></div>
+            <div class="wrap hero-inner">
+                <div class="hero-content">
+                    <span class="eyebrow" data-i18n="hero.eyebrow">लोकल AI · ओपन सोर्स</span>
+                    <h1 class="hero-title" data-i18n-html="hero.title">Auralyne.<br>आपका अपना AI।</h1>
+                    <p class="hero-lead" data-i18n-html="hero.lead">अपनी फ़ाइलों से सीधे बात करें और Gmail, Drive या Calendar को अपने कंप्यूटर से जोड़ें। मुफ़्त, बिना अकाउंट और पूरी तरह निजी।</p>
+
+                    <div class="hero-actions">
+                        <a class="m-btn m-btn-secondary hero-discover-btn" href="#decouvrir">
+                            <span data-i18n="hero.cta">ऐप देखें</span>
+                            <svg class="px-arrow" viewBox="0 0 30 30" fill="none" aria-hidden="true"><path d="M13 5H9V9H13V5Z" fill="currentColor"/><path d="M17 9H13V13H17V9Z" fill="currentColor"/><path d="M21 13H17V17H21V13Z" fill="currentColor"/><path d="M17 17H13V21H17V17Z" fill="currentColor"/><path d="M13 21H9V25H13V21Z" fill="currentColor"/></svg>
+                        </a>
+                        <a class="m-btn m-btn-primary hero-download-btn" href="download.html">
+                            <span data-i18n="nav.download">डाउनलोड</span>
+                            <svg class="px-arrow" viewBox="0 0 30 30" fill="none" aria-hidden="true"><path d="M13 5H9V9H13V5Z" fill="currentColor"/><path d="M17 9H13V13H17V9Z" fill="currentColor"/><path d="M21 13H17V17H21V13Z" fill="currentColor"/><path d="M17 17H13V21H17V17Z" fill="currentColor"/><path d="M13 21H9V25H13V21Z" fill="currentColor"/></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="hero-bottom-bar">
+                    <span class="eyebrow" data-i18n="hero.pill">MIT लाइसेंस · ज़ीरो ट्रैकिंग</span>
+                    <div class="hero-meta-row">
+                        <span data-i18n="hero.metaOs">Windows · Linux · macOS</span>
+                        <span>·</span>
+                        <a href="google-privacy.html" style="text-decoration:underline;" data-i18n="hero.metaPrivacy">Google पारदर्शिता</a>
+                        <span>·</span>
+                        <a href="https://github.com/auralyne/auralyne/releases/" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;" data-i18n="hero.metaReleases">GitHub रिलीज़</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TWO-COLUMN EDITORIAL SHELL ==================== -->
+        <div class="section-band">
+            <div class="wrap">
+                <div class="editorial-shell">
+                    <div class="editorial-main">
+                        <!-- Summary & Philosophy -->
+                        <section class="editorial-block" id="decouvrir">
+                            <div class="summary-panel">
+                                <div class="summary-panel-head" data-i18n="sum.label">संक्षेप में</div>
+                                <p style="margin:0;color:var(--text-primary);font-size:0.98rem;" data-i18n="sum.text">Auralyne, Jorel द्वारा बनाया गया एक मुफ़्त डेस्कटॉप ऐप है। यह शांत, बॉटैनिकल इंटरफ़ेस में सीधे आपके PC पर AI मॉडल चलाता है — कोई सब्सक्रिप्शन नहीं, कोई अनिवार्य क्लाउड नहीं, कोई उलझन नहीं।</p>
+                            </div>
+
+                            <span class="eyebrow eyebrow--green" data-i18n="phil.eyebrow">दर्शन</span>
+                            <h2 class="editorial-h2" data-i18n="phil.title">एक शांत कार्यक्षेत्र जो आपकी मशीन का सम्मान करता है।</h2>
+                            <p class="editorial-p" data-i18n-html="phil.lead">आपकी चैट आपकी डिस्क पर रहती है। इंजन सिर्फ़ पहले मैसेज पर जागता है और 5 मिनट खाली रहने पर सो जाता है ताकि मेमोरी बचे।</p>
+
+                            <div class="grid-3">
+                                <article class="m-card">
+                                    <svg class="m-card-illus" viewBox="0 0 320 140" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                        <rect width="320" height="140" fill="#ddecd5"/>
+                                        <rect x="148" y="64" width="16" height="48" fill="#5b9a43"/>
+                                        <rect x="116" y="56" width="32" height="16" fill="#76b900"/>
+                                        <rect x="100" y="40" width="32" height="16" fill="#5b9a43"/>
+                                        <rect x="164" y="40" width="32" height="16" fill="#76b900"/>
+                                        <rect x="180" y="24" width="32" height="16" fill="#5b9a43"/>
+                                        <rect x="132" y="112" width="48" height="16" fill="#2c5924"/>
+                                    </svg>
+                                    <h3 data-i18n="phil.c1t">100% आपके डिवाइस पर</h3>
+                                    <p data-i18n="phil.c1p">आपके प्रॉम्प्ट और फ़ाइलें कभी आपके PC नहीं छोड़तीं। न साइन-अप, न ट्रैकिंग।</p>
+                                </article>
+
+                                <article class="m-card">
+                                    <svg class="m-card-illus" viewBox="0 0 320 140" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                        <rect width="320" height="140" fill="#f5f4ef"/>
+                                        <rect x="56" y="28" width="64" height="84" fill="#101013"/>
+                                        <rect x="70" y="46" width="36" height="8" fill="#fbfbf8"/>
+                                        <rect x="70" y="64" width="36" height="8" fill="#8bc176"/>
+                                        <rect x="70" y="82" width="24" height="8" fill="#fbfbf8"/>
+                                        <rect x="144" y="64" width="28" height="10" fill="#5b9a43"/>
+                                        <rect x="196" y="36" width="68" height="68" fill="#8bc176"/>
+                                        <rect x="212" y="54" width="36" height="10" fill="#101013"/>
+                                        <rect x="212" y="72" width="24" height="10" fill="#101013"/>
+                                    </svg>
+                                    <h3 data-i18n="phil.c2t">आपके सभी दस्तावेज़ पढ़ता है</h3>
+                                    <p data-i18n="phil.c2p">PDF, Word, Excel, PowerPoint या ईमेल डालें — Auralyne आपके लिए टेक्स्ट निकाल देता है।</p>
+                                </article>
+
+                                <article class="m-card">
+                                    <svg class="m-card-illus" viewBox="0 0 320 140" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                        <rect width="320" height="140" fill="#ebe9e0"/>
+                                        <rect x="120" y="24" width="80" height="16" fill="#101013"/>
+                                        <rect x="104" y="40" width="112" height="40" fill="#101013"/>
+                                        <rect x="120" y="80" width="80" height="20" fill="#101013"/>
+                                        <rect x="136" y="100" width="48" height="16" fill="#101013"/>
+                                        <rect x="136" y="60" width="14" height="14" fill="#8bc176"/>
+                                        <rect x="150" y="74" width="14" height="14" fill="#8bc176"/>
+                                        <rect x="164" y="60" width="14" height="14" fill="#8bc176"/>
+                                        <rect x="178" y="46" width="14" height="14" fill="#8bc176"/>
+                                    </svg>
+                                    <h3 data-i18n="phil.c3t">नियंत्रण आपके पास</h3>
+                                    <p data-i18n="phil.c3p">रीड-ओनली मोड या ऑटो-सेव, ट्रैश और पुष्टि के साथ सुरक्षित एडिटिंग।</p>
+                                </article>
+                            </div>
+                        </section>
+
+                        <!-- ZERO TECHNIQUE SECTION (4 EQUAL-WIDTH CLICKABLE CARDS + FULL-WIDTH PANEL) -->
+                        <section class="editorial-block section-defer" id="simple">
+                            <span class="eyebrow eyebrow--green" data-i18n="zt.eyebrow">बिना तकनीकी झंझट</span>
+                            <h2 class="editorial-h2" data-i18n="zt.title">किसी तकनीकी ज्ञान की ज़रूरत नहीं।</h2>
+                            <p class="editorial-p" data-i18n="zt.lead">Auralyne तकनीकी भाग कैसे संभालता है, यह देखने के लिए नीचे कार्ड पर क्लिक करें।</p>
+
+                            <div class="zt-wrap">
+                                <div class="zt-cards-row" role="tablist">
+                                    <button type="button" class="zt-card active" role="tab" aria-selected="true" data-tab-target="reco">
+                                        <span class="zt-card-num" data-i18n="zt.c1n">01</span>
+                                        <strong data-i18n="zt.c1t">सही सुझाव</strong>
+                                        <span class="zt-card-sub" data-i18n="zt.c1s">आपके PC के हिसाब से</span>
+                                    </button>
+                                    <button type="button" class="zt-card" role="tab" aria-selected="false" data-tab-target="mcp">
+                                        <span class="zt-card-num" data-i18n="zt.c2n">02</span>
+                                        <strong data-i18n="zt.c2t">MCP कनेक्टर</strong>
+                                        <span class="zt-card-sub" data-i18n="zt.c2s">Gmail, Drive, कैलेंडर</span>
+                                    </button>
+                                    <button type="button" class="zt-card" role="tab" aria-selected="false" data-tab-target="tools">
+                                        <span class="zt-card-num" data-i18n="zt.c3n">03</span>
+                                        <strong data-i18n="zt.c3t">इनबिल्ट टूल्स</strong>
+                                        <span class="zt-card-sub" data-i18n="zt.c3s">PDF, वेब, बैकअप</span>
+                                    </button>
+                                    <button type="button" class="zt-card" role="tab" aria-selected="false" data-tab-target="skills">
+                                        <span class="zt-card-num" data-i18n="zt.c4n">04</span>
+                                        <strong data-i18n="zt.c4t">50+ Skills</strong>
+                                        <span class="zt-card-sub" data-i18n="zt.c4s">स्मार्ट गाइड</span>
+                                    </button>
+                                </div>
+
+                                <div class="tab-panel active" data-tab-panel="reco">
+                                    <h3 data-i18n="zt.p1t">आपके हार्डवेयर के हिसाब से 3 स्पष्ट सुझाव</h3>
+                                    <p data-i18n="zt.p1p">पहली बार चलने पर Auralyne अपने आप आपकी RAM और GPU जाँचता है ताकि सिर्फ़ वे मॉडल सुझाए जो आसानी से चलें।</p>
+                                    <div class="mini-grid">
+                                        <div class="mini-item">
+                                            <strong data-i18n="zt.p1i1t">रोज़मर्रा · कोड · तेज़</strong>
+                                            <span data-i18n="zt.p1i1s">500 शब्दों की जारगन सूची नहीं — बस एक क्लिक में 3 भरोसेमंद सुझाव।</span>
+                                        </div>
+                                        <div class="mini-item">
+                                            <strong data-i18n="zt.p1i2t">कोई स्लोडाउन का झटका नहीं</strong>
+                                            <span data-i18n="zt.p1i2s">Auralyne भारी डाउनलोड से पहले आपको चेताता है।</span>
+                                        </div>
+                                        <div class="mini-item">
+                                            <strong data-i18n="zt.p1i3t">स्व-प्रबंधित इंजन</strong>
+                                            <span data-i18n="zt.p1i3s">NVIDIA, AMD, Intel या CPU — सही रनटाइम खुद इंस्टॉल हो जाता है।</span>
+                                        </div>
+                                        <div class="mini-item">
+                                            <strong data-i18n="zt.p1i4t">सरल मूड</strong>
+                                            <span data-i18n="zt.p1i4s">वार्म, सीरियस, कोड या क्रिएटिव — कोई रहस्यमय सेटिंग नहीं।</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="tab-panel" data-tab-panel="mcp">
+                                    <h3 data-i18n="zt.p2t">MCP: एक क्लिक में अपने ऐप्स जोड़ें</h3>
+                                    <p data-i18n="zt.p2p">क्या आप चाहते हैं कि Auralyne कोई ईमेल या Drive दस्तावेज़ जाँचे? कैटलॉग खोलें, कनेक्ट दबाएँ — बस।</p>
+                                    <div class="mini-grid">
+                                        <div class="mini-item">
+                                            <strong data-i18n="zt.p2i1t">गाइडेड Google साइन-इन</strong>
+                                            <span data-i18n="zt.p2i1s">आधिकारिक ब्राउज़र साइन-इन फ़्लो। ज़ीरो डेवलपर सेटअप।</span>
+                                        </div>
+                                        <div class="mini-item">
+                                            <strong data-i18n="zt.p2i2t">काम से पहले पूछता है</strong>
+                                            <span data-i18n="zt.p2i2s">ईमेल भेजना या इवेंट बनाना हमेशा आपकी मंज़ूरी माँगता है।</span>
+                                        </div>
+                                        <div class="mini-item">
+                                            <strong data-i18n="zt.p2i3t">ज़रूरत पर लोड</strong>
+                                            <span data-i18n="zt.p2i3s">सिर्फ़ वही कनेक्टर जागते हैं जो आप सच में इस्तेमाल करते हैं।</span>
+                                        </div>
+                                        <div class="mini-item">
+                                            <strong data-i18n="zt.p2i4t">पता सुरक्षा जाँच</strong>
+                                            <span data-i18n="zt.p2i4s">भेजने से पहले ईमेल प्राप्तकर्ता दोबारा जाँचे जाते हैं।</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="tab-panel" data-tab-panel="tools">
+                                    <h3 data-i18n="zt.p3t">बॉक्स से ही तैयार</h3>
+                                    <p data-i18n="zt.p3p">कोई एक्स्ट्रा ऐड-ऑन नहीं: Auralyne दस्तावेज़ पढ़ता है, वेब सर्च करता है और आपकी प्रोजेक्ट फ़ाइलें सुरक्षित रखता है।</p>
+                                    <div class="mini-grid">
+                                        <div class="mini-item">
+                                            <strong data-i18n="zt.p3i1t">यूनिवर्सल दस्तावेज़</strong>
+                                            <span data-i18n="zt.p3i1s">PDF, Word, Excel, PowerPoint, EPUB, EML और SQLite लोकली एक्सट्रैक्ट।</span>
+                                        </div>
+                                        <div class="mini-item">
+                                            <strong data-i18n="zt.p3i2t">अन्डू और सेफ्टी ट्रैश</strong>
+                                            <span data-i18n="zt.p3i2s">हर एडिट एक स्नैपशॉट रखता है; डिलीट की गई फ़ाइलें वापस मिलती हैं।</span>
+                                        </div>
+                                        <div class="mini-item">
+                                            <strong data-i18n="zt.p3i3t">बिल्ट-इन वेब सर्च</strong>
+                                            <span data-i18n="zt.p3i3s">DuckDuckGo से साफ़ पेज रीडिंग के साथ ताज़ा जवाब।</span>
+                                        </div>
+                                        <div class="mini-item">
+                                            <strong data-i18n="zt.p3i4t">उलझन में पूछता है</strong>
+                                            <span data-i18n="zt.p3i4s">अंदाज़ा लगाने की बजाय Auralyne रुकता है और स्पष्ट विकल्प देता है।</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="tab-panel" data-tab-panel="skills">
+                                    <h3 data-i18n="zt.p4t">50+ स्किल्स: एक्सपर्ट आदतें पहले से</h3>
+                                    <p data-i18n="zt.p4p">साधारण भाषा में पूछें — असिस्टेंट अपने आप सही प्लेबुक उठा लेता है।</p>
+                                    <div class="mini-grid">
+                                        <div class="mini-item">
+                                            <strong data-i18n="zt.p4i1t">ईमेल और Workspace</strong>
+                                            <span data-i18n="zt.p4i1s">हमेशा पहले पूरा ड्राफ़्ट दिखाता है और आपके टाइमज़ोन का सम्मान करता है।</span>
+                                        </div>
+                                        <div class="mini-item">
+                                            <strong data-i18n="zt.p4i2t">50+ स्पेशलिटी</strong>
+                                            <span data-i18n="zt.p4i2s">लेखन, अनुवाद, डिज़ाइन, SQL, ट्यूटरिंग, कोडिंग…</span>
+                                        </div>
+                                        <div class="mini-item">
+                                            <strong data-i18n="zt.p4i3t">हल्का और तेज़</strong>
+                                            <span data-i18n="zt.p4i3s">ज़रूरत पर सिर्फ़ संबंधित गाइड पढ़ी जाती है।</span>
+                                        </div>
+                                        <div class="mini-item">
+                                            <strong data-i18n="zt.p4i4t">पहले सुरक्षा</strong>
+                                            <span data-i18n="zt.p4i4s">कोई Skill कभी आपकी अनुमतियाँ या पुष्टि नहीं लाँघता।</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- CONNECTORS GRID -->
+                        <section class="editorial-block section-defer" id="connecteurs">
+                            <span class="eyebrow" data-i18n="mc.eyebrow">MCP इकोसिस्टम</span>
+                            <h2 class="editorial-h2" data-i18n="mc.title">तैयार-कनेक्टर।</h2>
+                            <p class="editorial-p" data-i18n="mc.lead">हर कनेक्टर वैकल्पिक है: जब तक आप इसे Extensions में इंस्टॉल नहीं करते, कुछ भी एक्टिवेट नहीं होता।</p>
+
+                            <div class="grid-3">
+                                <div class="mcp-tile mcp-tile--google">
+                                    <div class="mcp-tile-head"><strong>Gmail</strong><span class="eyebrow eyebrow--green" data-i18n="mc.oauth">1-क्लिक OAuth</span></div>
+                                    <p data-i18n="mc.g1">अपने थ्रेड खोजें, पढ़ें, सारांशित करें और भेजने से पहले मंज़ूरी के साथ जवाब का ड्राफ़्ट बनाएँ।</p>
+                                </div>
+                                <div class="mcp-tile mcp-tile--google">
+                                    <div class="mcp-tile-head"><strong>Google Calendar</strong><span class="eyebrow eyebrow--green" data-i18n="mc.oauth">1-क्लिक OAuth</span></div>
+                                    <p data-i18n="mc.g2">अपनी उपलब्धता जाँचें, इवेंट सूचीबद्ध करें और मीटिंग शेड्यूल करें।</p>
+                                </div>
+                                <div class="mcp-tile mcp-tile--google">
+                                    <div class="mcp-tile-head"><strong>Google Drive</strong><span class="eyebrow eyebrow--green" data-i18n="mc.oauth">1-क्लिक OAuth</span></div>
+                                    <p data-i18n="mc.g3">अपनी चैट से ही अपने Google Drive दस्तावेज़ खोजें और ब्राउज़ करें।</p>
+                                </div>
+                                <div class="mcp-tile">
+                                    <div class="mcp-tile-head"><strong>Notion &amp; Obsidian</strong><span class="eyebrow" data-i18n="mc.notes">नोट्स</span></div>
+                                    <p data-i18n="mc.n1">Notion पेज और लोकल Obsidian Markdown वॉल्ट।</p>
+                                </div>
+                                <div class="mcp-tile">
+                                    <div class="mcp-tile-head"><strong>GitHub, Git &amp; SQL</strong><span class="eyebrow" data-i18n="mc.dev">डेव</span></div>
+                                    <p data-i18n="mc.d1">रिपॉज़िटरी, पुल रिक्वेस्ट, PostgreSQL और SQLite डेटाबेस।</p>
+                                </div>
+                                <div class="mcp-tile">
+                                    <div class="mcp-tile-head"><strong>Canva, Figma, Arduino</strong><span class="eyebrow" data-i18n="mc.workshop">वर्कशॉप</span></div>
+                                    <p data-i18n="mc.w1">विज़ुअल डिज़ाइन, Blender 3D, Home Assistant और Arduino / ESP32 बोर्ड।</p>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- TRANSPARENCE GOOGLE BANNER -->
+                        <section class="editorial-block section-defer">
+                            <div class="privacy-callout">
+                                <span class="eyebrow" style="align-self:flex-start;background:var(--bg-primary);" data-i18n="gp.eyebrow">Google Workspace पारदर्शिता</span>
+                                <h2 class="editorial-h2" style="margin:0;" data-i18n="gp.title">Google जोड़ने पर आपका डेटा कहाँ जाता है?</h2>
+                                <p class="editorial-p" style="margin:0;" data-i18n="gp.text">हमारा समर्पित पेज देखें, जो Auralyne के सोर्स कोड का सीधे ऑडिट करता है: exact scopes, OS वॉल्ट में AES-256-GCM टोकन एन्क्रिप्शन, लोकल प्रोसेसिंग, कोई थर्ड-पार्टी सर्वर नहीं और 1-क्लिक रद्दीकरण।</p>
+                                <div>
+                                    <a class="m-btn m-btn-primary" href="google-privacy.html">
+                                        <span data-i18n="gp.btn">Google और प्राइवेसी पेज पढ़ें</span>
+                                        <svg class="px-arrow" viewBox="0 0 30 30" fill="none" aria-hidden="true"><path d="M13 5H9V9H13V5Z" fill="currentColor"/><path d="M17 9H13V13H17V9Z" fill="currentColor"/><path d="M21 13H17V17H21V13Z" fill="currentColor"/><path d="M17 17H13V21H17V17Z" fill="currentColor"/><path d="M13 21H9V25H13V21Z" fill="currentColor"/></svg>
+                                    </a>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+
+                    <!-- RIGHT STICKY SIDEBAR -->
+                    <aside class="editorial-sidebar" aria-label="Auralyne tech sheet">
+                        <div class="sticky-cards">
+                            <div class="m-model-card">
+                                <div class="m-model-card-head">
+                                    <div class="m-pixel-badge">
+                                        <svg width="32" height="32" viewBox="0 0 160 160" fill="none" aria-hidden="true">
+                                            <rect x="72" y="24" width="16" height="16" fill="#76b900"/>
+                                            <rect x="56" y="40" width="48" height="16" fill="#76b900"/>
+                                            <rect x="40" y="56" width="80" height="24" fill="#5b9a43"/>
+                                            <rect x="40" y="80" width="24" height="32" fill="#8bc176"/>
+                                            <rect x="96" y="80" width="24" height="32" fill="#8bc176"/>
+                                            <rect x="64" y="88" width="32" height="16" fill="#5b9a43"/>
+                                            <rect x="40" y="112" width="24" height="24" fill="#2c5924"/>
+                                            <rect x="96" y="112" width="24" height="24" fill="#2c5924"/>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <h3 class="m-model-card-title">Auralyne Desktop</h3>
+                                        <span style="font-family:var(--font-mono);font-size:0.75rem;color:var(--text-muted);" data-gh-version>v0.1.35</span>
+                                    </div>
+                                </div>
+                                <div class="m-tag-row">
+                                    <span class="m-tag">Windows x64 · ARM64</span>
+                                    <span class="m-tag">Linux x86_64 · ARM64</span>
+                                    <span class="m-tag">macOS Apple Silicon</span>
+                                    <span class="m-tag">Local-first</span>
+                                    <span class="m-tag">Rust + Tauri</span>
+                                    <span class="m-tag">MIT</span>
+                                </div>
+                                <p class="m-card-desc" data-i18n-html="side.deskDesc">ऑटोमैटिक रनटाइम सेटअप और ज़ीरो टेलीमेट्री वाला मुफ़्त नेटिव ऐप।</p>
+                                <a class="m-btn m-btn-primary" href="https://github.com/auralyne/auralyne" target="_blank" rel="noopener noreferrer" style="width:100%;">
+                                    <span data-i18n="side.deskBtn">GitHub रिपो</span>
+                                    <svg class="px-arrow" viewBox="0 0 30 30" fill="none" aria-hidden="true"><path d="M13 5H9V9H13V5Z" fill="currentColor"/><path d="M17 9H13V13H17V9Z" fill="currentColor"/><path d="M21 13H17V17H21V13Z" fill="currentColor"/><path d="M17 17H13V21H17V17Z" fill="currentColor"/><path d="M13 21H9V25H13V21Z" fill="currentColor"/></svg>
+                                </a>
+                            </div>
+
+                            <div class="m-model-card">
+                                <div class="m-model-card-head">
+                                    <div class="m-pixel-badge">
+                                        <svg width="32" height="32" viewBox="0 0 160 160" fill="none" aria-hidden="true">
+                                            <rect x="32" y="40" width="96" height="80" fill="#ddecd5"/>
+                                            <rect x="32" y="40" width="48" height="24" fill="#5b9a43"/>
+                                            <rect x="80" y="40" width="48" height="24" fill="#8bc176"/>
+                                            <rect x="56" y="76" width="48" height="14" fill="#101013"/>
+                                            <rect x="72" y="60" width="16" height="46" fill="#101013"/>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <h3 class="m-model-card-title">Google Workspace MCP</h3>
+                                        <span style="font-family:var(--font-mono);font-size:0.75rem;color:var(--text-muted);">OAuth 2.1 + PKCE</span>
+                                    </div>
+                                </div>
+                                <div class="m-tag-row">
+                                    <span class="m-tag">Gmail</span>
+                                    <span class="m-tag">Calendar</span>
+                                    <span class="m-tag">Drive</span>
+                                    <span class="m-tag">AES-256-GCM</span>
+                                </div>
+                                <p class="m-card-desc" data-i18n="side.gDesc">Google के आधिकारिक सर्वरों से सीधा कनेक्शन। टोकन आपके OS वॉल्ट में सील।</p>
+                                <a class="m-btn m-btn-secondary" href="google-privacy.html" style="width:100%;">
+                                    <span data-i18n="side.gBtn">ऑडिट पढ़ें</span>
+                                    <svg class="px-arrow" viewBox="0 0 30 30" fill="none" aria-hidden="true"><path d="M13 5H9V9H13V5Z" fill="currentColor"/><path d="M17 9H13V13H17V9Z" fill="currentColor"/><path d="M21 13H17V17H21V13Z" fill="currentColor"/><path d="M17 17H13V21H17V17Z" fill="currentColor"/><path d="M13 21H9V25H13V21Z" fill="currentColor"/></svg>
+                                </a>
+                            </div>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ==================== FOOTER + 4 GREEN BANDS ==================== -->
+    <footer class="site-footer">
+        <div class="wrap">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>Auralyne</h3>
+                    <ul>
+                        <li><a href="download.html">Download</a></li>
+                        <li><a href="#decouvrir">Philosophy</a></li>
+                        <li><a href="#simple">No tech skills</a></li>
+                        <li><a href="#connecteurs">MCP connectors</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Privacy</h3>
+                    <ul>
+                        <li><a href="google-privacy.html">Google &amp; MCP data</a></li>
+                        <li><a href="privacy.html">Privacy policy</a></li>
+                        <li><a href="cookies.html">Cookies</a></li>
+                        <li><a href="legal-notice.html">Legal notice</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Open Source</h3>
+                    <ul>
+                        <li><a href="https://github.com/auralyne/auralyne" target="_blank" rel="noopener noreferrer">GitHub repo</a></li>
+                        <li><a href="https://github.com/auralyne/auralyne/releases/" target="_blank" rel="noopener noreferrer">Releases</a></li>
+                        <li><a href="https://github.com/auralyne/auralyne/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">Security policy</a></li>
+                        <li><a href="https://github.com/auralyne/auralyne/issues" target="_blank" rel="noopener noreferrer">Report a bug</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="wrap footer-bottom-inner">
+                <span>Auralyne · Local AI. Real hardware. Your ideas. (Built by Jorel · MIT License)</span>
+                <span><span data-gh-version>v0.1.35</span> · <span data-gh-stars>3</span> ★ on GitHub</span>
+            </div>
+        </div>
+
+        <div class="mistral-spectrum" aria-hidden="true">
+            <div class="spectrum-band spectrum-band--1"></div>
+            <div class="spectrum-band spectrum-band--2"></div>
+            <div class="spectrum-band spectrum-band--3">
+                <svg class="spectrum-pixel-sprout" width="44" height="40" viewBox="0 0 44 40" fill="none">
+                    <rect x="18" y="16" width="8" height="24" fill="#101013"/>
+                    <rect x="4" y="12" width="14" height="8" fill="#101013"/>
+                    <rect x="26" y="4" width="14" height="8" fill="#101013"/>
+                    <rect x="22" y="12" width="8" height="6" fill="#101013"/>
+                </svg>
+            </div>
+            <div class="spectrum-band spectrum-band--4"></div>
+        </div>
+    </footer>
+
+    <!-- ==================== SIMPLE, CLEAN WINDOWS DOWNLOAD MODAL ==================== -->
+    <div class="modal-backdrop" id="windows-download-modal" role="dialog" aria-modal="true" aria-labelledby="modal-win-title" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-top-strip" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+
+            <div class="modal-body-pad">
+                <div class="modal-header">
+                    <div>
+                        <span class="eyebrow eyebrow--green" id="modal-download-status">DOWNLOAD STARTED</span>
+                        <h2 id="modal-win-title" data-i18n="modal.title" style="font-family:var(--font-display);font-size:1.5rem;font-weight:500;margin:8px 0 0;">Windows पर Auralyne इंस्टॉल करें</h2>
+                    </div>
+                    <button type="button" class="modal-close" id="modal-close-btn" aria-label="Close">×</button>
+                </div>
+
+                <!-- Reassuring SmartScreen Block -->
+                <div class="modal-simple-box modal-simple-box--blue">
+                    <h3 data-i18n="modal.ssTitle" style="margin:0 0 6px;font-family:var(--font-display);font-size:1.08rem;">Windows की नीली स्क्रीन? बिल्कुल सामान्य।</h3>
+                    <p data-i18n="modal.ssDesc" style="margin:0 0 12px;font-size:0.89rem;color:var(--text-secondary);">Windows नए स्वतंत्र ऐप्स के लिए यह चेतावनी दिखाता है जिनके पास महँगा साइनिंग सर्टिफ़िकेट नहीं है। इसका मतलब वायरस नहीं है।</p>
+
+                    <div class="smartscreen-mockup" aria-label="Windows Defender SmartScreen preview">
+                        <h4 data-i18n="modal.ssH4">Windows ने आपके PC की रक्षा की</h4>
+                        <p data-i18n="modal.ssP">SmartScreen ने एक अपरिचित ऐप को शुरू होने से रोका।</p>
+                        <span class="ss-step-highlight" data-i18n="modal.ssStep1">1. और जानकारी</span>
+                        <div class="ss-meta" data-i18n="modal.ssApp">ऐप: Auralyne-Setup.exe · अज्ञात प्रकाशक</div>
+                        <div class="ss-actions">
+                            <span class="ss-btn-mock ss-btn-mock--focus" data-i18n="modal.ssStep2">2. फिर भी चलाएँ</span>
+                            <span class="ss-btn-mock" data-i18n="modal.ssCancel">न चलाएँ</span>
+                        </div>
+                    </div>
+
+                    <div class="sources-list" style="margin-top:12px;">
+                        <a class="source-link" href="https://learn.microsoft.com/en-us/windows/security/operating-system-security/virus-and-threat-protection/microsoft-defender-smartscreen/" target="_blank" rel="noopener noreferrer">
+                            <strong data-i18n="modal.src1">Microsoft SmartScreen की आधिकारिक दस्तावेज़</strong>
+                            <span>↗</span>
+                        </a>
+                        <a class="source-link" href="https://github.com/auralyne/auralyne" target="_blank" rel="noopener noreferrer">
+                            <strong data-i18n="modal.src2">ओपन सोर्स कोड (GitHub · MIT)</strong>
+                            <span>↗</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 3 Short Steps -->
+                <div class="modal-simple-box">
+                    <h3 data-i18n="modal.stepsTitle" style="margin:0 0 10px;font-family:var(--font-display);font-size:1.02rem;">3 चरणों में तैयार</h3>
+                    <ul class="steps-list">
+                        <li>
+                            <span class="step-num">1</span>
+                            <div data-i18n-html="modal.s1"><strong>इंस्टॉलर खोलें</strong> (नीली स्क्रीन आए तो <em>और जानकारी → फिर भी चलाएँ</em> क्लिक करें)।</div>
+                        </li>
+                        <li>
+                            <span class="step-num">2</span>
+                            <div data-i18n-html="modal.s2"><strong>Auralyne लॉन्च करें:</strong> यह आपका PC पहचानकर AI इंजन अपने आप इंस्टॉल करता है।</div>
+                        </li>
+                        <li>
+                            <span class="step-num">3</span>
+                            <div data-i18n-html="modal.s3"><strong>3 सुझाए मॉडल में से एक चुनें</strong> और तुरंत चैट शुरू करें।</div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="modal-retry-row">
+                    <span data-i18n="modal.retry">डाउनलोड शुरू नहीं हुआ?</span>
+                    <a id="modal-direct-exe-link" href="https://github.com/auralyne/auralyne/releases/latest/download/Auralyne-Setup.exe" rel="noopener noreferrer" data-i18n="modal.retryExe">.exe फिर कोशिश करें</a>
+                    <span>·</span>
+                    <a id="modal-direct-msi-link" href="https://github.com/auralyne/auralyne/releases/download/auralyne-release-0.1.35/Auralyne_0.1.35_x64_en-US.msi" rel="noopener noreferrer" data-i18n="modal.retryMsi">.msi बिल्ड</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script defer src="../i18n.js"></script>
+    <script defer src="../wildlife-bundle.js"></script>
+    <script defer src="../app.js"></script>
+</body>
+</html>

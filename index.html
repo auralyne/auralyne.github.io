@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Auralyne — Your free, private, local AI assistant for PC</title>
-    <meta name="description" content="Download Auralyne (Windows, Linux & macOS): run AI models locally on your PC — no subscription, no account. Read your documents and connect Gmail, Drive and Calendar.">
+    <title>Auralyne — Free Local AI Assistant for PC | Open Source &amp; Private</title>
+    <meta name="description" content="Auralyne is a free, open-source AI desktop app for Windows, Linux and macOS. Run local LLMs offline on your PC — a private alternative to ChatGPT that reads your documents and connects Gmail, Drive and Calendar. No account, no subscription.">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
     <meta name="theme-color" content="#ddecd5" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#152114" media="(prefers-color-scheme: dark)">
@@ -13,14 +13,23 @@
     <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), interest-cohort=(), browsing-topics=()">
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://api.github.com; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests;">
     <link rel="canonical" href="https://auralyne.github.io/">
+    <link rel="alternate" hreflang="fr" href="https://auralyne.github.io/fr/">
+    <link rel="alternate" hreflang="en" href="https://auralyne.github.io/">
+    <link rel="alternate" hreflang="es" href="https://auralyne.github.io/es/">
+    <link rel="alternate" hreflang="de" href="https://auralyne.github.io/de/">
+    <link rel="alternate" hreflang="pt" href="https://auralyne.github.io/pt/">
+    <link rel="alternate" hreflang="hi" href="https://auralyne.github.io/hi/">
+    <link rel="alternate" hreflang="zh" href="https://auralyne.github.io/zh/">
+    <link rel="alternate" hreflang="ja" href="https://auralyne.github.io/ja/">
+    <link rel="alternate" hreflang="x-default" href="https://auralyne.github.io/">
     <link rel="icon" type="image/png" href="assets/auralyne-logo.png">
 
     <!-- Open Graph / Social Sharing -->
     <meta property="og:type" content="website">
     <meta property="og:locale" content="en_US">
     <meta property="og:site_name" content="Auralyne">
-    <meta property="og:title" content="Auralyne — Your local, private, open-source AI on PC">
-    <meta property="og:description" content="Run AI directly on your machine (Windows, Linux & macOS), read PDF/Word/Excel and connect Gmail, Google Drive and Calendar in one click.">
+    <meta property="og:title" content="Auralyne — Free Local AI Assistant for PC | Open Source &amp; Private">
+    <meta property="og:description" content="Auralyne is a free, open-source AI desktop app for Windows, Linux and macOS. Run local LLMs offline on your PC — a private alternative to ChatGPT that reads your documents and connects Gmail, Drive and Calendar. No account, no subscription.">
     <meta property="og:url" content="https://auralyne.github.io/">
     <meta property="og:image" content="https://auralyne.github.io/assets/og-cover.png">
     <meta property="og:image:width" content="1200">
@@ -29,19 +38,20 @@
 
     <!-- Twitter / X Card -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Auralyne — Your local, private, open-source AI on PC">
-    <meta name="twitter:description" content="Free, no account, no subscription. Local AI via llama.cpp + secure Google Workspace MCP connectors.">
+    <meta name="twitter:title" content="Auralyne — Free Local AI Assistant for PC | Open Source &amp; Private">
+    <meta name="twitter:description" content="Auralyne is a free, open-source AI desktop app for Windows, Linux and macOS. Run local LLMs offline on your PC — a private alternative to ChatGPT that reads your documents and connects Gmail, Drive and Calendar. No account, no subscription.">
     <meta name="twitter:image" content="https://auralyne.github.io/assets/og-cover.png">
 
     <!-- Structured Data (Google Rich Results) -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
+      "inLanguage": "en",
       "@type": "SoftwareApplication",
       "name": "Auralyne",
       "applicationCategory": "ProductivityApplication",
       "operatingSystem": "Windows 10, Windows 11, Linux, macOS 13+ (Apple Silicon)",
-      "softwareVersion": "0.1.61",
+      "softwareVersion": "0.1.68",
       "license": "https://opensource.org/licenses/MIT",
       "url": "https://auralyne.github.io/",
       "downloadUrl": "https://github.com/auralyne/auralyne/releases/",
@@ -82,7 +92,7 @@
                 <a href="#decouvrir" data-i18n="nav.discover">Explore</a>
                 <a href="#simple" data-i18n="nav.simple">Zero setup</a>
                 <a href="#connecteurs" data-i18n="nav.mcp">Connectors</a>
-                <a href="google-privacy.html" class="nav-privacy" data-i18n="nav.privacy">Google & Privacy</a>
+                <a href="google-privacy.html" class="nav-privacy" data-i18n="nav.privacy">Google &amp; Privacy</a>
             </nav>
 
             <div class="nav-actions">
@@ -118,7 +128,7 @@
                 <div class="hero-content">
                     <span class="eyebrow" data-i18n="hero.eyebrow">Local AI · Open source</span>
                     <h1 class="hero-title" data-i18n-html="hero.title">Auralyne.<br>AI that stays home.</h1>
-                    <p class="hero-lead" data-i18n-html="hero.lead">Chat with your files and connect Gmail, Drive, or Google Calendar right from your computer. Free, no account, and 100% private.</p>
+                    <p class="hero-lead" data-i18n-html="hero.lead">Chat with your files and connect Gmail, Drive, or Google Calendar right from your computer. A local LLM that runs fully offline — free, no account, 100% private.</p>
 
                     <div class="hero-actions">
                         <a class="m-btn m-btn-secondary hero-discover-btn" href="#decouvrir">
@@ -153,17 +163,13 @@
                         <!-- Summary & Philosophy -->
                         <section class="editorial-block" id="decouvrir">
                             <div class="summary-panel">
-                                <div class="summary-panel-head" data-i18n="sum.label">In short</div>
-                                <p style="margin:0;color:var(--text-primary);font-size:0.98rem;" data-i18n="sum.text">
-                                    Auralyne is a desktop app built by Jorel, an independent developer. It installs and runs AI models directly on your PC inside a calm, botanical interface — no subscription, no mandatory cloud and no tricky setup.
-                                </p>
+                                <div class="summary-panel-head" data-i18n="sum.label">In a nutshell</div>
+                                <p style="margin:0;color:var(--text-primary);font-size:0.98rem;" data-i18n="sum.text">Auralyne is a free desktop app built in France by Jorel. It runs AI models right on your computer in a calm workspace — no subscriptions, no mandatory cloud, no guesswork.</p>
                             </div>
 
                             <span class="eyebrow eyebrow--green" data-i18n="phil.eyebrow">Philosophy</span>
-                            <h2 class="editorial-h2" data-i18n="phil.title">A calm workspace, designed to respect your machine.</h2>
-                            <p class="editorial-p" data-i18n-html="phil.lead">
-                                Unlike online assistants that ship your conversations to remote servers, Auralyne keeps everything on your disk in a local database. The AI engine (<code>llama-server</code>) only starts on your first message and shuts itself down after 5 minutes idle to save your battery and memory.
-                            </p>
+                            <h2 class="editorial-h2" data-i18n="phil.title">A quiet workspace that respects your machine.</h2>
+                            <p class="editorial-p" data-i18n-html="phil.lead">Your chats stay on your drive. The engine only wakes up on your first message and sleeps after 5 idle minutes to free up memory.</p>
 
                             <div class="grid-3">
                                 <article class="m-card">
@@ -176,8 +182,8 @@
                                         <rect x="180" y="24" width="32" height="16" fill="#5b9a43"/>
                                         <rect x="132" y="112" width="48" height="16" fill="#2c5924"/>
                                     </svg>
-                                    <h3 data-i18n="phil.c1t">100% local &amp; offline</h3>
-                                    <p data-i18n="phil.c1p">Your chats and documents stay at home. No account, no usage tracking.</p>
+                                    <h3 data-i18n="phil.c1t">100% on your device</h3>
+                                    <p data-i18n="phil.c1p">Your prompts and files never leave your PC. No sign-up, no tracking.</p>
                                 </article>
 
                                 <article class="m-card">
@@ -192,8 +198,8 @@
                                         <rect x="212" y="54" width="36" height="10" fill="#101013"/>
                                         <rect x="212" y="72" width="24" height="10" fill="#101013"/>
                                     </svg>
-                                    <h3 data-i18n="phil.c2t">Reads all your files</h3>
-                                    <p data-i18n="phil.c2p">Drop a PDF, Word, Excel, PowerPoint, EPUB or email: Auralyne extracts the text for you.</p>
+                                    <h3 data-i18n="phil.c2t">Reads all your docs</h3>
+                                    <p data-i18n="phil.c2p">Drop in a PDF, Word, Excel, PowerPoint, or email — Auralyne extracts the text for you.</p>
                                 </article>
 
                                 <article class="m-card">
@@ -208,8 +214,8 @@
                                         <rect x="164" y="60" width="14" height="14" fill="#8bc176"/>
                                         <rect x="178" y="46" width="14" height="14" fill="#8bc176"/>
                                     </svg>
-                                    <h3 data-i18n="phil.c3t">Reversible safety</h3>
-                                    <p data-i18n="phil.c3p">Read-only mode or editing with auto-save, trash and manual confirmation.</p>
+                                    <h3 data-i18n="phil.c3t">You stay in charge</h3>
+                                    <p data-i18n="phil.c3p">Read-only mode or safe edits with automatic backups, internal trash, and action prompts.</p>
                                 </article>
                             </div>
                         </section>
@@ -299,7 +305,7 @@
                                             <span data-i18n="zt.p3i1s">PDF, Word, Excel, PowerPoint, EPUB, EML, and SQLite extracted locally.</span>
                                         </div>
                                         <div class="mini-item">
-                                            <strong data-i18n="zt.p3i2t">Undo & safety trash</strong>
+                                            <strong data-i18n="zt.p3i2t">Undo &amp; safety trash</strong>
                                             <span data-i18n="zt.p3i2s">Every edit keeps a snapshot; deleted files stay recoverable.</span>
                                         </div>
                                         <div class="mini-item">
@@ -318,7 +324,7 @@
                                     <p data-i18n="zt.p4p">Just ask in plain English — the assistant pulls in the right playbook automatically.</p>
                                     <div class="mini-grid">
                                         <div class="mini-item">
-                                            <strong data-i18n="zt.p4i1t">Email & Workspace</strong>
+                                            <strong data-i18n="zt.p4i1t">Email &amp; Workspace</strong>
                                             <span data-i18n="zt.p4i1s">Always shows a full draft first and respects your timezone.</span>
                                         </div>
                                         <div class="mini-item">
@@ -326,7 +332,7 @@
                                             <span data-i18n="zt.p4i2s">Writing, translation, design, SQL, tutoring, coding…</span>
                                         </div>
                                         <div class="mini-item">
-                                            <strong data-i18n="zt.p4i3t">Light & fast</strong>
+                                            <strong data-i18n="zt.p4i3t">Light &amp; fast</strong>
                                             <span data-i18n="zt.p4i3s">Only the relevant guide is read when needed.</span>
                                         </div>
                                         <div class="mini-item">
@@ -342,9 +348,7 @@
                         <section class="editorial-block section-defer" id="connecteurs">
                             <span class="eyebrow" data-i18n="mc.eyebrow">MCP ecosystem</span>
                             <h2 class="editorial-h2" data-i18n="mc.title">Ready-to-use connectors.</h2>
-                            <p class="editorial-p" data-i18n="mc.lead">
-                                Every connector is optional: nothing is activated until you install it in Extensions.
-                            </p>
+                            <p class="editorial-p" data-i18n="mc.lead">Every connector is optional: nothing is activated until you install it in Extensions.</p>
 
                             <div class="grid-3">
                                 <div class="mcp-tile mcp-tile--google">
@@ -379,9 +383,7 @@
                             <div class="privacy-callout">
                                 <span class="eyebrow" style="align-self:flex-start;background:var(--bg-primary);" data-i18n="gp.eyebrow">Google Workspace transparency</span>
                                 <h2 class="editorial-h2" style="margin:0;" data-i18n="gp.title">Where does your data go when you connect Google?</h2>
-                                <p class="editorial-p" style="margin:0;" data-i18n="gp.text">
-                                    Check our dedicated page, which audits the Auralyne source code directly: exact scopes requested, AES-256-GCM token encryption in your OS vault, local processing, no third-party servers and 1-click revocation.
-                                </p>
+                                <p class="editorial-p" style="margin:0;" data-i18n="gp.text">Check our dedicated page, which audits the Auralyne source code directly: exact scopes requested, AES-256-GCM token encryption in your OS vault, local processing, no third-party servers and 1-click revocation.</p>
                                 <div>
                                     <a class="m-btn m-btn-primary" href="google-privacy.html">
                                         <span data-i18n="gp.btn">Read the Google &amp; Privacy page</span>
@@ -422,11 +424,9 @@
                                     <span class="m-tag">Rust + Tauri</span>
                                     <span class="m-tag">MIT</span>
                                 </div>
-                                <p class="m-card-desc" data-i18n-html="side.deskDesc">
-                                    Free native app with automatic <code>llama.cpp</code> engine, hardware recommendations and zero telemetry.
-                                </p>
+                                <p class="m-card-desc" data-i18n-html="side.deskDesc">Free native app with automatic runtime setup and zero telemetry.</p>
                                 <a class="m-btn m-btn-primary" href="https://github.com/auralyne/auralyne" target="_blank" rel="noopener noreferrer" style="width:100%;">
-                                    <span data-i18n="side.deskBtn">GitHub repo</span>
+                                    <span data-i18n="side.deskBtn">GitHub Repo</span>
                                     <svg class="px-arrow" viewBox="0 0 30 30" fill="none" aria-hidden="true"><path d="M13 5H9V9H13V5Z" fill="currentColor"/><path d="M17 9H13V13H17V9Z" fill="currentColor"/><path d="M21 13H17V17H21V13Z" fill="currentColor"/><path d="M17 17H13V21H17V17Z" fill="currentColor"/><path d="M13 21H9V25H13V21Z" fill="currentColor"/></svg>
                                 </a>
                             </div>
@@ -453,11 +453,9 @@
                                     <span class="m-tag">Drive</span>
                                     <span class="m-tag">AES-256-GCM</span>
                                 </div>
-                                <p class="m-card-desc" data-i18n="side.gDesc">
-                                    Direct connection to official Google MCP servers. Tokens sealed locally in your OS vault.
-                                </p>
+                                <p class="m-card-desc" data-i18n="side.gDesc">Direct connection to Google's official servers. Tokens sealed in your OS vault.</p>
                                 <a class="m-btn m-btn-secondary" href="google-privacy.html" style="width:100%;">
-                                    <span data-i18n="side.gBtn">Privacy audit</span>
+                                    <span data-i18n="side.gBtn">Read audit</span>
                                     <svg class="px-arrow" viewBox="0 0 30 30" fill="none" aria-hidden="true"><path d="M13 5H9V9H13V5Z" fill="currentColor"/><path d="M17 9H13V13H17V9Z" fill="currentColor"/><path d="M21 13H17V17H21V13Z" fill="currentColor"/><path d="M17 17H13V21H17V17Z" fill="currentColor"/><path d="M13 21H9V25H13V21Z" fill="currentColor"/></svg>
                                 </a>
                             </div>

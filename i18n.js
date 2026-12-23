@@ -19,8 +19,20 @@
 
     const DICT = {
     "fr": {
-        "meta.title": "Auralyne — Votre assistant IA local, gratuit et privé sur PC",
+        "meta.title": "Auralyne — Assistant IA local, gratuit et privé sur PC, alternative à ChatGPT",
         "meta.privacyTitle": "Google & Confidentialité — Auralyne",
+        "meta.dlTitle": "Télécharger Auralyne — IA locale gratuite pour Windows, Linux et macOS",
+        "meta.title.privacy": "Politique de confidentialité — Auralyne",
+        "meta.title.cookies": "Cookies et stockage local — Auralyne",
+        "meta.title.legal": "Mentions légales — Auralyne",
+        "meta.title.contact": "Contact — Auralyne",
+        "meta.desc.index": "Auralyne est une application IA de bureau open source et gratuite pour Windows, Linux et macOS. Faites tourner des LLM locaux hors ligne sur votre PC — une alternative privée à ChatGPT qui lit vos documents et connecte Gmail, Drive et Agenda. Sans compte ni abonnement.",
+        "meta.desc.download": "Téléchargez Auralyne gratuitement : IA locale open source pour Windows, Linux et macOS, sans compte ni abonnement. Installez des modèles d'IA sur votre PC.",
+        "meta.desc.contact": "Contactez l'équipe Auralyne : questions, bugs, partenariats ou demandes RGPD. Réponse par e-mail ou via GitHub.",
+        "meta.desc.privacy": "Politique de confidentialité Auralyne : quelles données sont collectées sur le site et dans l'app, pourquoi, combien de temps, et comment exercer vos droits RGPD.",
+        "meta.desc.cookies": "Auralyne n'utilise ni cookies ni traceurs. Seules des préférences strictement nécessaires sont conservées dans le stockage local de votre navigateur.",
+        "meta.desc.legal": "Mentions légales d'auralyne.github.io : éditeur, hébergeur, propriété intellectuelle et responsabilité.",
+        "meta.desc.gprivacy": "Explication simple et transparente de ce qu'Auralyne fait avec Gmail, Google Agenda et Google Drive : données lues, jetons chiffrés, stockage local et révocation en un clic.",
         "nav.discover": "Découvrir",
         "nav.simple": "Sans technique",
         "nav.mcp": "Connecteurs",
@@ -28,7 +40,7 @@
         "nav.privacy": "Google & Confidentialité",
         "hero.eyebrow": "IA locale · Open source",
         "hero.title": "Auralyne.<br>Votre IA, chez vous.",
-        "hero.lead": "Discutez avec vos fichiers et reliez Gmail, Drive ou Google Agenda directement depuis votre PC. Gratuit, sans compte et 100&nbsp;% privé.",
+        "hero.lead": "Discutez avec vos fichiers et reliez Gmail, Drive ou Google Agenda directement depuis votre PC. Un LLM local qui tourne entièrement hors ligne — gratuit, sans compte et 100&nbsp;% privé, une alternative à ChatGPT.",
         "hero.cta": "Découvrir l'app",
         "hero.pill": "Licence MIT · Zéro télémétrie",
         "hero.metaOs": "Windows · Linux · macOS",
@@ -262,8 +274,20 @@
         "gp.btn": "Lire la page Google & Confidentialité"
     },
     "en": {
-        "meta.title": "Auralyne — Your private, local AI workspace on desktop",
+        "meta.title": "Auralyne — Free Local AI Assistant for PC | Open Source & Private",
         "meta.privacyTitle": "Google & Privacy — Auralyne",
+        "meta.dlTitle": "Download Auralyne — Free local AI for Windows, Linux & macOS",
+        "meta.title.privacy": "Privacy Policy — Auralyne",
+        "meta.title.cookies": "Cookies & local storage — Auralyne",
+        "meta.title.legal": "Legal notice — Auralyne",
+        "meta.title.contact": "Contact — Auralyne",
+        "meta.desc.index": "Auralyne is a free, open-source AI desktop app for Windows, Linux and macOS. Run local LLMs offline on your PC — a private alternative to ChatGPT that reads your documents and connects Gmail, Drive and Calendar. No account, no subscription.",
+        "meta.desc.download": "Download Auralyne for free: open-source local AI for Windows, Linux and macOS, no account or subscription. Install AI models on your PC.",
+        "meta.desc.contact": "Contact the Auralyne team: questions, bugs, partnerships or GDPR requests. Reply by email or via GitHub.",
+        "meta.desc.privacy": "Auralyne privacy policy: what data is collected on the site and in the app, why, for how long, and how to exercise your GDPR rights.",
+        "meta.desc.cookies": "Auralyne uses no cookies and no trackers. Only strictly necessary preferences are kept in your browser's local storage.",
+        "meta.desc.legal": "Legal notice for auralyne.github.io: publisher, host, intellectual property and liability.",
+        "meta.desc.gprivacy": "A simple, transparent explanation of what Auralyne does with Gmail, Google Calendar and Google Drive: data read, encrypted tokens, local storage and one-click revocation.",
         "nav.discover": "Explore",
         "nav.simple": "Zero setup",
         "nav.mcp": "Connectors",
@@ -271,7 +295,7 @@
         "nav.privacy": "Google & Privacy",
         "hero.eyebrow": "Local AI · Open source",
         "hero.title": "Auralyne.<br>AI that stays home.",
-        "hero.lead": "Chat with your files and connect Gmail, Drive, or Google Calendar right from your computer. Free, no account, and 100% private.",
+        "hero.lead": "Chat with your files and connect Gmail, Drive, or Google Calendar right from your computer. A local LLM that runs fully offline — free, no account, 100% private.",
         "hero.cta": "Explore the app",
         "hero.pill": "MIT License · Zero telemetry",
         "hero.metaOs": "Windows · Linux · macOS",
@@ -505,8 +529,20 @@
         "gp.btn": "Read the Google & Privacy page"
     },
     "es": {
-        "meta.title": "Auralyne — Tu asistente de IA local y privado en tu PC",
+        "meta.title": "Auralyne — Tu asistente de IA local, privado y gratis para PC",
         "meta.privacyTitle": "Google y Privacidad — Auralyne",
+        "meta.dlTitle": "Descargar Auralyne — IA local gratuita para Windows, Linux y macOS",
+        "meta.title.privacy": "Política de privacidad — Auralyne",
+        "meta.title.cookies": "Cookies y almacenamiento local — Auralyne",
+        "meta.title.legal": "Aviso legal — Auralyne",
+        "meta.title.contact": "Contacto — Auralyne",
+        "meta.desc.index": "Auralyne es una app de IA de escritorio gratuita y de código abierto para Windows, Linux y macOS. Ejecuta LLM locales sin conexión en tu PC: una alternativa privada a ChatGPT que lee tus documentos y conecta Gmail, Drive y Calendar. Sin cuenta ni suscripción.",
+        "meta.desc.download": "Descarga Auralyne gratis: IA local de código abierto para Windows, Linux y macOS, sin cuenta ni suscripción. Instala modelos de IA en tu PC.",
+        "meta.desc.contact": "Contacta con el equipo de Auralyne: preguntas, errores, colaboraciones o solicitudes RGPD. Respuesta por correo o GitHub.",
+        "meta.desc.privacy": "Política de privacidad de Auralyne: qué datos se recogen en el sitio y en la app, por qué, cuánto tiempo y cómo ejercer tus derechos RGPD.",
+        "meta.desc.cookies": "Auralyne no usa cookies ni rastreadores. Solo se guardan en el almacenamiento local del navegador preferencias estrictamente necesarias.",
+        "meta.desc.legal": "Aviso legal de auralyne.github.io: editor, alojamiento, propiedad intelectual y responsabilidad.",
+        "meta.desc.gprivacy": "Explicación sencilla y transparente de lo que Auralyne hace con Gmail, Google Calendar y Google Drive: datos leídos, tokens cifrados, almacenamiento local y revocación con un clic.",
         "nav.discover": "Descubrir",
         "nav.simple": "Sin complicaciones",
         "nav.mcp": "Conectores",
@@ -748,8 +784,20 @@
         "ban.btn": "Leer Google y privacidad"
     },
     "de": {
-        "meta.title": "Auralyne — Deine lokale, private KI auf dem PC",
+        "meta.title": "Auralyne — Kostenlose lokale KI für PC | Open Source & privat",
         "meta.privacyTitle": "Google & Datenschutz — Auralyne",
+        "meta.dlTitle": "Auralyne herunterladen — Kostenlose lokale KI für Windows, Linux & macOS",
+        "meta.title.privacy": "Datenschutzerklärung — Auralyne",
+        "meta.title.cookies": "Cookies & lokaler Speicher — Auralyne",
+        "meta.title.legal": "Impressum — Auralyne",
+        "meta.title.contact": "Kontakt — Auralyne",
+        "meta.desc.index": "Auralyne ist eine kostenlose, quelloffene KI-Desktop-App für Windows, Linux und macOS. Führe lokale LLMs offline auf deinem PC aus — eine private ChatGPT-Alternative, die deine Dokumente liest und Gmail, Drive und Kalender verbindet. Ohne Konto, ohne Abo.",
+        "meta.desc.download": "Lade Auralyne kostenlos herunter: quelloffene lokale KI für Windows, Linux und macOS, ohne Konto oder Abo. Installiere KI-Modelle auf deinem PC.",
+        "meta.desc.contact": "Kontaktiere das Auralyne-Team: Fragen, Fehler, Partnerschaften oder DSGVO-Anfragen. Antwort per E-Mail oder GitHub.",
+        "meta.desc.privacy": "Auralynes Datenschutzerklärung: welche Daten auf der Website und in der App erhoben werden, warum, wie lange — und wie du deine DSGVO-Rechte ausübst.",
+        "meta.desc.cookies": "Auralyne verwendet keine Cookies und keine Tracker. Nur unbedingt notwendige Einstellungen werden im lokalen Speicher deines Browsers gespeichert.",
+        "meta.desc.legal": "Impressum von auralyne.github.io: Herausgeber, Hosting, geistiges Eigentum und Haftung.",
+        "meta.desc.gprivacy": "Klare, transparente Erklärung dessen, was Auralyne mit Gmail, Google Kalender und Google Drive macht: gelesene Daten, verschlüsselte Tokens, lokaler Speicher und Widerruf mit einem Klick.",
         "nav.discover": "Entdecken",
         "nav.simple": "Ganz einfach",
         "nav.mcp": "Verbindungen",
@@ -991,8 +1039,20 @@
         "ban.btn": "Google & Datenschutz lesen"
     },
     "pt": {
-        "meta.title": "Auralyne — Sua IA local e privada no PC",
+        "meta.title": "Auralyne — Assistente de IA local e privado para PC",
         "meta.privacyTitle": "Google & Privacidade — Auralyne",
+        "meta.dlTitle": "Baixar Auralyne — IA local gratuita para Windows, Linux e macOS",
+        "meta.title.privacy": "Política de privacidade — Auralyne",
+        "meta.title.cookies": "Cookies e armazenamento local — Auralyne",
+        "meta.title.legal": "Aviso legal — Auralyne",
+        "meta.title.contact": "Contato — Auralyne",
+        "meta.desc.index": "Auralyne é um app de IA para desktop gratuito e de código aberto para Windows, Linux e macOS. Execute LLMs locais offline no seu PC — uma alternativa privada ao ChatGPT que lê seus documentos e conecta Gmail, Drive e Agenda. Sem conta nem assinatura.",
+        "meta.desc.download": "Baixe o Auralyne grátis: IA local de código aberto para Windows, Linux e macOS, sem conta nem assinatura. Instale modelos de IA no seu PC.",
+        "meta.desc.contact": "Fale com a equipe do Auralyne: dúvidas, bugs, parcerias ou pedidos de RGPD. Resposta por e-mail ou GitHub.",
+        "meta.desc.privacy": "Política de privacidade do Auralyne: quais dados são coletados no site e no app, por quê, por quanto tempo e como exercer seus direitos do RGPD.",
+        "meta.desc.cookies": "O Auralyne não usa cookies nem rastreadores. Apenas preferências estritamente necessárias ficam no armazenamento local do seu navegador.",
+        "meta.desc.legal": "Aviso legal de auralyne.github.io: editor, hospedagem, propriedade intelectual e responsabilidade.",
+        "meta.desc.gprivacy": "Explicação simples e transparente do que o Auralyne faz com Gmail, Google Agenda e Google Drive: dados lidos, tokens criptografados, armazenamento local e revogação em um clique.",
         "nav.discover": "Conhecer",
         "nav.simple": "Sem complicação",
         "nav.mcp": "Conectores",
@@ -1236,6 +1296,18 @@
     "hi": {
         "meta.title": "Auralyne — आपके PC पर आपका निजी, लोकल AI साथी",
         "meta.privacyTitle": "Google और गोपनीयता — Auralyne",
+        "meta.dlTitle": "Auralyne डाउनलोड करें — Windows, Linux और macOS के लिए मुफ़्त लोकल AI",
+        "meta.title.privacy": "गोपनीयता नीति — Auralyne",
+        "meta.title.cookies": "कुकीज़ और लोकल स्टोरेज — Auralyne",
+        "meta.title.legal": "कानूनी सूचना — Auralyne",
+        "meta.title.contact": "संपर्क — Auralyne",
+        "meta.desc.index": "Auralyne Windows, Linux और macOS के लिए एक मुफ़्त, ओपन-सोर्स AI डेस्कटॉप ऐप है। अपने PC पर लोकल LLM ऑफ़लाइन चलाएँ — ChatGPT का एक निजी विकल्प जो आपके दस्तावेज़ पढ़ता है और Gmail, Drive व Calendar जोड़ता है। बिना खाता, बिना सब्सक्रिप्शन।",
+        "meta.desc.download": "Auralyne मुफ़्त डाउनलोड करें: Windows, Linux और macOS के लिए ओपन-सोर्स लोकल AI, बिना खाता या सब्सक्रिप्शन। अपने PC पर AI मॉडल इंस्टॉल करें।",
+        "meta.desc.contact": "Auralyne टीम से संपर्क करें: सवाल, बग, पार्टनरशिप या GDPR अनुरोध। ईमेल या GitHub के ज़रिए जवाब।",
+        "meta.desc.privacy": "Auralyne गोपनीयता नीति: साइट और ऐप पर कौन सा डेटा इकट्ठा होता है, क्यों, कितने समय तक — और GDPR अधिकार कैसे प्रयोग करें।",
+        "meta.desc.cookies": "Auralyne कोई कुकीज़ या ट्रैकर इस्तेमाल नहीं करता। ब्राउज़र के लोकल स्टोरेज में केवल ज़रूरी प्राथमिकताएँ सहेजी जाती हैं।",
+        "meta.desc.legal": "auralyne.github.io की कानूनी सूचना: प्रकाशक, होस्ट, बौद्धिक संपदा और दायित्व।",
+        "meta.desc.gprivacy": "Auralyne Gmail, Google Calendar और Google Drive के साथ क्या करता है — पढ़ा गया डेटा, एन्क्रिप्टेड टोकन, लोकल स्टोरेज और एक-क्लिक रद्दीकरण की सरल, पारदर्शी व्याख्या।",
         "nav.discover": "जानें",
         "nav.simple": "आसान इस्तेमाल",
         "nav.mcp": "कनेक्टर",
@@ -1479,6 +1551,18 @@
     "zh": {
         "meta.title": "Auralyne — 运行在你电脑上的私密本地 AI",
         "meta.privacyTitle": "Google 与隐私 — Auralyne",
+        "meta.dlTitle": "下载 Auralyne — 适用于 Windows、Linux 和 macOS 的免费本地 AI",
+        "meta.title.privacy": "隐私政策 — Auralyne",
+        "meta.title.cookies": "Cookie 与本地存储 — Auralyne",
+        "meta.title.legal": "法律声明 — Auralyne",
+        "meta.title.contact": "联系我们 — Auralyne",
+        "meta.desc.index": "Auralyne 是一款适用于 Windows、Linux 和 macOS 的免费开源 AI 桌面应用。在你的 PC 上离线运行本地 LLM——一个私密的 ChatGPT 替代品，可读取你的文档并连接 Gmail、Drive 和日历。无需账户，无需订阅。",
+        "meta.desc.download": "免费下载 Auralyne：适用于 Windows、Linux 和 macOS 的开源本地 AI，无需账户或订阅。在你的 PC 上安装 AI 模型。",
+        "meta.desc.contact": "联系 Auralyne 团队：问题、漏洞、合作或 GDPR 请求。通过电子邮件或 GitHub 回复。",
+        "meta.desc.privacy": "Auralyne 隐私政策：网站和应用收集哪些数据、原因、保存时长，以及如何行使你的 GDPR 权利。",
+        "meta.desc.cookies": "Auralyne 不使用 Cookie 或跟踪器。仅将严格必要的偏好设置保存在浏览器本地存储中。",
+        "meta.desc.legal": "auralyne.github.io 法律声明：发布者、托管方、知识产权和责任。",
+        "meta.desc.gprivacy": "简单透明地说明 Auralyne 如何使用 Gmail、Google 日历和 Google Drive：读取的数据、加密令牌、本地存储和一键撤销授权。",
         "nav.discover": "了解",
         "nav.simple": "零门槛",
         "nav.mcp": "连接器",
@@ -1722,6 +1806,18 @@
     "ja": {
         "meta.title": "Auralyne — あなたのPCで動く、安心のローカルAI",
         "meta.privacyTitle": "Google連携とプライバシー — Auralyne",
+        "meta.dlTitle": "Auralyne をダウンロード — Windows・Linux・macOS 向け無料ローカル AI",
+        "meta.title.privacy": "プライバシーポリシー — Auralyne",
+        "meta.title.cookies": "Cookie とローカルストレージ — Auralyne",
+        "meta.title.legal": "特定商取引法に基づく表記 — Auralyne",
+        "meta.title.contact": "お問い合わせ — Auralyne",
+        "meta.desc.index": "Auralyne は Windows・Linux・macOS 向けの無料オープンソース AI デスクトップアプリです。PC 上でローカル LLM をオフライン実行 — 文書を読み、Gmail・Drive・カレンダーに接続する、ChatGPT のプライベートな代替。アカウントもサブスクも不要。",
+        "meta.desc.download": "Auralyne を無料ダウンロード：Windows・Linux・macOS 向けオープンソース ローカル AI。アカウントやサブスクなし。PC に AI モデルをインストール。",
+        "meta.desc.contact": "Auralyne チームへのお問い合わせ：質問、不具合、パートナーシップ、GDPR リクエスト。メールまたは GitHub で返信。",
+        "meta.desc.privacy": "Auralyne プライバシーポリシー：サイトとアプリが収集するデータ、その理由、保存期間、GDPR の権利行使方法。",
+        "meta.desc.cookies": "Auralyne は Cookie もトラッカーも使用しません。ブラウザのローカルストレージには必要最小限の設定のみ保存されます。",
+        "meta.desc.legal": "auralyne.github.io の法的表記：運営者、ホスティング、知的財産権、責任。",
+        "meta.desc.gprivacy": "Auralyne が Gmail・Google カレンダー・Google ドライブで行うことのわかりやすい説明：読み取るデータ、暗号化トークン、ローカル保存、ワンクリック取り消し。",
         "nav.discover": "特徴",
         "nav.simple": "かんたん",
         "nav.mcp": "連携",
@@ -1964,7 +2060,33 @@
     }
 };
 
+    /* Language-prefixed URLs (/fr/, /de/download.html, …) serve prerendered
+       pages — the URL wins over stored/browser preferences there. */
+    function urlLang() {
+        const m = location.pathname.match(/^\/(fr|en|es|de|pt|hi|zh|ja)(?=\/|$)/);
+        return m ? m[1] : null;
+    }
+
+    /* Slug of the current page ("" for the home page, "download.html", …)
+       with any language prefix stripped. null = unknown page. */
+    function currentSlug() {
+        let p = decodeURIComponent(location.pathname).replace(/\/+$/, "");
+        p = p.replace(/^\/(fr|en|es|de|pt|hi|zh|ja)(?=\/|$)/, "") || "/";
+        if (p === "/" || p === "/index.html" || p.endsWith("/index.html")) return "";
+        const base = p.split("/").pop();
+        return ["download.html", "contact.html", "privacy.html", "cookies.html", "legal-notice.html", "google-privacy.html"].includes(base) ? base : null;
+    }
+
+    function localizedUrl(lang) {
+        const slug = currentSlug();
+        if (slug === null) return null;
+        if (lang === "en") return slug ? "/" + slug : "/";
+        return slug ? "/" + lang + "/" + slug : "/" + lang + "/";
+    }
+
     function detectLang() {
+        const fromUrl = urlLang();
+        if (fromUrl) return fromUrl;
         try {
             const saved = localStorage.getItem("auralyne_site_lang");
             if (saved && SUPPORTED.includes(saved)) return saved;
@@ -2017,6 +2139,15 @@
 
     function setLang(lang) {
         if (!SUPPORTED.includes(lang)) return;
+        /* Real per-language URLs exist — navigate so crawlers and users get
+           the prerendered page. Fall back to in-place switching on pages
+           without a prerendered version. */
+        const url = localizedUrl(lang);
+        if (url && url !== location.pathname.replace(/\/+$/, "") && url !== location.pathname) {
+            try { localStorage.setItem("auralyne_site_lang", lang); } catch (_) {}
+            location.href = url;
+            return;
+        }
         currentLang = lang;
         try { localStorage.setItem("auralyne_site_lang", lang); } catch (_) {}
         applyDomTranslations();
@@ -2029,7 +2160,8 @@
         setLang,
         supported: SUPPORTED,
         labels: LANG_LABELS,
-        apply: applyDomTranslations
+        apply: applyDomTranslations,
+        dict: DICT
     };
 
     document.addEventListener("DOMContentLoaded", () => {
