@@ -43,6 +43,7 @@ const PAGES = [
     { file: "privacy.html", slug: "privacy.html", titleKey: "meta.title.privacy", descKey: "meta.desc.privacy" },
     { file: "cookies.html", slug: "cookies.html", titleKey: "meta.title.cookies", descKey: "meta.desc.cookies" },
     { file: "legal-notice.html", slug: "legal-notice.html", titleKey: "meta.title.legal", descKey: "meta.desc.legal" },
+    { file: "terms.html", slug: "terms.html", titleKey: "meta.title.terms", descKey: "meta.desc.terms", langs: ["en", "fr"] },
     { file: "google-privacy.html", slug: "google-privacy.html", titleKey: "meta.privacyTitle", descKey: "meta.desc.gprivacy" },
     /* New SEO pages — English + French only for now (partial rollout). */
     { file: "features.html", slug: "features.html", titleKey: "fx.seoTitle", descKey: "fx.seoDesc", langs: ["en", "fr"] },
