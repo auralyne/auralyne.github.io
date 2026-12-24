@@ -62,7 +62,7 @@ const PAGE_LANGS = new Map();
 for (const p of PAGES) PAGE_LANGS.set(p.slug, new Set(p.langs || SUPPORTED));
 
 const OG_LOCALE = { fr: "fr_FR", en: "en_US", es: "es_ES", de: "de_DE", pt: "pt_BR", hi: "hi_IN", zh: "zh_CN", ja: "ja_JP" };
-const SITE_VERSION = "0.1.68";
+const SITE_VERSION = "0.2.2";
 
 function urlFor(lang, slug) {
     if (lang === "en") return slug ? `${BASE}/${slug}` : `${BASE}/`;
