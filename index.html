@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Auralyne — Free Local AI Assistant for PC | Open Source &amp; Private</title>
-    <meta name="description" content="Auralyne is a free, open-source AI desktop app for Windows, Linux and macOS. Run local LLMs offline on your PC — a private alternative to ChatGPT that reads your documents and connects Gmail, Drive and Calendar. No account, no subscription.">
+    <meta name="description" content="Auralyne is a free, open-source AI desktop app for Windows, Linux and macOS. Run local LLMs offline on your PC — a private alternative to ChatGPT that reads your documents and connects your favorite apps. No account, no subscription.">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
     <meta name="theme-color" content="#ddecd5" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#152114" media="(prefers-color-scheme: dark)">
@@ -49,6 +49,24 @@
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     <link rel="icon" type="image/png" href="assets/auralyne-logo.png">
 
     <!-- Open Graph / Social Sharing -->
@@ -56,7 +74,7 @@
     <meta property="og:locale" content="en_US">
     <meta property="og:site_name" content="Auralyne">
     <meta property="og:title" content="Auralyne — Free Local AI Assistant for PC | Open Source &amp; Private">
-    <meta property="og:description" content="Auralyne is a free, open-source AI desktop app for Windows, Linux and macOS. Run local LLMs offline on your PC — a private alternative to ChatGPT that reads your documents and connects Gmail, Drive and Calendar. No account, no subscription.">
+    <meta property="og:description" content="Auralyne is a free, open-source AI desktop app for Windows, Linux and macOS. Run local LLMs offline on your PC — a private alternative to ChatGPT that reads your documents and connects your favorite apps. No account, no subscription.">
     <meta property="og:url" content="https://auralyne.github.io/">
     <meta property="og:image" content="https://auralyne.github.io/assets/og-cover.png">
     <meta property="og:image:width" content="1200">
@@ -66,7 +84,7 @@
     <!-- Twitter / X Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Auralyne — Free Local AI Assistant for PC | Open Source &amp; Private">
-    <meta name="twitter:description" content="Auralyne is a free, open-source AI desktop app for Windows, Linux and macOS. Run local LLMs offline on your PC — a private alternative to ChatGPT that reads your documents and connects Gmail, Drive and Calendar. No account, no subscription.">
+    <meta name="twitter:description" content="Auralyne is a free, open-source AI desktop app for Windows, Linux and macOS. Run local LLMs offline on your PC — a private alternative to ChatGPT that reads your documents and connects your favorite apps. No account, no subscription.">
     <meta name="twitter:image" content="https://auralyne.github.io/assets/og-cover.png">
 
     <!-- Structured Data (Google Rich Results) -->
@@ -94,7 +112,7 @@
         "Built-in model marketplace with 1000+ GGUF models",
         "Auralyne Flow: desktop agent that controls mouse and keyboard",
         "Document tools for PDF, Word, Excel, PowerPoint, EPUB and SQLite",
-        "MCP connectors for Gmail, Google Drive and Google Calendar",
+        "MCP connectors for GitHub, Notion and other third-party services",
         "Conversation compaction and per-model context tiers",
         "Installable skills and workflow automation",
         "Works fully offline; optional BYOK for remote providers",
@@ -102,7 +120,7 @@
       ],
       "keywords": "local AI, local LLM, llama.cpp, GGUF, offline AI, private AI, desktop AI assistant, computer use agent, MCP, self-hosted AI, open source AI, run AI locally, no cloud",
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
-      "description": "Open-source desktop app that runs AI models locally on your computer via llama.cpp, includes the Auralyne Flow computer-use agent, document tools and MCP connectors for Gmail, Google Calendar and Google Drive. No account, no subscription, no telemetry."
+      "description": "Open-source desktop app that runs AI models locally on your computer via llama.cpp, includes the Auralyne Flow computer-use agent, document tools and MCP connectors for third-party services. No account, no subscription, no telemetry."
     }
     </script>
     <script type="application/ld+json">
@@ -189,7 +207,7 @@
                 <div class="hero-content">
                     <span class="eyebrow" data-i18n="hero.eyebrow">Local AI · Open source</span>
                     <h1 class="hero-title" data-i18n-html="hero.title">Auralyne.<br>AI that stays home.</h1>
-                    <p class="hero-lead" data-i18n-html="hero.lead">Chat with your files and connect Gmail, Drive, or Google Calendar right from your computer. A local LLM that runs fully offline — free, no account, 100% private.</p>
+                    <p class="hero-lead" data-i18n-html="hero.lead">Chat with your files and connect your favorite apps right from your computer. A local LLM that runs fully offline — free, no account, 100% private.</p>
 
                     <div class="hero-actions">
                         <a class="m-btn m-btn-secondary hero-discover-btn" href="#decouvrir">
@@ -208,7 +226,7 @@
                     <div class="hero-meta-row">
                         <span data-i18n="hero.metaOs">Windows · Linux · macOS</span>
                         <span>·</span>
-                        <a href="google-privacy.html" style="text-decoration:underline;" data-i18n="hero.metaPrivacy">Google transparency</a>
+                        <a href="privacy.html" style="text-decoration:underline;" data-i18n="hero.metaPrivacy">Privacy</a>
                         <span>·</span>
                         <a href="https://github.com/auralyne/auralyne/releases/" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;" data-i18n="hero.metaReleases">GitHub Releases</a>
                     </div>
@@ -297,7 +315,7 @@
                                     <button type="button" class="zt-card" role="tab" aria-selected="false" data-tab-target="mcp">
                                         <span class="zt-card-num" data-i18n="zt.c2n">02</span>
                                         <strong data-i18n="zt.c2t">MCP Connectors</strong>
-                                        <span class="zt-card-sub" data-i18n="zt.c2s">Gmail, Drive, Calendar</span>
+                                        <span class="zt-card-sub" data-i18n="zt.c2s">GitHub, Notion, Dropbox</span>
                                     </button>
                                     <button type="button" class="zt-card" role="tab" aria-selected="false" data-tab-target="tools">
                                         <span class="zt-card-num" data-i18n="zt.c3n">03</span>
@@ -336,23 +354,23 @@
 
                                 <div class="tab-panel" data-tab-panel="mcp">
                                     <h3 data-i18n="zt.p2t">MCP: connect your apps in one click</h3>
-                                    <p data-i18n="zt.p2p">Want Auralyne to check an email or a Drive doc? Open the catalog, hit Connect, and you're set.</p>
+                                    <p data-i18n="zt.p2p">Want Auralyne to check your GitHub issues or cloud files? Open the catalog, hit Connect, and you're set.</p>
                                     <div class="mini-grid">
                                         <div class="mini-item">
-                                            <strong data-i18n="zt.p2i1t">Guided Google sign-in</strong>
+                                            <strong data-i18n="zt.p2i1t">Guided sign-in</strong>
                                             <span data-i18n="zt.p2i1s">Official browser sign-in flow. Zero developer setup.</span>
                                         </div>
                                         <div class="mini-item">
                                             <strong data-i18n="zt.p2i2t">Asks before acting</strong>
-                                            <span data-i18n="zt.p2i2s">Sending emails or creating events always asks your approval.</span>
+                                            <span data-i18n="zt.p2i2s">Sending messages or changing data always asks your approval.</span>
                                         </div>
                                         <div class="mini-item">
                                             <strong data-i18n="zt.p2i3t">Loaded on demand</strong>
                                             <span data-i18n="zt.p2i3s">Only the connectors you actually use wake up.</span>
                                         </div>
                                         <div class="mini-item">
-                                            <strong data-i18n="zt.p2i4t">Address safety check</strong>
-                                            <span data-i18n="zt.p2i4s">Email recipients are double-checked before sending.</span>
+                                            <strong data-i18n="zt.p2i4t">Safety checks</strong>
+                                            <span data-i18n="zt.p2i4s">Arguments and recipients are validated before every call.</span>
                                         </div>
                                     </div>
                                 </div>
@@ -385,8 +403,8 @@
                                     <p data-i18n="zt.p4p">Just ask in plain English — the assistant pulls in the right playbook automatically.</p>
                                     <div class="mini-grid">
                                         <div class="mini-item">
-                                            <strong data-i18n="zt.p4i1t">Email &amp; Workspace</strong>
-                                            <span data-i18n="zt.p4i1s">Always shows a full draft first and respects your timezone.</span>
+                                            <strong data-i18n="zt.p4i1t">Writing &amp;amp; research</strong>
+                                            <span data-i18n="zt.p4i1s">Drafts carefully, cites sources and respects your style.</span>
                                         </div>
                                         <div class="mini-item">
                                             <strong data-i18n="zt.p4i2t">50+ specialties</strong>
@@ -412,17 +430,17 @@
                             <p class="editorial-p" data-i18n="mc.lead">Every connector is optional: nothing is activated until you install it in Extensions.</p>
 
                             <div class="grid-3">
-                                <div class="mcp-tile mcp-tile--google">
-                                    <div class="mcp-tile-head"><strong>Gmail</strong><span class="eyebrow eyebrow--green" data-i18n="mc.oauth">1-click OAuth</span></div>
-                                    <p data-i18n="mc.g1">Search, read, summarize your threads and draft replies with approval before sending.</p>
+                                <div class="mcp-tile">
+                                    <div class="mcp-tile-head"><strong>Dropbox</strong><span class="eyebrow eyebrow--green" data-i18n="mc.oauth">1-click OAuth</span></div>
+                                    <p data-i18n="mc.g1">Search, read and share files in your Dropbox cloud storage.</p>
                                 </div>
-                                <div class="mcp-tile mcp-tile--google">
-                                    <div class="mcp-tile-head"><strong>Google Calendar</strong><span class="eyebrow eyebrow--green" data-i18n="mc.oauth">1-click OAuth</span></div>
-                                    <p data-i18n="mc.g2">Check your availability, list events and schedule your meetings.</p>
+                                <div class="mcp-tile">
+                                    <div class="mcp-tile-head"><strong>Puppeteer</strong><span class="eyebrow eyebrow--green" data-i18n="mc.oauth">1-click OAuth</span></div>
+                                    <p data-i18n="mc.g2">Automate the browser: navigate, screenshot, scrape and test web pages.</p>
                                 </div>
-                                <div class="mcp-tile mcp-tile--google">
-                                    <div class="mcp-tile-head"><strong>Google Drive</strong><span class="eyebrow eyebrow--green" data-i18n="mc.oauth">1-click OAuth</span></div>
-                                    <p data-i18n="mc.g3">Find and browse your Google Drive documents right from your chats.</p>
+                                <div class="mcp-tile">
+                                    <div class="mcp-tile-head"><strong>Memory</strong><span class="eyebrow eyebrow--green" data-i18n="mc.oauth">1-click OAuth</span></div>
+                                    <p data-i18n="mc.g3">A persistent knowledge graph the assistant remembers across sessions.</p>
                                 </div>
                                 <div class="mcp-tile">
                                     <div class="mcp-tile-head"><strong>Notion &amp; Obsidian</strong><span class="eyebrow" data-i18n="mc.notes">Notes</span></div>
@@ -442,12 +460,12 @@
                         <!-- TRANSPARENCE GOOGLE BANNER -->
                         <section class="editorial-block section-defer">
                             <div class="privacy-callout">
-                                <span class="eyebrow" style="align-self:flex-start;background:var(--bg-primary);" data-i18n="gp.eyebrow">Google Workspace transparency</span>
-                                <h2 class="editorial-h2" style="margin:0;" data-i18n="gp.title">Where does your data go when you connect Google?</h2>
-                                <p class="editorial-p" style="margin:0;" data-i18n="gp.text">Check our dedicated page, which audits the Auralyne source code directly: exact scopes requested, AES-256-GCM token encryption in your OS vault, local processing, no third-party servers and 1-click revocation.</p>
+                                <span class="eyebrow" style="align-self:flex-start;background:var(--bg-primary);" data-i18n="gp.eyebrow">Privacy by design</span>
+                                <h2 class="editorial-h2" style="margin:0;" data-i18n="gp.title">Where does your data go?</h2>
+                                <p class="editorial-p" style="margin:0;" data-i18n="gp.text">No Auralyne server sees your chats: conversations, files and tokens stay on your machine. Connector tokens are encrypted in your OS vault and revocable in one click.</p>
                                 <div>
-                                    <a class="m-btn m-btn-primary" href="google-privacy.html">
-                                        <span data-i18n="gp.btn">Read the Google &amp; Privacy page</span>
+                                    <a class="m-btn m-btn-primary" href="privacy.html">
+                                        <span data-i18n="gp.btn">Read the privacy policy</span>
                                         <svg class="px-arrow" viewBox="0 0 30 30" fill="none" aria-hidden="true"><path d="M13 5H9V9H13V5Z" fill="currentColor"/><path d="M17 9H13V13H17V9Z" fill="currentColor"/><path d="M21 13H17V17H21V13Z" fill="currentColor"/><path d="M17 17H13V21H17V17Z" fill="currentColor"/><path d="M13 21H9V25H13V21Z" fill="currentColor"/></svg>
                                     </a>
                                 </div>
@@ -504,19 +522,19 @@
                                         </svg>
                                     </div>
                                     <div>
-                                        <h3 class="m-model-card-title">Google Workspace MCP</h3>
+                                        <h3 class="m-model-card-title" data-i18n="side.gTitle">MCP Connectors</h3>
                                         <span style="font-family:var(--font-mono);font-size:0.75rem;color:var(--text-muted);">OAuth 2.1 + PKCE</span>
                                     </div>
                                 </div>
                                 <div class="m-tag-row">
-                                    <span class="m-tag">Gmail</span>
-                                    <span class="m-tag">Calendar</span>
-                                    <span class="m-tag">Drive</span>
+                                    <span class="m-tag">GitHub</span>
+                                    <span class="m-tag">Notion</span>
+                                    <span class="m-tag">Dropbox</span>
                                     <span class="m-tag">AES-256-GCM</span>
                                 </div>
-                                <p class="m-card-desc" data-i18n="side.gDesc">Direct connection to Google's official servers. Tokens sealed in your OS vault.</p>
-                                <a class="m-btn m-btn-secondary" href="google-privacy.html" style="width:100%;">
-                                    <span data-i18n="side.gBtn">Read audit</span>
+                                <p class="m-card-desc" data-i18n="side.gDesc">Connect GitHub, Notion, Dropbox and more. Tokens sealed in your OS vault.</p>
+                                <a class="m-btn m-btn-secondary" href="privacy.html" style="width:100%;">
+                                    <span data-i18n="side.gBtn">Privacy policy</span>
                                     <svg class="px-arrow" viewBox="0 0 30 30" fill="none" aria-hidden="true"><path d="M13 5H9V9H13V5Z" fill="currentColor"/><path d="M17 9H13V13H17V9Z" fill="currentColor"/><path d="M21 13H17V17H21V13Z" fill="currentColor"/><path d="M17 17H13V21H17V17Z" fill="currentColor"/><path d="M13 21H9V25H13V21Z" fill="currentColor"/></svg>
                                 </a>
                             </div>
@@ -543,7 +561,6 @@
                 <div class="footer-col">
                     <h3 data-i18n="ft.hpriv">Privacy</h3>
                     <ul>
-                        <li><a href="google-privacy.html" data-i18n="ft.gdata">Google &amp; MCP data</a></li>
                         <li><a href="privacy.html" data-i18n="ft.priv">Privacy policy</a></li>
                         <li><a href="cookies.html" data-i18n="ft.cookies">Cookies</a></li>
                         <li><a href="legal-notice.html" data-i18n="ft.legal">Legal notice</a></li>

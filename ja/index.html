@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Auralyne — あなたのPCで動く、安心のローカルAI</title>
-    <meta name="description" content="Auralyne は Windows・Linux・macOS 向けの無料オープンソース AI デスクトップアプリです。PC 上でローカル LLM をオフライン実行 — 文書を読み、Gmail・Drive・カレンダーに接続する、ChatGPT のプライベートな代替。アカウントもサブスクも不要。">
+    <meta name="description" content="Auralyne は Windows・Linux・macOS 向けの無料オープンソース AI デスクトップアプリです。PC 上でローカル LLM をオフライン実行 — 文書を読み、あなたのお気に入りのアプリに接続する、ChatGPT のプライベートな代替。アカウントもサブスクも不要。">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
     <meta name="theme-color" content="#ddecd5" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#152114" media="(prefers-color-scheme: dark)">
@@ -49,6 +49,24 @@
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     <link rel="icon" type="image/png" href="../assets/auralyne-logo.png">
 
     <!-- Open Graph / Social Sharing -->
@@ -56,7 +74,7 @@
     <meta property="og:locale" content="ja_JP">
     <meta property="og:site_name" content="Auralyne">
     <meta property="og:title" content="Auralyne — あなたのPCで動く、安心のローカルAI">
-    <meta property="og:description" content="Auralyne は Windows・Linux・macOS 向けの無料オープンソース AI デスクトップアプリです。PC 上でローカル LLM をオフライン実行 — 文書を読み、Gmail・Drive・カレンダーに接続する、ChatGPT のプライベートな代替。アカウントもサブスクも不要。">
+    <meta property="og:description" content="Auralyne は Windows・Linux・macOS 向けの無料オープンソース AI デスクトップアプリです。PC 上でローカル LLM をオフライン実行 — 文書を読み、あなたのお気に入りのアプリに接続する、ChatGPT のプライベートな代替。アカウントもサブスクも不要。">
     <meta property="og:url" content="https://auralyne.github.io/ja/">
     <meta property="og:image" content="https://auralyne.github.io/assets/og-cover.png">
     <meta property="og:image:width" content="1200">
@@ -66,7 +84,7 @@
     <!-- Twitter / X Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Auralyne — あなたのPCで動く、安心のローカルAI">
-    <meta name="twitter:description" content="Auralyne は Windows・Linux・macOS 向けの無料オープンソース AI デスクトップアプリです。PC 上でローカル LLM をオフライン実行 — 文書を読み、Gmail・Drive・カレンダーに接続する、ChatGPT のプライベートな代替。アカウントもサブスクも不要。">
+    <meta name="twitter:description" content="Auralyne は Windows・Linux・macOS 向けの無料オープンソース AI デスクトップアプリです。PC 上でローカル LLM をオフライン実行 — 文書を読み、あなたのお気に入りのアプリに接続する、ChatGPT のプライベートな代替。アカウントもサブスクも不要。">
     <meta name="twitter:image" content="https://auralyne.github.io/assets/og-cover.png">
 
     <!-- Structured Data (Google Rich Results) -->
@@ -94,7 +112,7 @@
         "Built-in model marketplace with 1000+ GGUF models",
         "Auralyne Flow: desktop agent that controls mouse and keyboard",
         "Document tools for PDF, Word, Excel, PowerPoint, EPUB and SQLite",
-        "MCP connectors for Gmail, Google Drive and Google Calendar",
+        "MCP connectors for GitHub, Notion and other third-party services",
         "Conversation compaction and per-model context tiers",
         "Installable skills and workflow automation",
         "Works fully offline; optional BYOK for remote providers",
@@ -102,7 +120,7 @@
       ],
       "keywords": "local AI, local LLM, llama.cpp, GGUF, offline AI, private AI, desktop AI assistant, computer use agent, MCP, self-hosted AI, open source AI, run AI locally, no cloud",
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
-      "description": "Open-source desktop app that runs AI models locally on your computer via llama.cpp, includes the Auralyne Flow computer-use agent, document tools and MCP connectors for Gmail, Google Calendar and Google Drive. No account, no subscription, no telemetry."
+      "description": "Open-source desktop app that runs AI models locally on your computer via llama.cpp, includes the Auralyne Flow computer-use agent, document tools and MCP connectors for third-party services. No account, no subscription, no telemetry."
     }
     </script>
     <script type="application/ld+json">
@@ -189,7 +207,7 @@
                 <div class="hero-content">
                     <span class="eyebrow" data-i18n="hero.eyebrow">ローカルAI · オープンソース</span>
                     <h1 class="hero-title" data-i18n-html="hero.title">Auralyne.<br>手元で動く、あなたのAI。</h1>
-                    <p class="hero-lead" data-i18n-html="hero.lead">資料の読み込みからGmail・Drive・カレンダー連携まで、すべてPCの中で完結。無料・登録不要・完全プライベート。</p>
+                    <p class="hero-lead" data-i18n-html="hero.lead">資料との対話からお気に入りアプリとの連携まで、すべてPCの中で完結。無料・登録不要・完全プライベート。</p>
 
                     <div class="hero-actions">
                         <a class="m-btn m-btn-secondary hero-discover-btn" href="#decouvrir">
@@ -208,7 +226,7 @@
                     <div class="hero-meta-row">
                         <span data-i18n="hero.metaOs">Windows · Linux · macOS</span>
                         <span>·</span>
-                        <a href="google-privacy.html" style="text-decoration:underline;" data-i18n="hero.metaPrivacy">Google の透明性</a>
+                        <a href="privacy.html" style="text-decoration:underline;" data-i18n="hero.metaPrivacy">プライバシー</a>
                         <span>·</span>
                         <a href="https://github.com/auralyne/auralyne/releases/" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;" data-i18n="hero.metaReleases">GitHub リリース</a>
                     </div>
@@ -297,7 +315,7 @@
                                     <button type="button" class="zt-card" role="tab" aria-selected="false" data-tab-target="mcp">
                                         <span class="zt-card-num" data-i18n="zt.c2n">02</span>
                                         <strong data-i18n="zt.c2t">MCP 連携</strong>
-                                        <span class="zt-card-sub" data-i18n="zt.c2s">Gmail / Drive / 予定</span>
+                                        <span class="zt-card-sub" data-i18n="zt.c2s">GitHub / Notion / Dropbox</span>
                                     </button>
                                     <button type="button" class="zt-card" role="tab" aria-selected="false" data-tab-target="tools">
                                         <span class="zt-card-num" data-i18n="zt.c3n">03</span>
@@ -336,23 +354,23 @@
 
                                 <div class="tab-panel" data-tab-panel="mcp">
                                     <h3 data-i18n="zt.p2t">MCP: ワンクリックでアプリを接続</h3>
-                                    <p data-i18n="zt.p2p">メールや Drive 文書を確認してほしい？カタログを開いて接続をクリックするだけ。</p>
+                                    <p data-i18n="zt.p2p">GitHub の Issue やクラウドファイルを確認してほしい？カタログを開いて接続をクリックするだけ。</p>
                                     <div class="mini-grid">
                                         <div class="mini-item">
-                                            <strong data-i18n="zt.p2i1t">ガイド付き Google サインイン</strong>
+                                            <strong data-i18n="zt.p2i1t">ガイド付きサインイン</strong>
                                             <span data-i18n="zt.p2i1s">公式ブラウザサインインフロー。開発者設定ゼロ。</span>
                                         </div>
                                         <div class="mini-item">
                                             <strong data-i18n="zt.p2i2t">行動前に確認</strong>
-                                            <span data-i18n="zt.p2i2s">メール送信やイベント作成は必ずあなたの承認を求めます。</span>
+                                            <span data-i18n="zt.p2i2s">メッセージ送信やデータ変更は必ずあなたの承認を求めます。</span>
                                         </div>
                                         <div class="mini-item">
                                             <strong data-i18n="zt.p2i3t">必要時にロード</strong>
                                             <span data-i18n="zt.p2i3s">実際に使うコネクタだけが起動します。</span>
                                         </div>
                                         <div class="mini-item">
-                                            <strong data-i18n="zt.p2i4t">アドレス安全チェック</strong>
-                                            <span data-i18n="zt.p2i4s">送信前にメール宛先を二重チェックします。</span>
+                                            <strong data-i18n="zt.p2i4t">安全チェック</strong>
+                                            <span data-i18n="zt.p2i4s">呼び出しごとに引数と宛先を検証します。</span>
                                         </div>
                                     </div>
                                 </div>
@@ -385,8 +403,8 @@
                                     <p data-i18n="zt.p4p">普段どおりに聞くだけ — アシスタントが適切なプレイブックを自動で呼び出します。</p>
                                     <div class="mini-grid">
                                         <div class="mini-item">
-                                            <strong data-i18n="zt.p4i1t">メール＆Workspace</strong>
-                                            <span data-i18n="zt.p4i1s">常に完全な下書きを先に表示し、あなたのタイムゾーンを尊重。</span>
+                                            <strong data-i18n="zt.p4i1t">執筆とリサーチ</strong>
+                                            <span data-i18n="zt.p4i1s">丁寧に下書きし、出典を引用し、あなたのスタイルを尊重します。</span>
                                         </div>
                                         <div class="mini-item">
                                             <strong data-i18n="zt.p4i2t">50+ の専門分野</strong>
@@ -412,17 +430,17 @@
                             <p class="editorial-p" data-i18n="mc.lead">すべてのコネクタはオプション：拡張機能でインストールするまで何も有効になりません。</p>
 
                             <div class="grid-3">
-                                <div class="mcp-tile mcp-tile--google">
-                                    <div class="mcp-tile-head"><strong>Gmail</strong><span class="eyebrow eyebrow--green" data-i18n="mc.oauth">ワンクリック OAuth</span></div>
-                                    <p data-i18n="mc.g1">スレッドを検索・閲覧・要約し、送信前に承認を得て返信を下書き。</p>
+                                <div class="mcp-tile">
+                                    <div class="mcp-tile-head"><strong>Dropbox</strong><span class="eyebrow eyebrow--green" data-i18n="mc.oauth">ワンクリック OAuth</span></div>
+                                    <p data-i18n="mc.g1">Dropbox クラウドストレージ内のファイルを検索・閲覧・共有。</p>
                                 </div>
-                                <div class="mcp-tile mcp-tile--google">
-                                    <div class="mcp-tile-head"><strong>Google Calendar</strong><span class="eyebrow eyebrow--green" data-i18n="mc.oauth">ワンクリック OAuth</span></div>
-                                    <p data-i18n="mc.g2">空き時間を確認し、予定を一覧・ミーティングをスケジュール。</p>
+                                <div class="mcp-tile">
+                                    <div class="mcp-tile-head"><strong>Puppeteer</strong><span class="eyebrow eyebrow--green" data-i18n="mc.oauth">ワンクリック OAuth</span></div>
+                                    <p data-i18n="mc.g2">ブラウザを自動化：ナビゲート、スクリーンショット、スクレイピング、Webページのテスト。</p>
                                 </div>
-                                <div class="mcp-tile mcp-tile--google">
-                                    <div class="mcp-tile-head"><strong>Google Drive</strong><span class="eyebrow eyebrow--green" data-i18n="mc.oauth">ワンクリック OAuth</span></div>
-                                    <p data-i18n="mc.g3">チャットから直接 Google ドライブの文書を検索・閲覧。</p>
+                                <div class="mcp-tile">
+                                    <div class="mcp-tile-head"><strong>Memory</strong><span class="eyebrow eyebrow--green" data-i18n="mc.oauth">ワンクリック OAuth</span></div>
+                                    <p data-i18n="mc.g3">セッションをまたいでアシスタントが記憶する永続的なナレッジグラフ。</p>
                                 </div>
                                 <div class="mcp-tile">
                                     <div class="mcp-tile-head"><strong>Notion &amp; Obsidian</strong><span class="eyebrow" data-i18n="mc.notes">ノート</span></div>
@@ -442,12 +460,12 @@
                         <!-- TRANSPARENCE GOOGLE BANNER -->
                         <section class="editorial-block section-defer">
                             <div class="privacy-callout">
-                                <span class="eyebrow" style="align-self:flex-start;background:var(--bg-primary);" data-i18n="gp.eyebrow">Google Workspace の透明性</span>
-                                <h2 class="editorial-h2" style="margin:0;" data-i18n="gp.title">Google を接続するとデータはどこへ？</h2>
-                                <p class="editorial-p" style="margin:0;" data-i18n="gp.text">Auralyne のソースコードを直接監査する専用ページをご覧ください：正確なスコープ、OS 保管庫での AES-256-GCM トークン暗号化、ローカル処理、第三者サーバーなし、ワンクリック取り消し。</p>
+                                <span class="eyebrow" style="align-self:flex-start;background:var(--bg-primary);" data-i18n="gp.eyebrow">プライバシー・バイ・デザイン</span>
+                                <h2 class="editorial-h2" style="margin:0;" data-i18n="gp.title">あなたのデータの行き先は？</h2>
+                                <p class="editorial-p" style="margin:0;" data-i18n="gp.text">あなたのチャットを見る Auralyne サーバーはありません：会話、ファイル、トークンはすべてお使いのマシンに留まります。コネクタのトークンは OS の保管庫で暗号化され、ワンクリックで取り消せます。</p>
                                 <div>
-                                    <a class="m-btn m-btn-primary" href="google-privacy.html">
-                                        <span data-i18n="gp.btn">Google とプライバシーページを読む</span>
+                                    <a class="m-btn m-btn-primary" href="privacy.html">
+                                        <span data-i18n="gp.btn">プライバシーポリシーを読む</span>
                                         <svg class="px-arrow" viewBox="0 0 30 30" fill="none" aria-hidden="true"><path d="M13 5H9V9H13V5Z" fill="currentColor"/><path d="M17 9H13V13H17V9Z" fill="currentColor"/><path d="M21 13H17V17H21V13Z" fill="currentColor"/><path d="M17 17H13V21H17V17Z" fill="currentColor"/><path d="M13 21H9V25H13V21Z" fill="currentColor"/></svg>
                                     </a>
                                 </div>
@@ -504,19 +522,19 @@
                                         </svg>
                                     </div>
                                     <div>
-                                        <h3 class="m-model-card-title">Google Workspace MCP</h3>
+                                        <h3 class="m-model-card-title" data-i18n="side.gTitle">MCP コネクタ</h3>
                                         <span style="font-family:var(--font-mono);font-size:0.75rem;color:var(--text-muted);">OAuth 2.1 + PKCE</span>
                                     </div>
                                 </div>
                                 <div class="m-tag-row">
-                                    <span class="m-tag">Gmail</span>
-                                    <span class="m-tag">Calendar</span>
-                                    <span class="m-tag">Drive</span>
+                                    <span class="m-tag">GitHub</span>
+                                    <span class="m-tag">Notion</span>
+                                    <span class="m-tag">Dropbox</span>
                                     <span class="m-tag">AES-256-GCM</span>
                                 </div>
-                                <p class="m-card-desc" data-i18n="side.gDesc">Google 公式サーバーへの直接接続。トークンは OS の保管庫に封印。</p>
-                                <a class="m-btn m-btn-secondary" href="google-privacy.html" style="width:100%;">
-                                    <span data-i18n="side.gBtn">監査を読む</span>
+                                <p class="m-card-desc" data-i18n="side.gDesc">GitHub、Notion、Dropbox などに接続。トークンは OS の保管庫に封印。</p>
+                                <a class="m-btn m-btn-secondary" href="privacy.html" style="width:100%;">
+                                    <span data-i18n="side.gBtn">プライバシーポリシー</span>
                                     <svg class="px-arrow" viewBox="0 0 30 30" fill="none" aria-hidden="true"><path d="M13 5H9V9H13V5Z" fill="currentColor"/><path d="M17 9H13V13H17V9Z" fill="currentColor"/><path d="M21 13H17V17H21V13Z" fill="currentColor"/><path d="M17 17H13V21H17V17Z" fill="currentColor"/><path d="M13 21H9V25H13V21Z" fill="currentColor"/></svg>
                                 </a>
                             </div>
@@ -543,7 +561,6 @@
                 <div class="footer-col">
                     <h3 data-i18n="ft.hpriv">プライバシー</h3>
                     <ul>
-                        <li><a href="google-privacy.html" data-i18n="ft.gdata">Google・MCP データ</a></li>
                         <li><a href="privacy.html" data-i18n="ft.priv">プライバシーポリシー</a></li>
                         <li><a href="cookies.html" data-i18n="ft.cookies">Cookie</a></li>
                         <li><a href="legal-notice.html" data-i18n="ft.legal">法的情報</a></li>

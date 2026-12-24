@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Auralyne — 运行在你电脑上的私密本地 AI</title>
-    <meta name="description" content="Auralyne 是一款适用于 Windows、Linux 和 macOS 的免费开源 AI 桌面应用。在你的 PC 上离线运行本地 LLM——一个私密的 ChatGPT 替代品，可读取你的文档并连接 Gmail、Drive 和日历。无需账户，无需订阅。">
+    <meta name="description" content="Auralyne 是一款适用于 Windows、Linux 和 macOS 的免费开源 AI 桌面应用。在你的 PC 上离线运行本地 LLM——一个私密的 ChatGPT 替代品，可读取你的文档并连接你喜爱的应用。无需账户，无需订阅。">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
     <meta name="theme-color" content="#ddecd5" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#152114" media="(prefers-color-scheme: dark)">
@@ -49,6 +49,24 @@
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     <link rel="icon" type="image/png" href="../assets/auralyne-logo.png">
 
     <!-- Open Graph / Social Sharing -->
@@ -56,7 +74,7 @@
     <meta property="og:locale" content="zh_CN">
     <meta property="og:site_name" content="Auralyne">
     <meta property="og:title" content="Auralyne — 运行在你电脑上的私密本地 AI">
-    <meta property="og:description" content="Auralyne 是一款适用于 Windows、Linux 和 macOS 的免费开源 AI 桌面应用。在你的 PC 上离线运行本地 LLM——一个私密的 ChatGPT 替代品，可读取你的文档并连接 Gmail、Drive 和日历。无需账户，无需订阅。">
+    <meta property="og:description" content="Auralyne 是一款适用于 Windows、Linux 和 macOS 的免费开源 AI 桌面应用。在你的 PC 上离线运行本地 LLM——一个私密的 ChatGPT 替代品，可读取你的文档并连接你喜爱的应用。无需账户，无需订阅。">
     <meta property="og:url" content="https://auralyne.github.io/zh/">
     <meta property="og:image" content="https://auralyne.github.io/assets/og-cover.png">
     <meta property="og:image:width" content="1200">
@@ -66,7 +84,7 @@
     <!-- Twitter / X Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Auralyne — 运行在你电脑上的私密本地 AI">
-    <meta name="twitter:description" content="Auralyne 是一款适用于 Windows、Linux 和 macOS 的免费开源 AI 桌面应用。在你的 PC 上离线运行本地 LLM——一个私密的 ChatGPT 替代品，可读取你的文档并连接 Gmail、Drive 和日历。无需账户，无需订阅。">
+    <meta name="twitter:description" content="Auralyne 是一款适用于 Windows、Linux 和 macOS 的免费开源 AI 桌面应用。在你的 PC 上离线运行本地 LLM——一个私密的 ChatGPT 替代品，可读取你的文档并连接你喜爱的应用。无需账户，无需订阅。">
     <meta name="twitter:image" content="https://auralyne.github.io/assets/og-cover.png">
 
     <!-- Structured Data (Google Rich Results) -->
@@ -94,7 +112,7 @@
         "Built-in model marketplace with 1000+ GGUF models",
         "Auralyne Flow: desktop agent that controls mouse and keyboard",
         "Document tools for PDF, Word, Excel, PowerPoint, EPUB and SQLite",
-        "MCP connectors for Gmail, Google Drive and Google Calendar",
+        "MCP connectors for GitHub, Notion and other third-party services",
         "Conversation compaction and per-model context tiers",
         "Installable skills and workflow automation",
         "Works fully offline; optional BYOK for remote providers",
@@ -102,7 +120,7 @@
       ],
       "keywords": "local AI, local LLM, llama.cpp, GGUF, offline AI, private AI, desktop AI assistant, computer use agent, MCP, self-hosted AI, open source AI, run AI locally, no cloud",
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
-      "description": "Open-source desktop app that runs AI models locally on your computer via llama.cpp, includes the Auralyne Flow computer-use agent, document tools and MCP connectors for Gmail, Google Calendar and Google Drive. No account, no subscription, no telemetry."
+      "description": "Open-source desktop app that runs AI models locally on your computer via llama.cpp, includes the Auralyne Flow computer-use agent, document tools and MCP connectors for third-party services. No account, no subscription, no telemetry."
     }
     </script>
     <script type="application/ld+json">
@@ -189,7 +207,7 @@
                 <div class="hero-content">
                     <span class="eyebrow" data-i18n="hero.eyebrow">本地 AI · 开源免费</span>
                     <h1 class="hero-title" data-i18n-html="hero.title">Auralyne.<br>只属于你的本地 AI。</h1>
-                    <p class="hero-lead" data-i18n-html="hero.lead">直接用自己的电脑读取文档、连接 Gmail、Drive 或日历。无需账号、无需订阅，数据完全留在本地。</p>
+                    <p class="hero-lead" data-i18n-html="hero.lead">在电脑上直接与文件对话，并连接你喜爱的应用。本地 LLM 完全离线运行——免费、无需账号、100% 私密。</p>
 
                     <div class="hero-actions">
                         <a class="m-btn m-btn-secondary hero-discover-btn" href="#decouvrir">
@@ -208,7 +226,7 @@
                     <div class="hero-meta-row">
                         <span data-i18n="hero.metaOs">Windows · Linux · macOS</span>
                         <span>·</span>
-                        <a href="google-privacy.html" style="text-decoration:underline;" data-i18n="hero.metaPrivacy">Google 数据透明</a>
+                        <a href="privacy.html" style="text-decoration:underline;" data-i18n="hero.metaPrivacy">隐私</a>
                         <span>·</span>
                         <a href="https://github.com/auralyne/auralyne/releases/" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;" data-i18n="hero.metaReleases">GitHub 版本</a>
                     </div>
@@ -297,7 +315,7 @@
                                     <button type="button" class="zt-card" role="tab" aria-selected="false" data-tab-target="mcp">
                                         <span class="zt-card-num" data-i18n="zt.c2n">02</span>
                                         <strong data-i18n="zt.c2t">MCP 连接器</strong>
-                                        <span class="zt-card-sub" data-i18n="zt.c2s">Gmail / Drive / 日历</span>
+                                        <span class="zt-card-sub" data-i18n="zt.c2s">GitHub、Notion、Dropbox</span>
                                     </button>
                                     <button type="button" class="zt-card" role="tab" aria-selected="false" data-tab-target="tools">
                                         <span class="zt-card-num" data-i18n="zt.c3n">03</span>
@@ -336,23 +354,23 @@
 
                                 <div class="tab-panel" data-tab-panel="mcp">
                                     <h3 data-i18n="zt.p2t">MCP：一键连接你的应用</h3>
-                                    <p data-i18n="zt.p2p">想让 Auralyne 查邮件或 Drive 文档？打开目录，点击连接即可。</p>
+                                    <p data-i18n="zt.p2p">想让 Auralyne 查看你的 GitHub 问题或云端文件？打开目录，点击连接即可。</p>
                                     <div class="mini-grid">
                                         <div class="mini-item">
-                                            <strong data-i18n="zt.p2i1t">引导式 Google 登录</strong>
+                                            <strong data-i18n="zt.p2i1t">引导式登录</strong>
                                             <span data-i18n="zt.p2i1s">官方浏览器登录流程。零开发者配置。</span>
                                         </div>
                                         <div class="mini-item">
                                             <strong data-i18n="zt.p2i2t">行动前先询问</strong>
-                                            <span data-i18n="zt.p2i2s">发送邮件或创建事件总是需要你的批准。</span>
+                                            <span data-i18n="zt.p2i2s">发送消息或更改数据总是需要你的批准。</span>
                                         </div>
                                         <div class="mini-item">
                                             <strong data-i18n="zt.p2i3t">按需加载</strong>
                                             <span data-i18n="zt.p2i3s">只有你真正用到的连接器才会启动。</span>
                                         </div>
                                         <div class="mini-item">
-                                            <strong data-i18n="zt.p2i4t">地址安全检查</strong>
-                                            <span data-i18n="zt.p2i4s">发送前会对邮件收件人进行二次校验。</span>
+                                            <strong data-i18n="zt.p2i4t">安全检查</strong>
+                                            <span data-i18n="zt.p2i4s">每次调用前都会校验参数和收件人。</span>
                                         </div>
                                     </div>
                                 </div>
@@ -385,8 +403,8 @@
                                     <p data-i18n="zt.p4p">用平常的语言提问——助手会自动调用合适的手册。</p>
                                     <div class="mini-grid">
                                         <div class="mini-item">
-                                            <strong data-i18n="zt.p4i1t">邮件与 Workspace</strong>
-                                            <span data-i18n="zt.p4i1s">总是先给出完整草稿，并尊重你的时区。</span>
+                                            <strong data-i18n="zt.p4i1t">写作与研究</strong>
+                                            <span data-i18n="zt.p4i1s">谨慎起草、引用来源并尊重你的风格。</span>
                                         </div>
                                         <div class="mini-item">
                                             <strong data-i18n="zt.p4i2t">50+ 专长</strong>
@@ -412,17 +430,17 @@
                             <p class="editorial-p" data-i18n="mc.lead">每个连接器都是可选的：在你于扩展中安装之前，不会有任何内容被激活。</p>
 
                             <div class="grid-3">
-                                <div class="mcp-tile mcp-tile--google">
-                                    <div class="mcp-tile-head"><strong>Gmail</strong><span class="eyebrow eyebrow--green" data-i18n="mc.oauth">一键 OAuth</span></div>
-                                    <p data-i18n="mc.g1">搜索、阅读、总结你的邮件串，并在发送前经你批准起草回复。</p>
+                                <div class="mcp-tile">
+                                    <div class="mcp-tile-head"><strong>Dropbox</strong><span class="eyebrow eyebrow--green" data-i18n="mc.oauth">一键 OAuth</span></div>
+                                    <p data-i18n="mc.g1">在你的 Dropbox 云存储中搜索、阅读和共享文件。</p>
                                 </div>
-                                <div class="mcp-tile mcp-tile--google">
-                                    <div class="mcp-tile-head"><strong>Google Calendar</strong><span class="eyebrow eyebrow--green" data-i18n="mc.oauth">一键 OAuth</span></div>
-                                    <p data-i18n="mc.g2">查看你的空闲时间，列出事件并安排会议。</p>
+                                <div class="mcp-tile">
+                                    <div class="mcp-tile-head"><strong>Puppeteer</strong><span class="eyebrow eyebrow--green" data-i18n="mc.oauth">一键 OAuth</span></div>
+                                    <p data-i18n="mc.g2">自动化浏览器：导航、截图、抓取并测试网页。</p>
                                 </div>
-                                <div class="mcp-tile mcp-tile--google">
-                                    <div class="mcp-tile-head"><strong>Google Drive</strong><span class="eyebrow eyebrow--green" data-i18n="mc.oauth">一键 OAuth</span></div>
-                                    <p data-i18n="mc.g3">直接在对话中查找和浏览你的 Google 云端硬盘文档。</p>
+                                <div class="mcp-tile">
+                                    <div class="mcp-tile-head"><strong>Memory</strong><span class="eyebrow eyebrow--green" data-i18n="mc.oauth">一键 OAuth</span></div>
+                                    <p data-i18n="mc.g3">一个持久的知识图谱，助手可在会话间记住。</p>
                                 </div>
                                 <div class="mcp-tile">
                                     <div class="mcp-tile-head"><strong>Notion &amp; Obsidian</strong><span class="eyebrow" data-i18n="mc.notes">笔记</span></div>
@@ -442,12 +460,12 @@
                         <!-- TRANSPARENCE GOOGLE BANNER -->
                         <section class="editorial-block section-defer">
                             <div class="privacy-callout">
-                                <span class="eyebrow" style="align-self:flex-start;background:var(--bg-primary);" data-i18n="gp.eyebrow">Google Workspace 透明度</span>
-                                <h2 class="editorial-h2" style="margin:0;" data-i18n="gp.title">连接 Google 后你的数据去向何方？</h2>
-                                <p class="editorial-p" style="margin:0;" data-i18n="gp.text">查看我们专门的页面，它直接审计 Auralyne 源代码：确切的请求权限、OS 保险库中的 AES-256-GCM 令牌加密、本地处理、无第三方服务器、一键撤销。</p>
+                                <span class="eyebrow" style="align-self:flex-start;background:var(--bg-primary);" data-i18n="gp.eyebrow">隐私设计</span>
+                                <h2 class="editorial-h2" style="margin:0;" data-i18n="gp.title">你的数据去向何方？</h2>
+                                <p class="editorial-p" style="margin:0;" data-i18n="gp.text">没有任何 Auralyne 服务器看到你的对话：会话、文件和令牌都留在你的机器上。连接器令牌在系统保险库中加密，一键即可撤销。</p>
                                 <div>
-                                    <a class="m-btn m-btn-primary" href="google-privacy.html">
-                                        <span data-i18n="gp.btn">阅读 Google 与隐私页面</span>
+                                    <a class="m-btn m-btn-primary" href="privacy.html">
+                                        <span data-i18n="gp.btn">阅读隐私政策</span>
                                         <svg class="px-arrow" viewBox="0 0 30 30" fill="none" aria-hidden="true"><path d="M13 5H9V9H13V5Z" fill="currentColor"/><path d="M17 9H13V13H17V9Z" fill="currentColor"/><path d="M21 13H17V17H21V13Z" fill="currentColor"/><path d="M17 17H13V21H17V17Z" fill="currentColor"/><path d="M13 21H9V25H13V21Z" fill="currentColor"/></svg>
                                     </a>
                                 </div>
@@ -504,19 +522,19 @@
                                         </svg>
                                     </div>
                                     <div>
-                                        <h3 class="m-model-card-title">Google Workspace MCP</h3>
+                                        <h3 class="m-model-card-title" data-i18n="side.gTitle">MCP 连接器</h3>
                                         <span style="font-family:var(--font-mono);font-size:0.75rem;color:var(--text-muted);">OAuth 2.1 + PKCE</span>
                                     </div>
                                 </div>
                                 <div class="m-tag-row">
-                                    <span class="m-tag">Gmail</span>
-                                    <span class="m-tag">Calendar</span>
-                                    <span class="m-tag">Drive</span>
+                                    <span class="m-tag">GitHub</span>
+                                    <span class="m-tag">Notion</span>
+                                    <span class="m-tag">Dropbox</span>
                                     <span class="m-tag">AES-256-GCM</span>
                                 </div>
-                                <p class="m-card-desc" data-i18n="side.gDesc">直接连接 Google 官方服务器。令牌密封在你的系统保险库中。</p>
-                                <a class="m-btn m-btn-secondary" href="google-privacy.html" style="width:100%;">
-                                    <span data-i18n="side.gBtn">阅读审计</span>
+                                <p class="m-card-desc" data-i18n="side.gDesc">连接 GitHub、Notion、Dropbox 等更多服务。令牌密封在你的系统保险库中。</p>
+                                <a class="m-btn m-btn-secondary" href="privacy.html" style="width:100%;">
+                                    <span data-i18n="side.gBtn">隐私政策</span>
                                     <svg class="px-arrow" viewBox="0 0 30 30" fill="none" aria-hidden="true"><path d="M13 5H9V9H13V5Z" fill="currentColor"/><path d="M17 9H13V13H17V9Z" fill="currentColor"/><path d="M21 13H17V17H21V13Z" fill="currentColor"/><path d="M17 17H13V21H17V17Z" fill="currentColor"/><path d="M13 21H9V25H13V21Z" fill="currentColor"/></svg>
                                 </a>
                             </div>
@@ -543,7 +561,6 @@
                 <div class="footer-col">
                     <h3 data-i18n="ft.hpriv">隐私</h3>
                     <ul>
-                        <li><a href="google-privacy.html" data-i18n="ft.gdata">Google 与 MCP 数据</a></li>
                         <li><a href="privacy.html" data-i18n="ft.priv">隐私政策</a></li>
                         <li><a href="cookies.html" data-i18n="ft.cookies">Cookie</a></li>
                         <li><a href="legal-notice.html" data-i18n="ft.legal">法律声明</a></li>

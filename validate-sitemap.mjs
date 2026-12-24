@@ -104,7 +104,7 @@ export function validateSitemap({ live = false } = {}) {
         if (existsSync(dir)) walk(dir, `${lang}/`);
     }
     for (const f of ["index.html", "download.html", "contact.html", "privacy.html",
-        "cookies.html", "legal-notice.html", "google-privacy.html",
+        "cookies.html", "legal-notice.html",
         "features.html", "changelog.html", "blog.html"]) {
         const loc = f === "index.html" ? `${SITE}/` : `${SITE}/${f}`;
         if (existsSync(join(ROOT, f)) && !sitemapSet.has(loc)) orphans.push(loc);
