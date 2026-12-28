@@ -15,7 +15,10 @@
     <link rel="canonical" href="https://auralyne.github.io/metrics.html">
     <link rel="alternate" hreflang="en" href="https://auralyne.github.io/metrics.html">
     <link rel="alternate" hreflang="fr" href="https://auralyne.github.io/fr/metrics.html">
-    <link rel="alternate" hreflang="x-default" href="https://auralyne.github.io/metrics.html">
+    <link rel="alternate" hreflang="x-default" href="https://auralyne.github.io/metrics.html">
+
+
+
 
 
 
@@ -116,11 +119,14 @@
     </header>
 
     <main>
-        <section class="privacy-hero">
-            <div class="wrap">
+        <section class="page-hero">
+            <div id="wildlife-host" class="wildlife-host" aria-hidden="true"></div>
+            <div class="wrap hero-inner">
+                <div class="hero-content">
                 <span class="eyebrow" data-i18n="met.eyebrow">Live &amp; anonymous</span>
-                <h1 class="hero-title" style="max-width:22ch;margin-bottom:12px;" data-i18n="met.title">Usage metrics, in the open.</h1>
-                <p class="hero-lead" style="max-width:62ch;" data-i18n="met.lead">Everything Auralyne knows about its own usage, published live. Every number below is an aggregate of anonymous, bucketed submissions — no accounts, no identifiers, no tracking. A value only appears publicly after at least 5 contributions.</p>
+                <h1 class="hero-title" data-i18n="met.title">Usage metrics, in the open.</h1>
+                <p class="hero-lead" data-i18n="met.lead">Everything Auralyne knows about its own usage, published live. Every number below is an aggregate of anonymous, bucketed submissions — no accounts, no identifiers, no tracking. A value only appears publicly after at least 5 contributions.</p>
+                </div>
             </div>
         </section>
 
@@ -215,6 +221,7 @@
     </footer>
 
     <script defer src="i18n.js"></script>
+    <script defer src="wildlife-bundle.js"></script>
     <script defer src="app.js"></script>
     <script>
         // Live anonymous metrics from the telemetry Worker (aggregated, ≥5 contributions).
@@ -278,6 +285,7 @@
                 .then(function (d) {
                     if (!d || !d.stats || !d.stats.length) {
                         GRID.innerHTML = '<p class="editorial-p met-loading">' + esc(tr('met.empty')) + '</p>';
+                        KPIS.querySelectorAll('.kpi-num').forEach(function (el) { el.textContent = '0'; el.classList.remove('met-loading'); });
                         return;
                     }
                     var byMetric = {};
@@ -300,6 +308,7 @@
                 })
                 .catch(function () {
                     GRID.innerHTML = '<p class="editorial-p met-loading">' + esc(tr('met.err')) + '</p>';
+                    KPIS.querySelectorAll('.kpi-num').forEach(function (el) { el.textContent = '—'; el.classList.remove('met-loading'); });
                 });
         })();
     </script>

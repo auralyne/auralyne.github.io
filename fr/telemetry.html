@@ -95,11 +95,14 @@
     </header>
 
     <main>
-        <section class="privacy-hero">
-            <div class="wrap">
+        <section class="page-hero">
+            <div id="wildlife-host" class="wildlife-host" aria-hidden="true"></div>
+            <div class="wrap hero-inner">
+                <div class="hero-content">
                 <span class="eyebrow" data-i18n="tel.eyebrow">Transparence totale</span>
-                <h1 class="hero-title" style="max-width:22ch;margin-bottom:12px;" data-i18n="tel.title">La télémétrie anonyme, expliquée.</h1>
-                <p class="hero-lead" style="max-width:62ch;" data-i18n="tel.lead">Auralyne peut envoyer facultativement des statistiques d'usage anonymes pour nous aider à comprendre quelles configurations matérielles et logicielles les gens utilisent. Cette page décrit exactement ce qui est collecté, comment c'est anonymisé, comment fonctionne le consentement — et comment s'y opposer.</p>
+                <h1 class="hero-title" data-i18n="tel.title">La télémétrie anonyme, expliquée.</h1>
+                <p class="hero-lead" data-i18n="tel.lead">Auralyne peut envoyer facultativement des statistiques d'usage anonymes pour nous aider à comprendre quelles configurations matérielles et logicielles les gens utilisent. Cette page décrit exactement ce qui est collecté, comment c'est anonymisé, comment fonctionne le consentement — et comment s'y opposer.</p>
+                </div>
             </div>
         </section>
 
@@ -267,6 +270,7 @@
     </footer>
 
     <script defer src="../i18n.js"></script>
+    <script defer src="../wildlife-bundle.js"></script>
     <script defer src="../app.js"></script>
     <script>
         // Live public stats from the telemetry Worker (aggregated, ≥5 contributions).

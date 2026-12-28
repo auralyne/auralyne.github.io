@@ -15,7 +15,10 @@
     <link rel="canonical" href="https://auralyne.github.io/fr/metrics.html">
     <link rel="alternate" hreflang="en" href="https://auralyne.github.io/metrics.html">
     <link rel="alternate" hreflang="fr" href="https://auralyne.github.io/fr/metrics.html">
-    <link rel="alternate" hreflang="x-default" href="https://auralyne.github.io/metrics.html">
+    <link rel="alternate" hreflang="x-default" href="https://auralyne.github.io/metrics.html">
+
+
+
 
 
 
@@ -116,11 +119,14 @@
     </header>
 
     <main>
-        <section class="privacy-hero">
-            <div class="wrap">
+        <section class="page-hero">
+            <div id="wildlife-host" class="wildlife-host" aria-hidden="true"></div>
+            <div class="wrap hero-inner">
+                <div class="hero-content">
                 <span class="eyebrow" data-i18n="met.eyebrow">En direct &amp; anonyme</span>
-                <h1 class="hero-title" style="max-width:22ch;margin-bottom:12px;" data-i18n="met.title">Les métriques d'usage, en toute transparence.</h1>
-                <p class="hero-lead" style="max-width:62ch;" data-i18n="met.lead">Tout ce que Auralyne sait de sa propre utilisation, publié en direct. Chaque chiffre ci-dessous est un agrégat de soumissions anonymes et par fourchettes — pas de comptes, pas d'identifiants, pas de pistage. Une valeur n'apparaît publiquement qu'après au moins 5 contributions.</p>
+                <h1 class="hero-title" data-i18n="met.title">Les métriques d'usage, en toute transparence.</h1>
+                <p class="hero-lead" data-i18n="met.lead">Tout ce que Auralyne sait de sa propre utilisation, publié en direct. Chaque chiffre ci-dessous est un agrégat de soumissions anonymes et par fourchettes — pas de comptes, pas d'identifiants, pas de pistage. Une valeur n'apparaît publiquement qu'après au moins 5 contributions.</p>
+                </div>
             </div>
         </section>
 
@@ -215,6 +221,7 @@
     </footer>
 
     <script defer src="../i18n.js"></script>
+    <script defer src="../wildlife-bundle.js"></script>
     <script defer src="../app.js"></script>
     <script>
         // Live anonymous metrics from the telemetry Worker (aggregated, ≥5 contributions).
@@ -278,6 +285,7 @@
                 .then(function (d) {
                     if (!d || !d.stats || !d.stats.length) {
                         GRID.innerHTML = '<p class="editorial-p met-loading">' + esc(tr('met.empty')) + '</p>';
+                        KPIS.querySelectorAll('.kpi-num').forEach(function (el) { el.textContent = '0'; el.classList.remove('met-loading'); });
                         return;
                     }
                     var byMetric = {};
@@ -300,6 +308,7 @@
                 })
                 .catch(function () {
                     GRID.innerHTML = '<p class="editorial-p met-loading">' + esc(tr('met.err')) + '</p>';
+                    KPIS.querySelectorAll('.kpi-num').forEach(function (el) { el.textContent = '—'; el.classList.remove('met-loading'); });
                 });
         })();
     </script>
