@@ -10,7 +10,7 @@
     const RELEASES_URL = "https://github.com/auralyne/auralyne/releases/";
 
     const releaseState = {
-        version: "0.3.0",
+        version: "0.3.1",
         stars: "3",
         assets: {
             winExe: {

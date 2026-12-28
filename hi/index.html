@@ -115,7 +115,7 @@
       "alternateName": "Auralyne Flow",
       "applicationCategory": "ProductivityApplication",
       "operatingSystem": "Windows 10, Windows 11, Linux, macOS 13+ (Apple Silicon)",
-      "softwareVersion": "0.3.0",
+      "softwareVersion": "0.3.1",
       "license": "https://opensource.org/licenses/MIT",
       "url": "https://auralyne.github.io/",
       "downloadUrl": "https://github.com/auralyne/auralyne/releases/",
@@ -249,6 +249,19 @@
                         <a href="https://github.com/auralyne/auralyne/releases/" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;" data-i18n="hero.metaReleases">GitHub रिलीज़</a>
                     </div>
                 </div>
+            </div>
+        </section>
+
+        <!-- ==================== APP SCREENSHOT SHOWCASE ==================== -->
+        <section class="app-showcase" aria-label="Auralyne app preview">
+            <div class="wrap">
+                <figure style="margin:0;">
+                    <div class="app-showcase-frame">
+                        <img class="shot-light" src="../assets/screenshot-light.png" alt="Auralyne desktop workspace preview (light theme)" loading="eager" decoding="async">
+                        <img class="shot-dark" src="../assets/screenshot-dark.png" alt="Auralyne desktop workspace preview (dark theme)" loading="eager" decoding="async">
+                    </div>
+                    <figcaption class="app-showcase-cap">Auralyne Desktop — local chat, document tools, hardware-aware model picker and optional MCP connectors in one native window (follows your light/dark theme).</figcaption>
+                </figure>
             </div>
         </section>
 
@@ -441,37 +454,13 @@
                             </div>
                         </section>
 
-                        <!-- CONNECTORS GRID -->
+                        <!-- CONNECTORS SUMMARY -->
                         <section class="editorial-block section-defer" id="connecteurs">
                             <span class="eyebrow" data-i18n="mc.eyebrow">MCP इकोसिस्टम</span>
                             <h2 class="editorial-h2" data-i18n="mc.title">तैयार-कनेक्टर।</h2>
                             <p class="editorial-p" data-i18n="mc.lead">हर कनेक्टर वैकल्पिक है: जब तक आप इसे Extensions में इंस्टॉल नहीं करते, कुछ भी एक्टिवेट नहीं होता।</p>
-
-                            <div class="grid-3">
-                                <div class="mcp-tile">
-                                    <div class="mcp-tile-head"><strong>Dropbox</strong><span class="eyebrow eyebrow--green" data-i18n="mc.oauth">1-क्लिक OAuth</span></div>
-                                    <p data-i18n="mc.g1">अपने Dropbox क्लाउड स्टोरेज में फ़ाइलें खोजें, पढ़ें और साझा करें।</p>
-                                </div>
-                                <div class="mcp-tile">
-                                    <div class="mcp-tile-head"><strong>Puppeteer</strong><span class="eyebrow eyebrow--green" data-i18n="mc.oauth">1-क्लिक OAuth</span></div>
-                                    <p data-i18n="mc.g2">ब्राउज़र ऑटोमेट करें: नेविगेट करें, स्क्रीनशॉट लें, स्क्रैप करें और वेब पेज टेस्ट करें।</p>
-                                </div>
-                                <div class="mcp-tile">
-                                    <div class="mcp-tile-head"><strong>Memory</strong><span class="eyebrow eyebrow--green" data-i18n="mc.oauth">1-क्लिक OAuth</span></div>
-                                    <p data-i18n="mc.g3">एक स्थायी नॉलेज ग्राफ़ जिसे असिस्टेंट सेशन दर सेशन याद रखता है।</p>
-                                </div>
-                                <div class="mcp-tile">
-                                    <div class="mcp-tile-head"><strong>Notion &amp; Obsidian</strong><span class="eyebrow" data-i18n="mc.notes">नोट्स</span></div>
-                                    <p data-i18n="mc.n1">Notion पेज और लोकल Obsidian Markdown वॉल्ट।</p>
-                                </div>
-                                <div class="mcp-tile">
-                                    <div class="mcp-tile-head"><strong>GitHub, Git &amp; SQL</strong><span class="eyebrow" data-i18n="mc.dev">डेव</span></div>
-                                    <p data-i18n="mc.d1">रिपॉज़िटरी, पुल रिक्वेस्ट, PostgreSQL और SQLite डेटाबेस।</p>
-                                </div>
-                                <div class="mcp-tile">
-                                    <div class="mcp-tile-head"><strong>Canva, Figma, Arduino</strong><span class="eyebrow" data-i18n="mc.workshop">वर्कशॉप</span></div>
-                                    <p data-i18n="mc.w1">विज़ुअल डिज़ाइन, Blender 3D, Home Assistant और Arduino / ESP32 बोर्ड।</p>
-                                </div>
+                            <div class="download-actions">
+                                <a class="m-btn m-btn-secondary" href="/features.html"><span>Explore all connectors &amp; features</span></a>
                             </div>
                         </section>
 
@@ -489,55 +478,106 @@
                             <span class="eyebrow eyebrow--green" data-i18n="cmp.eyebrow">Honest comparison</span>
                             <h2 class="editorial-h2" data-i18n="cmp.title">How Auralyne compares to other local AI tools.</h2>
                             <p class="editorial-p" data-i18n="cmp.lead">Each tool excels at a different job. Pick the one that matches your workflow — here is where each stands today.</p>
-                            <div style="overflow-x:auto;border:1px solid var(--border-primary);border-radius:14px;background:var(--card-bg,rgba(128,128,128,.04));">
-                                <table style="width:100%;border-collapse:collapse;font-size:.88rem;min-width:680px;text-align:left;">
+                            <div class="cmp-wrap">
+                                <table class="cmp-table">
                                     <thead>
-                                        <tr style="border-bottom:1px solid var(--border-primary);">
-                                            <th style="padding:12px 14px;" data-i18n="cmp.colTool">Tool</th>
-                                            <th style="padding:12px 14px;" data-i18n="cmp.colLicense">License</th>
-                                            <th style="padding:12px 14px;" data-i18n="cmp.colFocus">Main strength</th>
-                                            <th style="padding:12px 14px;" data-i18n="cmp.colMcp">MCP</th>
-                                            <th style="padding:12px 14px;" data-i18n="cmp.colAgent">Desktop agent</th>
+                                        <tr>
+                                            <th>Critère / Feature</th>
+                                            <th class="is-auralyne">Auralyne</th>
+                                            <th>LM Studio</th>
+                                            <th>Ollama</th>
+                                            <th>Unsloth Studio</th>
+                                            <th>Strata</th>
                                         </tr>
                                     </thead>
                                     <tbody>
-                                        <tr style="border-bottom:1px solid var(--border-primary);">
-                                            <td style="padding:12px 14px;font-weight:600;">Auralyne</td>
-                                            <td style="padding:12px 14px;">MIT</td>
-                                            <td style="padding:12px 14px;" data-i18n="cmp.fAuralyne">All-in-one desktop workspace + docs + Flow</td>
-                                            <td style="padding:12px 14px;" data-i18n="cmp.mAuralyne">Built-in</td>
-                                            <td style="padding:12px 14px;" data-i18n="cmp.aAuralyne">Yes (Flow, Win)</td>
-                                        </tr>
-                                        <tr style="border-bottom:1px solid var(--border-primary);">
-                                            <td style="padding:12px 14px;font-weight:600;">LM Studio</td>
-                                            <td style="padding:12px 14px;" data-i18n="cmp.lLms">Proprietary (free use)</td>
-                                            <td style="padding:12px 14px;" data-i18n="cmp.fLms">Polished GUI, granular GPU tuning, MLX</td>
-                                            <td style="padding:12px 14px;" data-i18n="cmp.mLms">Built-in</td>
-                                            <td style="padding:12px 14px;">—</td>
-                                        </tr>
-                                        <tr style="border-bottom:1px solid var(--border-primary);">
-                                            <td style="padding:12px 14px;font-weight:600;">Ollama</td>
-                                            <td style="padding:12px 14px;">MIT</td>
-                                            <td style="padding:12px 14px;" data-i18n="cmp.fOllama">Headless daemon, CLI, API &amp; huge library</td>
-                                            <td style="padding:12px 14px;" data-i18n="cmp.mOllama">Via external client</td>
-                                            <td style="padding:12px 14px;">—</td>
-                                        </tr>
-                                        <tr style="border-bottom:1px solid var(--border-primary);">
-                                            <td style="padding:12px 14px;font-weight:600;">Unsloth Studio</td>
-                                            <td style="padding:12px 14px;">Apache 2.0 / AGPLv3</td>
-                                            <td style="padding:12px 14px;" data-i18n="cmp.fUnsloth">Fast local fine-tuning (LoRA/GRPO) + datasets</td>
-                                            <td style="padding:12px 14px;" data-i18n="cmp.mUnsloth">Tool calling</td>
-                                            <td style="padding:12px 14px;">—</td>
+                                        <tr>
+                                            <td>Open source</td>
+                                            <td class="is-auralyne"><span class="cmp-badge cmp-badge--good">✓ MIT</span></td>
+                                            <td><span class="cmp-badge cmp-badge--no">✕ Closed</span></td>
+                                            <td><span class="cmp-badge cmp-badge--good">✓ MIT</span></td>
+                                            <td><span class="cmp-badge cmp-badge--mid">~ Apache / AGPL</span></td>
+                                            <td><span class="cmp-badge cmp-badge--good">✓ MIT</span></td>
                                         </tr>
                                         <tr>
-                                            <td style="padding:12px 14px;font-weight:600;">Strata</td>
-                                            <td style="padding:12px 14px;">MIT</td>
-                                            <td style="padding:12px 14px;" data-i18n="cmp.fStrata">RAM/VRAM/NVMe split for huge MoE models</td>
-                                            <td style="padding:12px 14px;" data-i18n="cmp.mStrata">API compatible</td>
-                                            <td style="padding:12px 14px;">—</td>
+                                            <td>Facilité d'installation</td>
+                                            <td class="is-auralyne"><span class="cmp-badge cmp-badge--good">✓ Auto</span></td>
+                                            <td><span class="cmp-badge cmp-badge--good">✓ Très simple</span></td>
+                                            <td><span class="cmp-badge cmp-badge--mid">~ CLI-first</span></td>
+                                            <td><span class="cmp-badge cmp-badge--good">✓ Desktop/Web</span></td>
+                                            <td><span class="cmp-badge cmp-badge--mid">~ Tech</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td>Vitesse d'inférence</td>
+                                            <td class="is-auralyne"><span class="cmp-badge cmp-badge--good">✓ llama.cpp</span></td>
+                                            <td><span class="cmp-badge cmp-badge--good">✓ llama.cpp + MLX</span></td>
+                                            <td><span class="cmp-badge cmp-badge--good">✓ Rapide</span></td>
+                                            <td><span class="cmp-badge cmp-badge--good">✓ Triton + MLX</span></td>
+                                            <td><span class="cmp-badge cmp-badge--mid">~ NVMe split</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td>Recommandation auto GPU/RAM</td>
+                                            <td class="is-auralyne"><span class="cmp-badge cmp-badge--good">✓ Fit engine</span></td>
+                                            <td><span class="cmp-badge cmp-badge--good">✓ Oui</span></td>
+                                            <td><span class="cmp-badge cmp-badge--no">✕ Manuel</span></td>
+                                            <td><span class="cmp-badge cmp-badge--good">✓ Oui</span></td>
+                                            <td><span class="cmp-badge cmp-badge--mid">~ MoE</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td>Lecture de documents (PDF/Office)</td>
+                                            <td class="is-auralyne"><span class="cmp-badge cmp-badge--good">✓ Intégré</span></td>
+                                            <td><span class="cmp-badge cmp-badge--good">✓ RAG intégré</span></td>
+                                            <td><span class="cmp-badge cmp-badge--no">✕ Externe</span></td>
+                                            <td><span class="cmp-badge cmp-badge--mid">~ Datasets</span></td>
+                                            <td><span class="cmp-badge cmp-badge--no">✕ Non</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td>Connecteurs MCP</td>
+                                            <td class="is-auralyne"><span class="cmp-badge cmp-badge--good">✓ Natif</span></td>
+                                            <td><span class="cmp-badge cmp-badge--good">✓ Natif</span></td>
+                                            <td><span class="cmp-badge cmp-badge--no">✕ Bridge requis</span></td>
+                                            <td><span class="cmp-badge cmp-badge--mid">~ Tool calling</span></td>
+                                            <td><span class="cmp-badge cmp-badge--no">✕ Non</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td>Agent de bureau (souris/clavier)</td>
+                                            <td class="is-auralyne"><span class="cmp-badge cmp-badge--mid">~ Flow (Win)</span></td>
+                                            <td><span class="cmp-badge cmp-badge--no">✕ Non</span></td>
+                                            <td><span class="cmp-badge cmp-badge--no">✕ Non</span></td>
+                                            <td><span class="cmp-badge cmp-badge--no">✕ Non</span></td>
+                                            <td><span class="cmp-badge cmp-badge--no">✕ Non</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td>Fine-tuning local (LoRA / GRPO)</td>
+                                            <td class="is-auralyne"><span class="cmp-badge cmp-badge--no">✕ Non</span></td>
+                                            <td><span class="cmp-badge cmp-badge--no">✕ Non</span></td>
+                                            <td><span class="cmp-badge cmp-badge--no">✕ Non</span></td>
+                                            <td><span class="cmp-badge cmp-badge--good">✓ Leader</span></td>
+                                            <td><span class="cmp-badge cmp-badge--no">✕ Non</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td>Serveur API / headless</td>
+                                            <td class="is-auralyne"><span class="cmp-badge cmp-badge--no">✕ Desktop</span></td>
+                                            <td><span class="cmp-badge cmp-badge--good">✓ OpenAI API</span></td>
+                                            <td><span class="cmp-badge cmp-badge--good">✓ Référence</span></td>
+                                            <td><span class="cmp-badge cmp-badge--good">✓ OpenAI API</span></td>
+                                            <td><span class="cmp-badge cmp-badge--good">✓ OpenAI/Anth.</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td>Gros modèles MoE (RAM/NVMe)</td>
+                                            <td class="is-auralyne"><span class="cmp-badge cmp-badge--mid">~ RAM/VRAM</span></td>
+                                            <td><span class="cmp-badge cmp-badge--mid">~ RAM/VRAM</span></td>
+                                            <td><span class="cmp-badge cmp-badge--mid">~ RAM/VRAM</span></td>
+                                            <td><span class="cmp-badge cmp-badge--mid">~ RAM/VRAM</span></td>
+                                            <td><span class="cmp-badge cmp-badge--good">✓ Spécialiste</span></td>
                                         </tr>
                                     </tbody>
                                 </table>
+                            </div>
+                            <div class="cmp-legend">
+                                <span><span class="cmp-badge cmp-badge--good">✓</span> Point fort</span>
+                                <span><span class="cmp-badge cmp-badge--mid">~</span> Partiel / en cours</span>
+                                <span><span class="cmp-badge cmp-badge--no">✕</span> Absent / limité</span>
                             </div>
                             <p class="editorial-p" style="font-size:.82rem;opacity:.7;margin-top:10px;" data-i18n="cmp.note">Note: Auralyne is younger and has a smaller community than LM Studio or Ollama. If you only need a headless API server, choose Ollama; for fine-tuning, choose Unsloth; for running giant MoE models on NVMe, check out Strata.</p>
                         </section>
@@ -577,7 +617,7 @@
                                     </div>
                                     <div>
                                         <h3 class="m-model-card-title">Auralyne Desktop</h3>
-                                        <span style="font-family:var(--font-mono);font-size:0.75rem;color:var(--text-muted);" data-gh-version>v0.3.0</span>
+                                        <span style="font-family:var(--font-mono);font-size:0.75rem;color:var(--text-muted);" data-gh-version>v0.3.1</span>
                                     </div>
                                 </div>
                                 <div class="m-tag-row">
@@ -622,6 +662,26 @@
                                     <span data-i18n="side.gBtn">प्राइवेसी नीति</span>
                                     <svg class="px-arrow" viewBox="0 0 30 30" fill="none" aria-hidden="true"><path d="M13 5H9V9H13V5Z" fill="currentColor"/><path d="M17 9H13V13H17V9Z" fill="currentColor"/><path d="M21 13H17V17H21V13Z" fill="currentColor"/><path d="M17 17H13V21H17V17Z" fill="currentColor"/><path d="M13 21H9V25H13V21Z" fill="currentColor"/></svg>
                                 </a>
+                            </div>
+
+                            <div class="m-model-card">
+                                <div class="m-model-card-head">
+                                    <div>
+                                        <h3 class="m-model-card-title">Auralyne Flow &amp; Transparency</h3>
+                                        <span style="font-family:var(--font-mono);font-size:0.75rem;color:var(--text-muted);">MIT · Opt-in telemetry</span>
+                                    </div>
+                                </div>
+                                <div class="m-tag-row">
+                                    <span class="m-tag">Desktop agent</span>
+                                    <span class="m-tag">Esc ×2 / STOP</span>
+                                    <span class="m-tag">Local / BYOK</span>
+                                    <span class="m-tag">Live metrics</span>
+                                </div>
+                                <p class="m-card-desc">Inspect public opt-in usage stats, verify builds on GitHub, or read how Flow drives your screen safely.</p>
+                                <div style="display:flex;gap:8px;flex-direction:column;">
+                                    <a class="m-btn m-btn-secondary" href="/metrics.html" style="width:100%;"><span>Live metrics</span></a>
+                                    <a class="m-btn m-btn-secondary" href="/blog/auralyne-flow.html" style="width:100%;"><span>How Flow works</span></a>
+                                </div>
                             </div>
                         </div>
                     </aside>

@@ -2325,6 +2325,92 @@ html.dark .modal-dialog {
     margin: 0;
 }
 
+/* ==================== App screenshot showcase (under hero) ==================== */
+.app-showcase {
+    padding: clamp(32px, 5vw, 60px) 0 8px;
+    background: var(--bg-primary);
+}
+.app-showcase-frame {
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1px solid var(--border-primary);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.14);
+    background: var(--bg-secondary, #f5f4ef);
+}
+.app-showcase-frame img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+.app-showcase-frame .shot-dark { display: none; }
+html.dark .app-showcase-frame .shot-light { display: none; }
+html.dark .app-showcase-frame .shot-dark { display: block; }
+.app-showcase-cap {
+    text-align: center;
+    font-size: 0.86rem;
+    color: var(--text-muted);
+    margin: 14px auto 0;
+    max-width: 68ch;
+}
+
+/* ==================== Rich comparison matrix ==================== */
+.cmp-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--border-primary);
+    border-radius: 14px;
+    background: var(--card-bg, rgba(128, 128, 128, 0.04));
+}
+.cmp-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.86rem;
+    min-width: 720px;
+    text-align: center;
+}
+.cmp-table th,
+.cmp-table td {
+    padding: 11px 12px;
+    border-bottom: 1px solid var(--border-primary);
+    border-right: 1px solid var(--border-primary);
+    vertical-align: middle;
+}
+.cmp-table th:last-child,
+.cmp-table td:last-child { border-right: none; }
+.cmp-table tbody tr:last-child td { border-bottom: none; }
+.cmp-table th:first-child,
+.cmp-table td:first-child { text-align: left; font-weight: 600; }
+.cmp-table thead th {
+    font-family: var(--font-display);
+    font-size: 0.85rem;
+    background: rgba(128, 128, 128, 0.06);
+}
+.cmp-table th.is-auralyne,
+.cmp-table td.is-auralyne { background: rgba(61, 154, 80, 0.08); }
+.cmp-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+.cmp-badge--good { background: rgba(46, 160, 67, 0.16); color: #227a34; }
+.cmp-badge--mid  { background: rgba(210, 153, 34, 0.18); color: #9a6700; }
+.cmp-badge--no   { background: rgba(218, 54, 51, 0.14); color: #b62324; }
+html.dark .cmp-badge--good { color: #56d364; }
+html.dark .cmp-badge--mid  { color: #e3b341; }
+html.dark .cmp-badge--no   { color: #ff7b72; }
+.cmp-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 12px 0 6px;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
 /* ==================== Compact page hero (subpages) ==================== */
 .page-hero {
     position: relative;
