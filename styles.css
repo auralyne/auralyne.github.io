@@ -2331,7 +2331,7 @@ html.dark .modal-dialog {
     grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
     gap: 24px;
     align-items: center;
-    margin: 22px 0 34px;
+    margin: 26px 0 42px;
 }
 .app-showcase-frame {
     display: block;
