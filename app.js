@@ -10,7 +10,7 @@
     const RELEASES_URL = "https://github.com/auralyne/auralyne/releases/";
 
     const releaseState = {
-        version: "0.1.35",
+        version: "0.3.0",
         stars: "3",
         assets: {
             winExe: {
@@ -19,9 +19,9 @@
                 size: 18107354
             },
             winMsi: {
-                name: "Auralyne_0.1.35_x64_en-US.msi",
-                url: "https://github.com/auralyne/auralyne/releases/download/auralyne-release-0.1.35/Auralyne_0.1.35_x64_en-US.msi",
-                size: 22794240
+                name: "Auralyne_0.3.0_x64_en-US.msi",
+                url: "https://github.com/auralyne/auralyne/releases/download/auralyne-release-0.3.0/Auralyne_0.3.0_x64_en-US.msi",
+                size: 18400000
             },
             linuxAppImage: {
                 name: "Auralyne.AppImage",
