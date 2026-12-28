@@ -2325,32 +2325,68 @@ html.dark .modal-dialog {
     margin: 0;
 }
 
-/* ==================== App screenshot showcase (under hero) ==================== */
-.app-showcase {
-    padding: clamp(32px, 5vw, 60px) 0 8px;
-    background: var(--bg-primary);
+/* ==================== App screenshot showcase (inline editorial) ==================== */
+.app-showcase-inline {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: 24px;
+    align-items: center;
+    margin: 22px 0 34px;
 }
 .app-showcase-frame {
-    border-radius: 18px;
+    display: block;
+    border-radius: 14px;
     overflow: hidden;
     border: 1px solid var(--border-primary);
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.14);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.1);
     background: var(--bg-secondary, #f5f4ef);
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+}
+.app-showcase-frame:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 44px rgba(0, 0, 0, 0.16);
 }
 .app-showcase-frame img {
     display: block;
     width: 100%;
     height: auto;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.app-showcase-frame:hover img {
+    transform: scale(1.025);
 }
 .app-showcase-frame .shot-dark { display: none; }
 html.dark .app-showcase-frame .shot-light { display: none; }
 html.dark .app-showcase-frame .shot-dark { display: block; }
-.app-showcase-cap {
-    text-align: center;
-    font-size: 0.86rem;
-    color: var(--text-muted);
-    margin: 14px auto 0;
-    max-width: 68ch;
+.app-showcase-info h3 {
+    font-family: var(--font-display);
+    font-size: 1.18rem;
+    font-weight: 600;
+    margin: 8px 0 8px;
+}
+.app-showcase-info p {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    line-height: 1.55;
+    margin: 0 0 12px;
+}
+.app-showcase-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 6px;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+.app-showcase-list li::before {
+    content: "— ";
+    color: #5b9a43;
+    font-weight: 700;
+}
+html.dark .app-showcase-list li::before { color: #8bc176; }
+@media (max-width: 780px) {
+    .app-showcase-inline { grid-template-columns: 1fr; gap: 16px; }
 }
 
 /* ==================== Rich comparison matrix (editorial) ==================== */
