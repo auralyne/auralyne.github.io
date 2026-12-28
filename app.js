@@ -602,6 +602,27 @@
         initModal();
         initZeroTechTabs();
         initThemeAndMenu();
+        // Anonymous download counter: one aggregate ping per click on a
+        // real release-asset link/button — platform only, no identifiers,
+        // failures are silent. Covers the Windows SmartScreen modal links
+        // too (they live outside #download-card).
+        document.addEventListener("click", (e) => {
+            const el = e.target.closest && e.target.closest("a, button");
+            if (!el) return;
+            const href = el.getAttribute("href") || "";
+            const isAsset =
+                el.id === "btn-download-win" ||
+                (href.includes("auralyne/auralyne/releases") && href.includes("/download/"));
+            if (!isAsset) return;
+            const platform =
+                currentOS === "macos" ? "macOS" : currentOS === "linux" ? "Linux" : "Windows";
+            fetch("https://auralyne-telemetry.contact-auralyne.workers.dev/v1/telemetry", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ metrics: { download_platform: platform } }),
+                keepalive: true,
+            }).catch(() => {});
+        });
         hydrateFromGitHub();
         window.addEventListener("auralyne-lang-change", renderDownloadCard);
     });

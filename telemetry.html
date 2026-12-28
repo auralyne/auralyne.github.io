@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Telemetry policy — Auralyne</title>
+    <meta name="description" content="Auralyne optional anonymous telemetry: exactly what is collected, how it is anonymized, how consent works, and how to opt out.">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+    <meta name="theme-color" content="#ddecd5" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#152114" media="(prefers-color-scheme: dark)">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), interest-cohort=(), browsing-topics=()">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://api.github.com https://auralyne-telemetry.contact-auralyne.workers.dev; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests;">
+    <link rel="canonical" href="https://auralyne.github.io/telemetry.html">
+    <link rel="alternate" hreflang="en" href="https://auralyne.github.io/telemetry.html">
+    <link rel="alternate" hreflang="fr" href="https://auralyne.github.io/fr/telemetry.html">
+    <link rel="alternate" hreflang="x-default" href="https://auralyne.github.io/telemetry.html">
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Auralyne">
+    <meta property="og:title" content="Telemetry policy — Auralyne">
+    <meta property="og:description" content="Auralyne optional anonymous telemetry: exactly what is collected, how it is anonymized, how consent works, and how to opt out.">
+    <meta property="og:url" content="https://auralyne.github.io/telemetry.html">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "inLanguage": "en",
+      "@type": "WebPage",
+      "name": "Auralyne telemetry policy",
+      "description": "Optional anonymous usage telemetry in Auralyne: categories, anonymization, consent and opt-out.",
+      "url": "https://auralyne.github.io/telemetry.html",
+      "isPartOf": { "@type": "WebSite", "name": "Auralyne", "url": "https://auralyne.github.io/" },
+      "about": { "@type": "SoftwareApplication", "name": "Auralyne", "applicationCategory": "ProductivityApplication", "operatingSystem": "Windows, Linux, macOS", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" } }
+    }
+    </script>
+
+    <link rel="dns-prefetch" href="https://api.github.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem("auralyne_site_theme");
+                var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+                if (saved === "dark" || (saved !== "light" && prefersDark)) {
+                    document.documentElement.classList.add("dark");
+                }
+            } catch (_) {}
+        })();
+    </script>
+</head>
+<body data-page="telemetry" data-i18n-title="off">
+    <!-- Floating Header -->
+    <header class="site-header">
+        <div class="nav-inner">
+            <a href="index.html" class="brand">
+                <img src="assets/auralyne-logo.png" alt="Logo Auralyne" width="28" height="28" decoding="async">
+                <span>Auralyne</span>
+            </a>
+
+            <nav class="nav-links" id="nav-links" aria-label="Main navigation">
+                <a href="index.html#decouvrir" data-i18n="nav.discover">Explore</a>
+                <a href="download.html" data-i18n="nav.download">Download</a>
+                <a href="features.html" data-i18n="nav.features">Features</a>
+                <a href="blog.html" data-i18n="nav.blog">Blog</a>
+            </nav>
+
+            <div class="nav-actions">
+                <select id="lang-select" class="lang-select" aria-label="Language">
+                    <option value="fr">FR</option>
+                    <option value="en">EN</option>
+                    <option value="es">ES</option>
+                    <option value="de">DE</option>
+                    <option value="pt">PT</option>
+                    <option value="hi">हिं</option>
+                    <option value="zh">中文</option>
+                    <option value="ja">日本語</option>
+                </select>
+                <button type="button" class="icon-btn" id="theme-toggle-btn" title="Toggle light / dark" aria-label="Toggle light / dark">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+                </button>
+                <a class="m-btn m-btn-primary" style="height:36px;padding:0 14px;font-size:0.84rem;" href="https://github.com/auralyne/auralyne" target="_blank" rel="noopener noreferrer">
+                    <span>GitHub</span>
+                    <svg class="px-arrow" viewBox="0 0 30 30" fill="none" aria-hidden="true"><path d="M13 5H9V9H13V5Z" fill="currentColor"/><path d="M17 9H13V13H17V9Z" fill="currentColor"/><path d="M21 13H17V17H21V13Z" fill="currentColor"/><path d="M17 17H13V21H17V17Z" fill="currentColor"/><path d="M13 21H9V25H13V21Z" fill="currentColor"/></svg>
+                </a>
+                <button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="Menu" aria-expanded="false">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="privacy-hero">
+            <div class="wrap">
+                <span class="eyebrow" data-i18n="tel.eyebrow">Full transparency</span>
+                <h1 class="hero-title" style="max-width:22ch;margin-bottom:12px;" data-i18n="tel.title">Anonymous telemetry, explained.</h1>
+                <p class="hero-lead" style="max-width:62ch;" data-i18n="tel.lead">Auralyne can optionally send anonymous usage statistics to help us understand which hardware and software configurations people run. This page describes exactly what is collected, how it is anonymized, how consent works — and how to opt out.</p>
+            </div>
+        </section>
+
+        <div class="section-band">
+            <div class="wrap" style="max-width:960px;">
+
+                <!-- 1. What & why -->
+                <section class="editorial-block" id="what">
+                    <span class="eyebrow">01</span>
+                    <h2 class="editorial-h2" data-i18n="tel.s1t">What is it for?</h2>
+                    <p class="editorial-p" data-i18n="tel.s1p1">Auralyne runs large language models on your own hardware. To recommend the right models, quantizations and context sizes, we need to know what configurations people actually use — for example whether most users have 8 GB or 24 GB of VRAM.</p>
+                    <p class="editorial-p" data-i18n="tel.s1p2">Telemetry answers that question with coarse, aggregated statistics. It is strictly optional: the app works identically with telemetry fully disabled.</p>
+                </section>
+
+                <!-- 2. What's collected -->
+                <section class="editorial-block" id="collected">
+                    <span class="eyebrow">02</span>
+                    <h2 class="editorial-h2" data-i18n="tel.s2t">What is collected?</h2>
+                    <p class="editorial-p" data-i18n="tel.s2p">Only the categories you explicitly enable are ever sent. Each one maps to a single allowlisted metric — values are buckets or enum strings, never raw measurements:</p>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th data-i18n="tel.thCat">Category</th>
+                                <th data-i18n="tel.thMetric">Metric sent</th>
+                                <th data-i18n="tel.thValues">Possible values</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td data-i18n="tel.c1name">GPU vendor</td><td><code>gpu_vendor</code></td><td data-i18n="tel.c1val">NVIDIA, AMD, Intel, Apple, Other</td></tr>
+                            <tr><td data-i18n="tel.c2name">Operating system</td><td><code>operating_system</code></td><td data-i18n="tel.c2val">Windows, Linux, macOS</td></tr>
+                            <tr><td data-i18n="tel.c3name">Inference backend</td><td><code>backend</code></td><td data-i18n="tel.c3val">llama.cpp, API</td></tr>
+                            <tr><td data-i18n="tel.c4name">Model family</td><td><code>model_family</code></td><td data-i18n="tel.c4val">Qwen, Llama, Gemma, Mistral, DeepSeek, Other</td></tr>
+                            <tr><td data-i18n="tel.c5name">GPU memory range</td><td><code>gpu_vram_bucket</code></td><td data-i18n="tel.c5val">&lt;8GB, 8-12GB, 12-16GB, 16-24GB, 24-48GB, 48GB+, Unknown</td></tr>
+                            <tr><td data-i18n="tel.c6name">Memory range</td><td><code>system_ram_bucket</code></td><td data-i18n="tel.c6val">&lt;8GB, 8-16GB, 16-32GB, 32-64GB, 64GB+, Unknown</td></tr>
+                            <tr><td data-i18n="tel.c7name">App version</td><td><code>app_version</code></td><td data-i18n="tel.c7val">major.minor only (e.g. 0.2)</td></tr>
+                            <tr><td data-i18n="tel.c8name">Daily usage time</td><td><code>usage_time_bucket</code></td><td data-i18n="tel.c8val">&lt;15min, 15-30min, 30-60min, 1-2h, 2-4h, 4h+</td></tr>
+                            <tr><td data-i18n="tel.c9name">Error reports</td><td><code>error_category</code></td><td data-i18n="tel.c9val">spawn_fail, model_load, api_error, mcp_error, tool_error, network, other</td></tr>
+                            <tr><td data-i18n="tel.c10name">Install count</td><td><code>activation</code></td><td data-i18n="tel.c10val">install — sent once ever, never again</td></tr>
+                            <tr><td data-i18n="tel.c11name">Download platform</td><td><code>download_platform</code></td><td data-i18n="tel.c11val">Windows, Linux, macOS, Other — sent by the website when a download button is clicked, no app consent involved</td></tr>
+                        </tbody>
+                    </table>
+                    <p class="editorial-p" data-i18n-html="tel.s2note">In addition, a single anonymous ping (<code>activation</code>) rides along with the very first telemetry submission to count installs. It is sent <strong>once per installation and never again</strong> — there is no way to recognize a returning install.</p>
+                </section>
+
+                <!-- 3. Never collected -->
+                <section class="editorial-block" id="never">
+                    <span class="eyebrow">03</span>
+                    <h2 class="editorial-h2" data-i18n="tel.s3t">What is never collected?</h2>
+                    <ul class="editorial-list">
+                        <li data-i18n="tel.n1">Your conversations, prompts and AI responses</li>
+                        <li data-i18n="tel.n2">Files, documents or anything you attach</li>
+                        <li data-i18n="tel.n3">Local paths, file names or directory structure</li>
+                        <li data-i18n="tel.n4">Usernames, email addresses, account or machine identifiers</li>
+                        <li data-i18n="tel.n5">API keys, tokens or any credential</li>
+                        <li data-i18n="tel.n6">Hardware serial numbers or exact component values</li>
+                        <li data-i18n="tel.n7">Error messages or stack traces — only the error category code</li>
+                        <li data-i18n="tel.n8">Your IP address inside the payload (it is only used transiently by Cloudflare's rate limiter, never stored in our database)</li>
+                    </ul>
+                </section>
+
+                <!-- 4. Anonymization -->
+                <section class="editorial-block" id="anonymization">
+                    <span class="eyebrow">04</span>
+                    <h2 class="editorial-h2" data-i18n="tel.s4t">How anonymization works</h2>
+                    <p class="editorial-p" data-i18n-html="tel.s4p1">Anonymization happens <strong>on your machine</strong>, before anything is sent. The app maps every measurement to a coarse bucket or allowlisted enum value locally — exact VRAM sizes, RAM amounts, timestamps and model file names never leave the device.</p>
+                    <p class="editorial-p" data-i18n-html="tel.s4p2">On the server side, submissions are aggregated into daily counters on Cloudflare D1. A value is only published publicly once it has at least <strong>5 contributions</strong>, so no single user can be singled out. There is no installation ID, no account, and no way to link two submissions to the same person.</p>
+                    <p class="editorial-p" data-i18n-html="tel.s4p3">One honest caveat: the backend increments counters on every submission and does not deduplicate users — "5 contributions" means 5 submissions, which may come from fewer people. We prefer this over any form of tracking.</p>
+                </section>
+
+                <!-- 5. Consent -->
+                <section class="editorial-block" id="consent">
+                    <span class="eyebrow">05</span>
+                    <h2 class="editorial-h2" data-i18n="tel.s5t">How consent works</h2>
+                    <p class="editorial-p" data-i18n-html="tel.s5p1">On first launch — and on upgrade from a version that predates telemetry — Auralyne shows a consent dialog. Every category is <strong>off by default</strong>, including when you choose "Customize". You can accept all, decline all, or pick individual categories; declining is exactly as easy as accepting.</p>
+                    <p class="editorial-p" data-i18n-html="tel.s5p2">Your choice is stored locally in the app's database with a schema version. If a future version adds a new category, it stays disabled until you explicitly enable it — upgrades never silently expand what is sent. You can review or revoke every category at any time in <strong>Settings → Privacy</strong>.</p>
+                </section>
+
+                <!-- 6. Transport -->
+                <section class="editorial-block" id="transport">
+                    <span class="eyebrow">06</span>
+                    <h2 class="editorial-h2" data-i18n="tel.s6t">How data is sent</h2>
+                    <p class="editorial-p" data-i18n="tel.s6p">Statistics travel over HTTPS only, at most once every 24 hours, in a single small JSON request to a Cloudflare Worker — and only when a value actually changed or a week has passed since the last send, so unchanged configurations are never counted twice. Before sending, the app checks connectivity — offline means no request is attempted and nothing is queued. There are no retry loops, no background queue of your data, and no send ever happens before your consent is loaded and verified. Error reports are event-driven but deduplicated: each error category is sent at most once per day, spaced at least 30 seconds apart.</p>
+                </section>
+
+                <!-- 7. Public stats -->
+                <section class="editorial-block" id="stats">
+                    <span class="eyebrow">07</span>
+                    <h2 class="editorial-h2" data-i18n="tel.s7t">Public statistics</h2>
+                    <p class="editorial-p" data-i18n-html="tel.s7p">Aggregated results are public as raw JSON at <a href="https://auralyne-telemetry.contact-auralyne.workers.dev/v1/stats" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">auralyne-telemetry.contact-auralyne.workers.dev/v1/stats</a>. Values appear only after reaching 5 contributions.</p>
+                    <div id="telemetry-live-stats" style="margin-top:16px;">
+                        <p class="editorial-p" data-i18n="tel.s7loading">Loading public stats…</p>
+                    </div>
+                </section>
+
+                <section class="editorial-block">
+                    <div class="download-actions" style="margin-top:20px;">
+                        <a class="m-btn m-btn-primary" href="privacy.html">
+                            <span data-i18n="tel.backpriv">Privacy policy</span>
+                            <svg class="px-arrow" viewBox="0 0 30 30" fill="none" aria-hidden="true"><path d="M13 5H9V9H13V5Z" fill="currentColor"/><path d="M17 9H13V13H17V9Z" fill="currentColor"/><path d="M21 13H17V17H21V13Z" fill="currentColor"/><path d="M17 17H13V21H17V17Z" fill="currentColor"/><path d="M13 21H9V25H13V21Z" fill="currentColor"/></svg>
+                        </a>
+                        <a class="m-btn m-btn-secondary" href="contact.html">
+                            <span data-i18n="nav.contact">nav.contact</span>
+                        </a>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>Auralyne</h3>
+                    <ul>
+                        <li><a href="features.html" data-i18n="nav.features">Features</a></li>
+                        <li><a href="download.html" data-i18n="nav.download">Download</a></li>
+                        <li><a href="blog.html" data-i18n="nav.blog">Blog</a></li>
+                        <li><a href="changelog.html" data-i18n="ft.changelog">Changelog</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3 data-i18n="ft.hpriv">Privacy</h3>
+                    <ul>
+                        <li><a href="privacy.html" data-i18n="ft.priv">Privacy policy</a></li>
+                        <li><a href="telemetry.html" data-i18n="ft.telemetry">Telemetry</a></li>
+                        <li><a href="metrics.html" data-i18n="ft.metrics">Metrics</a></li>
+                        <li><a href="cookies.html" data-i18n="ft.cookies">Cookies</a></li>
+                        <li><a href="legal-notice.html" data-i18n="ft.legal">Legal notice</a></li>
+                        <li><a href="terms.html" data-i18n="ft.terms">Terms of service</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Open Source</h3>
+                    <ul>
+                        <li><a href="https://github.com/auralyne/auralyne" target="_blank" rel="noopener noreferrer" data-i18n="ft.ghrepo">GitHub repo</a></li>
+                        <li><a href="https://github.com/auralyne/auralyne/releases/" target="_blank" rel="noopener noreferrer" data-i18n="ft.releases">Releases</a></li>
+                        <li><a href="https://github.com/auralyne/auralyne/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer" data-i18n="ft.sec">Security policy</a></li>
+                        <li><a href="https://github.com/auralyne/auralyne/issues" target="_blank" rel="noopener noreferrer" data-i18n="ft.bug">Report a bug</a></li>
+                        <li><a href="contact.html" data-i18n="ft.contact">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+
+        <div class="footer-bottom">
+            <div class="wrap footer-bottom-inner">
+                <span data-i18n="ft.note">Auralyne · Local AI. Real hardware. Your ideas. (Built by Jorel · MIT License)</span>
+                <span><span data-gh-version>v0.1.35</span> · <span data-gh-stars>3</span> ★ on GitHub</span>
+            </div>
+        </div>
+
+        <div class="mistral-spectrum" aria-hidden="true">
+            <div class="spectrum-band spectrum-band--1"></div>
+            <div class="spectrum-band spectrum-band--2"></div>
+            <div class="spectrum-band spectrum-band--3">
+                <svg class="spectrum-pixel-sprout" width="44" height="40" viewBox="0 0 44 40" fill="none">
+                    <rect x="18" y="16" width="8" height="24" fill="#101013"/>
+                    <rect x="4" y="12" width="14" height="8" fill="#101013"/>
+                    <rect x="26" y="4" width="14" height="8" fill="#101013"/>
+                    <rect x="22" y="12" width="8" height="6" fill="#101013"/>
+                </svg>
+            </div>
+            <div class="spectrum-band spectrum-band--4"></div>
+        </div>
+    </footer>
+
+    <script defer src="i18n.js"></script>
+    <script defer src="app.js"></script>
+    <script>
+        // Live public stats from the telemetry Worker (aggregated, ≥5 contributions).
+        (function () {
+            var box = document.getElementById('telemetry-live-stats');
+            if (!box) return;
+            fetch('https://auralyne-telemetry.contact-auralyne.workers.dev/v1/stats')
+                .then(function (r) { return r.ok ? r.json() : null; })
+                .then(function (d) {
+                    if (!d || !d.stats || !d.stats.length) {
+                        box.innerHTML = '<p class="editorial-p" data-i18n="tel.s7empty">Not enough contributions yet — values appear publicly after 5 submissions each.</p>';
+                        if (window.AuralyneI18n && window.AuralyneI18n.apply) window.AuralyneI18n.apply(box);
+                        return;
+                    }
+                    var rows = d.stats.map(function (s) {
+                        return '<tr><td><code>' + s.metric + '</code></td><td>' + s.value + '</td><td>' + s.count + '</td></tr>';
+                    }).join('');
+                    box.innerHTML = '<table class="data-table"><thead><tr><th data-i18n="tel.thMetric">Metric sent</th><th data-i18n="tel.thValues">Possible values</th><th data-i18n="tel.thCount">Contributions</th></tr></thead><tbody>' + rows + '</tbody></table>';
+                    if (window.AuralyneI18n && window.AuralyneI18n.apply) window.AuralyneI18n.apply(box);
+                })
+                .catch(function () {
+                    box.innerHTML = '<p class="editorial-p" data-i18n="tel.s7err">Stats unavailable right now.</p>';
+                });
+        })();
+    </script>
+
+<script data-goatcounter="https://fse.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

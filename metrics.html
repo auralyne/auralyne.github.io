@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Usage metrics — Auralyne</title>
+    <meta name="description" content="Auralyne anonymous usage metrics live: installs, downloads and aggregated hardware statistics — no tracking, buckets only.">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+    <meta name="theme-color" content="#ddecd5" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#152114" media="(prefers-color-scheme: dark)">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), interest-cohort=(), browsing-topics=()">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://api.github.com https://auralyne-telemetry.contact-auralyne.workers.dev; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests;">
+    <link rel="canonical" href="https://auralyne.github.io/metrics.html">
+    <link rel="alternate" hreflang="en" href="https://auralyne.github.io/metrics.html">
+    <link rel="alternate" hreflang="fr" href="https://auralyne.github.io/fr/metrics.html">
+    <link rel="alternate" hreflang="x-default" href="https://auralyne.github.io/metrics.html">
+
+
+
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Auralyne">
+    <meta property="og:title" content="Usage metrics — Auralyne">
+    <meta property="og:description" content="Auralyne anonymous usage metrics live: installs, downloads and aggregated hardware statistics — no tracking, buckets only.">
+    <meta property="og:url" content="https://auralyne.github.io/metrics.html">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "inLanguage": "en",
+      "@type": "WebPage",
+      "name": "Auralyne usage metrics",
+      "description": "Live anonymous usage metrics for Auralyne.",
+      "url": "https://auralyne.github.io/metrics.html",
+      "isPartOf": { "@type": "WebSite", "name": "Auralyne", "url": "https://auralyne.github.io/" }
+    }
+    </script>
+
+    <link rel="dns-prefetch" href="https://api.github.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem("auralyne_site_theme");
+                var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+                if (saved === "dark" || (saved !== "light" && prefersDark)) {
+                    document.documentElement.classList.add("dark");
+                }
+            } catch (_) {}
+        })();
+    </script>
+    <style>
+        .met-kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:14px; margin:26px 0 8px; }
+        .met-kpi { border:1px solid var(--border,rgba(128,128,128,.25)); border-radius:14px; padding:18px 20px; background:var(--card-bg,rgba(128,128,128,.06)); }
+        .met-kpi .kpi-num { font-family:"Space Grotesk",sans-serif; font-size:2rem; font-weight:700; line-height:1.1; }
+        .met-kpi .kpi-label { font-size:.8rem; opacity:.75; margin-top:6px; }
+        .met-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:18px; margin-top:22px; }
+        .met-card { border:1px solid var(--border,rgba(128,128,128,.25)); border-radius:14px; padding:20px; background:var(--card-bg,rgba(128,128,128,.06)); }
+        .met-card h3 { font-family:"Space Grotesk",sans-serif; font-size:1.05rem; margin:0 0 4px; }
+        .met-card .met-sub { font-size:.78rem; opacity:.65; margin-bottom:14px; }
+        .met-donut-row { display:flex; align-items:center; gap:18px; flex-wrap:wrap; }
+        .met-legend { flex:1; min-width:180px; font-size:.85rem; }
+        .met-legend .row { display:flex; justify-content:space-between; gap:10px; padding:4px 0; border-bottom:1px dashed var(--border,rgba(128,128,128,.2)); }
+        .met-legend .row:last-child { border-bottom:none; }
+        .met-legend .dot { display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:8px; }
+        .met-legend .pct { opacity:.6; font-variant-numeric:tabular-nums; }
+        .met-total { font-size:.8rem; opacity:.7; margin-top:10px; }
+        .met-loading { opacity:.7; }
+        @media (max-width:560px){ .met-donut-row{flex-direction:column;} }
+    </style>
+</head>
+<body data-page="metrics" data-i18n-title="off">
+    <!-- Floating Header -->
+    <header class="site-header">
+        <div class="nav-inner">
+            <a href="index.html" class="brand">
+                <img src="assets/auralyne-logo.png" alt="Logo Auralyne" width="28" height="28" decoding="async">
+                <span>Auralyne</span>
+            </a>
+
+            <nav class="nav-links" id="nav-links" aria-label="Main navigation">
+                <a href="index.html#decouvrir" data-i18n="nav.discover">Explore</a>
+                <a href="download.html" data-i18n="nav.download">Download</a>
+                <a href="features.html" data-i18n="nav.features">Features</a>
+                <a href="blog.html" data-i18n="nav.blog">Blog</a>
+            </nav>
+
+            <div class="nav-actions">
+                <select id="lang-select" class="lang-select" aria-label="Language">
+                    <option value="fr">FR</option>
+                    <option value="en">EN</option>
+                    <option value="es">ES</option>
+                    <option value="de">DE</option>
+                    <option value="pt">PT</option>
+                    <option value="hi">हिं</option>
+                    <option value="zh">中文</option>
+                    <option value="ja">日本語</option>
+                </select>
+                <button type="button" class="icon-btn" id="theme-toggle-btn" title="Toggle light / dark" aria-label="Toggle light / dark">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+                </button>
+                <a class="m-btn m-btn-primary" style="height:36px;padding:0 14px;font-size:0.84rem;" href="https://github.com/auralyne/auralyne" target="_blank" rel="noopener noreferrer">
+                    <span>GitHub</span>
+                    <svg class="px-arrow" viewBox="0 0 30 30" fill="none" aria-hidden="true"><path d="M13 5H9V9H13V5Z" fill="currentColor"/><path d="M17 9H13V13H17V9Z" fill="currentColor"/><path d="M21 13H17V17H21V13Z" fill="currentColor"/><path d="M17 17H13V21H17V17Z" fill="currentColor"/><path d="M13 21H9V25H13V21Z" fill="currentColor"/></svg>
+                </a>
+                <button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="Menu" aria-expanded="false">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="privacy-hero">
+            <div class="wrap">
+                <span class="eyebrow" data-i18n="met.eyebrow">Live &amp; anonymous</span>
+                <h1 class="hero-title" style="max-width:22ch;margin-bottom:12px;" data-i18n="met.title">Usage metrics, in the open.</h1>
+                <p class="hero-lead" style="max-width:62ch;" data-i18n="met.lead">Everything Auralyne knows about its own usage, published live. Every number below is an aggregate of anonymous, bucketed submissions — no accounts, no identifiers, no tracking. A value only appears publicly after at least 5 contributions.</p>
+            </div>
+        </section>
+
+        <section class="privacy-content">
+            <div class="wrap">
+                <div class="met-kpis" id="met-kpis">
+                    <div class="met-kpi"><div class="kpi-num met-loading">…</div><div class="kpi-label" data-i18n="met.kInstalls">Installs (consented)</div></div>
+                    <div class="met-kpi"><div class="kpi-num met-loading">…</div><div class="kpi-label" data-i18n="met.kDownloads">Website downloads</div></div>
+                    <div class="met-kpi"><div class="kpi-num met-loading">…</div><div class="kpi-label" data-i18n="met.kContrib">Total contributions</div></div>
+                    <div class="met-kpi"><div class="kpi-num met-loading">…</div><div class="kpi-label" data-i18n="met.kMetrics">Metrics covered</div></div>
+                </div>
+                <p class="editorial-p" style="font-size:.8rem;opacity:.65;margin-top:6px;" data-i18n="met.kNote">Installs counts only users who accepted telemetry — it is a lower bound, not a census. Downloads counts clicks on the site's download buttons (anonymous, platform only).</p>
+
+                <div class="met-grid" id="met-grid">
+                    <p class="editorial-p met-loading" data-i18n="met.loading">Loading metrics…</p>
+                </div>
+
+                <section class="editorial-block" style="margin-top:34px;">
+                    <h2 class="editorial-h2" data-i18n="met.s1t">How to read this</h2>
+                    <p class="editorial-p" data-i18n-html="met.s1p1">Each card is one metric. The donut shows the share of each value; the legend lists counts and percentages. Data covers the <strong>last 30 days</strong> and comes straight from the public endpoint <a href="https://auralyne-telemetry.contact-auralyne.workers.dev/v1/stats" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">/v1/stats</a>.</p>
+                    <p class="editorial-p" data-i18n-html="met.s1p2">Snapshots are only sent when a value changes (or once a week as a heartbeat), so contributions approximate <em>active configurations</em>, not raw app launches. Error categories are event-driven and deduplicated per day. See the <a href="telemetry.html" style="text-decoration:underline;">telemetry policy</a> for exactly what is collected and how it is anonymized.</p>
+                </section>
+
+                <section class="editorial-block">
+                    <div class="download-actions" style="margin-top:20px;">
+                        <a class="m-btn m-btn-primary" href="telemetry.html">
+                            <span data-i18n="met.backtel">Telemetry policy</span>
+                            <svg class="px-arrow" viewBox="0 0 30 30" fill="none" aria-hidden="true"><path d="M13 5H9V9H13V5Z" fill="currentColor"/><path d="M17 9H13V13H17V9Z" fill="currentColor"/><path d="M21 13H17V17H21V13Z" fill="currentColor"/><path d="M17 17H13V21H17V17Z" fill="currentColor"/><path d="M13 21H9V25H13V21Z" fill="currentColor"/></svg>
+                        </a>
+                        <a class="m-btn m-btn-secondary" href="download.html" data-i18n="nav.download">Download</a>
+                    </div>
+                </section>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>Auralyne</h3>
+                    <ul>
+                        <li><a href="features.html" data-i18n="nav.features">Features</a></li>
+                        <li><a href="download.html" data-i18n="nav.download">Download</a></li>
+                        <li><a href="blog.html" data-i18n="nav.blog">Blog</a></li>
+                        <li><a href="changelog.html" data-i18n="ft.changelog">Changelog</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3 data-i18n="ft.hpriv">Privacy</h3>
+                    <ul>
+                        <li><a href="privacy.html" data-i18n="ft.priv">Privacy policy</a></li>
+                        <li><a href="telemetry.html" data-i18n="ft.telemetry">Telemetry</a></li>
+                        <li><a href="metrics.html" data-i18n="ft.metrics">Metrics</a></li>
+                        <li><a href="cookies.html" data-i18n="ft.cookies">Cookies</a></li>
+                        <li><a href="legal-notice.html" data-i18n="ft.legal">Legal notice</a></li>
+                        <li><a href="terms.html" data-i18n="ft.terms">Terms of service</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Open Source</h3>
+                    <ul>
+                        <li><a href="https://github.com/auralyne/auralyne" target="_blank" rel="noopener noreferrer" data-i18n="ft.ghrepo">GitHub repo</a></li>
+                        <li><a href="https://github.com/auralyne/auralyne/releases/" target="_blank" rel="noopener noreferrer" data-i18n="ft.releases">Releases</a></li>
+                        <li><a href="https://github.com/auralyne/auralyne/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer" data-i18n="ft.sec">Security policy</a></li>
+                        <li><a href="https://github.com/auralyne/auralyne/issues" target="_blank" rel="noopener noreferrer" data-i18n="ft.bug">Report a bug</a></li>
+                        <li><a href="contact.html" data-i18n="ft.contact">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+
+        <div class="footer-bottom">
+            <div class="wrap footer-bottom-inner">
+                <span data-i18n="ft.note">Auralyne · Local AI. Real hardware. Your ideas. (Built by Jorel · MIT License)</span>
+                <span><span data-gh-version>v0.1.35</span> · <span data-gh-stars>3</span> ★ on GitHub</span>
+            </div>
+        </div>
+
+        <div class="mistral-spectrum" aria-hidden="true">
+            <div class="spectrum-band spectrum-band--1"></div>
+            <div class="spectrum-band spectrum-band--2"></div>
+            <div class="spectrum-band spectrum-band--3">
+                <svg class="spectrum-pixel-sprout" width="44" height="40" viewBox="0 0 44 40" fill="none">
+                    <rect x="18" y="16" width="8" height="24" fill="#101013"/>
+                    <rect x="4" y="12" width="14" height="8" fill="#101013"/>
+                    <rect x="26" y="4" width="14" height="8" fill="#101013"/>
+                    <rect x="22" y="12" width="8" height="6" fill="#101013"/>
+                </svg>
+            </div>
+            <div class="spectrum-band spectrum-band--4"></div>
+        </div>
+    </footer>
+
+    <script defer src="i18n.js"></script>
+    <script defer src="app.js"></script>
+    <script>
+        // Live anonymous metrics from the telemetry Worker (aggregated, ≥5 contributions).
+        (function () {
+            var KPIS = document.getElementById('met-kpis');
+            var GRID = document.getElementById('met-grid');
+            var API = 'https://auralyne-telemetry.contact-auralyne.workers.dev/v1/stats';
+            var COLORS = ['#3d9a50','#e8a13c','#4a90d9','#9b59b6','#d9534f','#5bc0de','#f0ad4e','#7cb342','#8e6bbf','#c0392b'];
+
+            function tr(key, vars) {
+                if (window.AuralyneI18n && window.AuralyneI18n.t) return window.AuralyneI18n.t(key, vars);
+                return key;
+            }
+            function esc(s) {
+                return String(s).replace(/[&<>"']/g, function (c) {
+                    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+                });
+            }
+            function metricLabel(m) {
+                var k = 'met.m.' + m;
+                var v = tr(k);
+                return v === k ? m : v;
+            }
+
+            function donut(segs, total) {
+                // segs: [{count, color}] — SVG donut via stroke-dasharray on circles
+                var R = 52, C = 2 * Math.PI * R, off = 0, out = '';
+                segs.forEach(function (s) {
+                    var frac = total ? s.count / total : 0;
+                    var len = Math.max(frac * C - 1.5, 0.5);
+                    out += '<circle cx="70" cy="70" r="' + R + '" fill="none" stroke="' + s.color +
+                        '" stroke-width="16" stroke-dasharray="' + len.toFixed(2) + ' ' + C.toFixed(2) +
+                        '" stroke-dashoffset="' + (-off * C).toFixed(2) + '" transform="rotate(-90 70 70)"/>';
+                    off += frac;
+                });
+                return '<svg width="140" height="140" viewBox="0 0 140 140" role="img" aria-hidden="true">' +
+                    '<circle cx="70" cy="70" r="' + R + '" fill="none" stroke="rgba(128,128,128,.15)" stroke-width="16"/>' +
+                    out +
+                    '<text x="70" y="66" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="22" font-weight="700" fill="currentColor">' + total + '</text>' +
+                    '<text x="70" y="84" text-anchor="middle" font-size="10" opacity=".6">' + esc(tr('met.donutTotal')) + '</text>' +
+                    '</svg>';
+            }
+
+            function card(metric, rows, total) {
+                var segs = rows.map(function (r, i) {
+                    return { value: r.value, count: r.count, color: COLORS[i % COLORS.length] };
+                });
+                var legend = segs.map(function (s) {
+                    var pct = total ? Math.round(s.count / total * 100) : 0;
+                    return '<div class="row"><span><span class="dot" style="background:' + s.color + '"></span>' + esc(s.value) +
+                        '</span><span>' + s.count + ' <span class="pct">· ' + pct + '%</span></span></div>';
+                }).join('');
+                return '<div class="met-card"><h3>' + esc(metricLabel(metric)) + '</h3>' +
+                    '<div class="met-sub"><code>' + esc(metric) + '</code></div>' +
+                    '<div class="met-donut-row">' + donut(segs, total) +
+                    '<div class="met-legend">' + legend + '</div></div></div>';
+            }
+
+            fetch(API)
+                .then(function (r) { return r.ok ? r.json() : null; })
+                .then(function (d) {
+                    if (!d || !d.stats || !d.stats.length) {
+                        GRID.innerHTML = '<p class="editorial-p met-loading">' + esc(tr('met.empty')) + '</p>';
+                        return;
+                    }
+                    var byMetric = {};
+                    var grand = 0;
+                    d.stats.forEach(function (s) {
+                        (byMetric[s.metric] = byMetric[s.metric] || []).push(s);
+                        grand += s.count;
+                    });
+                    var installs = (byMetric['activation'] || []).reduce(function (a, s) { return a + s.count; }, 0);
+                    var downloads = (byMetric['download_platform'] || []).reduce(function (a, s) { return a + s.count; }, 0);
+                    var kpiVals = [installs, downloads, grand, Object.keys(byMetric).length];
+                    KPIS.querySelectorAll('.kpi-num').forEach(function (el, i) { el.textContent = kpiVals[i]; el.classList.remove('met-loading'); });
+                    var html = '';
+                    Object.keys(byMetric).sort().forEach(function (m) {
+                        var rows = byMetric[m].slice().sort(function (a, b) { return b.count - a.count; });
+                        var total = rows.reduce(function (a, s) { return a + s.count; }, 0);
+                        html += card(m, rows, total);
+                    });
+                    GRID.innerHTML = html;
+                })
+                .catch(function () {
+                    GRID.innerHTML = '<p class="editorial-p met-loading">' + esc(tr('met.err')) + '</p>';
+                });
+        })();
+    </script>
+
+<script data-goatcounter="https://fse.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

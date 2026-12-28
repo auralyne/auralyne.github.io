@@ -41,6 +41,8 @@ const PAGES = [
     { file: "download.html", slug: "download.html", titleKey: "meta.dlTitle", descKey: "meta.desc.download" },
     { file: "contact.html", slug: "contact.html", titleKey: "meta.title.contact", descKey: "meta.desc.contact" },
     { file: "privacy.html", slug: "privacy.html", titleKey: "meta.title.privacy", descKey: "meta.desc.privacy" },
+    { file: "telemetry.html", slug: "telemetry.html", titleKey: "meta.title.telemetry", descKey: "meta.desc.telemetry", langs: ["en", "fr"] },
+    { file: "metrics.html", slug: "metrics.html", titleKey: "meta.title.metrics", descKey: "meta.desc.metrics", langs: ["en", "fr"] },
     { file: "cookies.html", slug: "cookies.html", titleKey: "meta.title.cookies", descKey: "meta.desc.cookies" },
     { file: "legal-notice.html", slug: "legal-notice.html", titleKey: "meta.title.legal", descKey: "meta.desc.legal" },
     { file: "terms.html", slug: "terms.html", titleKey: "meta.title.terms", descKey: "meta.desc.terms", langs: ["en", "fr"] },
