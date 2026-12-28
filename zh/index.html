@@ -240,7 +240,7 @@
                 </div>
 
                 <div class="hero-bottom-bar">
-                    <span class="eyebrow" data-i18n="hero.pill">MIT 开源 · 零遥测</span>
+                    <span class="eyebrow" data-i18n="hero.pill">MIT 开源 · 本地优先 · 可选遥测</span>
                     <div class="hero-meta-row">
                         <span data-i18n="hero.metaOs">Windows · Linux · macOS</span>
                         <span>·</span>
@@ -262,6 +262,16 @@
                             <div class="summary-panel">
                                 <div class="summary-panel-head" data-i18n="sum.label">简而言之</div>
                                 <p style="margin:0;color:var(--text-primary);font-size:0.98rem;" data-i18n="sum.text">Auralyne 是 Jorel 开发的免费桌面应用。它在安静的植物风界面中直接在你的电脑上运行 AI 模型——无需订阅、无需强制云端、无需折腾。</p>
+                            </div>
+
+                            <div class="m-card" style="margin:24px 0 32px;border-left:4px solid var(--accent,#3d9a50);">
+                                <span class="eyebrow eyebrow--green">Auralyne Flow</span>
+                                <h2 class="editorial-h2" style="margin:8px 0 10px;">Not just chat — an AI workspace that can act on your desktop.</h2>
+                                <p class="editorial-p" style="margin:0 0 12px;">Auralyne combines local models, hardware-aware setup, document tools, MCP connectors and <strong>Auralyne Flow</strong> — a desktop agent that watches your screen, plans the steps and drives real mouse and keyboard input. Press <strong>Esc twice</strong> or click <strong>STOP</strong> anytime to halt it immediately.</p>
+                                <div class="download-actions">
+                                    <a class="m-btn m-btn-primary" href="/blog/auralyne-flow.html"><span>How Auralyne Flow works</span></a>
+                                    <a class="m-btn m-btn-secondary" href="/features.html"><span>All features</span></a>
+                                </div>
                             </div>
 
                             <span class="eyebrow eyebrow--green" data-i18n="phil.eyebrow">理念</span>
@@ -510,7 +520,7 @@
                                     </div>
                                     <div>
                                         <h3 class="m-model-card-title">Auralyne Desktop</h3>
-                                        <span style="font-family:var(--font-mono);font-size:0.75rem;color:var(--text-muted);" data-gh-version>v0.1.35</span>
+                                        <span style="font-family:var(--font-mono);font-size:0.75rem;color:var(--text-muted);" data-gh-version>v0.3.0</span>
                                     </div>
                                 </div>
                                 <div class="m-tag-row">
@@ -521,7 +531,7 @@
                                     <span class="m-tag">Rust + Tauri</span>
                                     <span class="m-tag">MIT</span>
                                 </div>
-                                <p class="m-card-desc" data-i18n-html="side.deskDesc">免费的原生应用，自动配置运行时，零遥测。</p>
+                                <p class="m-card-desc" data-i18n-html="side.deskDesc">免费的原生应用，自动配置运行时，遥测默认关闭（可选）。</p>
                                 <a class="m-btn m-btn-primary" href="https://github.com/auralyne/auralyne" target="_blank" rel="noopener noreferrer" style="width:100%;">
                                     <span data-i18n="side.deskBtn">GitHub 仓库</span>
                                     <svg class="px-arrow" viewBox="0 0 30 30" fill="none" aria-hidden="true"><path d="M13 5H9V9H13V5Z" fill="currentColor"/><path d="M17 9H13V13H17V9Z" fill="currentColor"/><path d="M21 13H17V17H21V13Z" fill="currentColor"/><path d="M17 17H13V21H17V17Z" fill="currentColor"/><path d="M13 21H9V25H13V21Z" fill="currentColor"/></svg>
@@ -573,6 +583,7 @@
                         <li><a href="/features.html" data-i18n="nav.features">功能</a></li>
                         <li><a href="download.html" data-i18n="nav.download">下载</a></li>
                         <li><a href="/blog.html" data-i18n="nav.blog">博客</a></li>
+                        <li><a href="/guides/what-is-local-ai.html">Local AI guide</a></li>
                         <li><a href="/changelog.html" data-i18n="ft.changelog">更新日志</a></li>
                     </ul>
                 </div>
@@ -686,7 +697,7 @@
                     <span data-i18n="modal.retry">下载没开始？</span>
                     <a id="modal-direct-exe-link" href="https://github.com/auralyne/auralyne/releases/latest/download/Auralyne-Setup.exe" rel="noopener noreferrer" data-i18n="modal.retryExe">重试 .exe</a>
                     <span>·</span>
-                    <a id="modal-direct-msi-link" href="https://github.com/auralyne/auralyne/releases/download/auralyne-release-0.1.35/Auralyne_0.1.35_x64_en-US.msi" rel="noopener noreferrer" data-i18n="modal.retryMsi">.msi 版本</a>
+                    <a id="modal-direct-msi-link" href="https://github.com/auralyne/auralyne/releases/download/auralyne-release-0.3.0/Auralyne_0.3.0_x64_en-US.msi" rel="noopener noreferrer" data-i18n="modal.retryMsi">.msi 版本</a>
                 </div>
             </div>
         </div>

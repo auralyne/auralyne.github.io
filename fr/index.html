@@ -264,6 +264,16 @@
                                 <p style="margin:0;color:var(--text-primary);font-size:0.98rem;" data-i18n="sum.text">Auralyne est une app de bureau gratuite créée par Jorel en France. Elle fait tourner une IA directement sur votre ordinateur dans une ambiance calme — sans abonnement, sans cloud forcé et sans casse-tête.</p>
                             </div>
 
+                            <div class="m-card" style="margin:24px 0 32px;border-left:4px solid var(--accent,#3d9a50);">
+                                <span class="eyebrow eyebrow--green">Auralyne Flow</span>
+                                <h2 class="editorial-h2" style="margin:8px 0 10px;">Not just chat — an AI workspace that can act on your desktop.</h2>
+                                <p class="editorial-p" style="margin:0 0 12px;">Auralyne combines local models, hardware-aware setup, document tools, MCP connectors and <strong>Auralyne Flow</strong> — a desktop agent that watches your screen, plans the steps and drives real mouse and keyboard input. Press <strong>Esc twice</strong> or click <strong>STOP</strong> anytime to halt it immediately.</p>
+                                <div class="download-actions">
+                                    <a class="m-btn m-btn-primary" href="blog/auralyne-flow.html"><span>How Auralyne Flow works</span></a>
+                                    <a class="m-btn m-btn-secondary" href="features.html"><span>All features</span></a>
+                                </div>
+                            </div>
+
                             <span class="eyebrow eyebrow--green" data-i18n="phil.eyebrow">Philosophie</span>
                             <h2 class="editorial-h2" data-i18n="phil.title">Un espace calme qui respecte votre machine.</h2>
                             <p class="editorial-p" data-i18n-html="phil.lead">Vos conversations restent sur votre disque. Le moteur ne se réveille qu'au premier message et s'endort après 5 minutes de pause pour libérer votre mémoire.</p>
@@ -510,7 +520,7 @@
                                     </div>
                                     <div>
                                         <h3 class="m-model-card-title">Auralyne Desktop</h3>
-                                        <span style="font-family:var(--font-mono);font-size:0.75rem;color:var(--text-muted);" data-gh-version>v0.1.35</span>
+                                        <span style="font-family:var(--font-mono);font-size:0.75rem;color:var(--text-muted);" data-gh-version>v0.3.0</span>
                                     </div>
                                 </div>
                                 <div class="m-tag-row">
@@ -573,6 +583,7 @@
                         <li><a href="features.html" data-i18n="nav.features">Fonctionnalités</a></li>
                         <li><a href="download.html" data-i18n="nav.download">Télécharger</a></li>
                         <li><a href="blog.html" data-i18n="nav.blog">Blog</a></li>
+                        <li><a href="guides/what-is-local-ai.html">Local AI guide</a></li>
                         <li><a href="changelog.html" data-i18n="ft.changelog">Journal des versions</a></li>
                     </ul>
                 </div>
@@ -637,8 +648,8 @@
 
                 <!-- Reassuring SmartScreen Block -->
                 <div class="modal-simple-box modal-simple-box--blue">
-                    <h3 data-i18n="modal.ssTitle" style="margin:0 0 6px;font-family:var(--font-display);font-size:1.08rem;">Si Windows affiche un écran bleu, pas d'inquiétude.</h3>
-                    <p data-i18n="modal.ssDesc" style="margin:0 0 12px;font-size:0.89rem;color:var(--text-secondary);">Windows montre cet écran sur tout nouveau logiciel indépendant sans certificat payant. Cela ne veut pas dire que c'est un virus.</p>
+                    <h3 data-i18n="modal.ssTitle" style="margin:0 0 6px;font-family:var(--font-display);font-size:1.08rem;">Application non signée — pourquoi cet avertissement Windows ?</h3>
+                    <p data-i18n="modal.ssDesc" style="margin:0 0 12px;font-size:0.89rem;color:var(--text-secondary);">L'installateur n'utilise pas encore de certificat de signature payant. Vous pouvez vérifier le code source et les checksums SHA-256 directement sur la release GitHub avant de l'exécuter.</p>
 
                     <div class="smartscreen-mockup" aria-label="Windows Defender SmartScreen preview">
                         <h4 data-i18n="modal.ssH4">Windows a protégé votre ordinateur</h4>
@@ -686,7 +697,7 @@
                     <span data-i18n="modal.retry">Le téléchargement n'a pas démarré ?</span>
                     <a id="modal-direct-exe-link" href="https://github.com/auralyne/auralyne/releases/latest/download/Auralyne-Setup.exe" rel="noopener noreferrer" data-i18n="modal.retryExe">Relancer .exe</a>
                     <span>·</span>
-                    <a id="modal-direct-msi-link" href="https://github.com/auralyne/auralyne/releases/download/auralyne-release-0.1.35/Auralyne_0.1.35_x64_en-US.msi" rel="noopener noreferrer" data-i18n="modal.retryMsi">Version .msi</a>
+                    <a id="modal-direct-msi-link" href="https://github.com/auralyne/auralyne/releases/download/auralyne-release-0.3.0/Auralyne_0.3.0_x64_en-US.msi" rel="noopener noreferrer" data-i18n="modal.retryMsi">Version .msi</a>
                 </div>
             </div>
         </div>

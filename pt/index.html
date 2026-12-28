@@ -240,7 +240,7 @@
                 </div>
 
                 <div class="hero-bottom-bar">
-                    <span class="eyebrow" data-i18n="hero.pill">Licença MIT · Zero telemetria</span>
+                    <span class="eyebrow" data-i18n="hero.pill">Licença MIT · Local-first · Telemetria opt-in</span>
                     <div class="hero-meta-row">
                         <span data-i18n="hero.metaOs">Windows · Linux · macOS</span>
                         <span>·</span>
@@ -262,6 +262,16 @@
                             <div class="summary-panel">
                                 <div class="summary-panel-head" data-i18n="sum.label">Resumindo</div>
                                 <p style="margin:0;color:var(--text-primary);font-size:0.98rem;" data-i18n="sum.text">Auralyne é um app de desktop gratuito criado por Jorel. Executa modelos de IA diretamente no seu computador num espaço calmo — sem assinaturas, sem nuvem obrigatória e sem complicação.</p>
+                            </div>
+
+                            <div class="m-card" style="margin:24px 0 32px;border-left:4px solid var(--accent,#3d9a50);">
+                                <span class="eyebrow eyebrow--green">Auralyne Flow</span>
+                                <h2 class="editorial-h2" style="margin:8px 0 10px;">Not just chat — an AI workspace that can act on your desktop.</h2>
+                                <p class="editorial-p" style="margin:0 0 12px;">Auralyne combines local models, hardware-aware setup, document tools, MCP connectors and <strong>Auralyne Flow</strong> — a desktop agent that watches your screen, plans the steps and drives real mouse and keyboard input. Press <strong>Esc twice</strong> or click <strong>STOP</strong> anytime to halt it immediately.</p>
+                                <div class="download-actions">
+                                    <a class="m-btn m-btn-primary" href="/blog/auralyne-flow.html"><span>How Auralyne Flow works</span></a>
+                                    <a class="m-btn m-btn-secondary" href="/features.html"><span>All features</span></a>
+                                </div>
                             </div>
 
                             <span class="eyebrow eyebrow--green" data-i18n="phil.eyebrow">Filosofia</span>
@@ -510,7 +520,7 @@
                                     </div>
                                     <div>
                                         <h3 class="m-model-card-title">Auralyne Desktop</h3>
-                                        <span style="font-family:var(--font-mono);font-size:0.75rem;color:var(--text-muted);" data-gh-version>v0.1.35</span>
+                                        <span style="font-family:var(--font-mono);font-size:0.75rem;color:var(--text-muted);" data-gh-version>v0.3.0</span>
                                     </div>
                                 </div>
                                 <div class="m-tag-row">
@@ -521,7 +531,7 @@
                                     <span class="m-tag">Rust + Tauri</span>
                                     <span class="m-tag">MIT</span>
                                 </div>
-                                <p class="m-card-desc" data-i18n-html="side.deskDesc">App nativo gratuito com runtime automático e zero telemetria.</p>
+                                <p class="m-card-desc" data-i18n-html="side.deskDesc">App nativo gratuito com runtime automático e telemetria opt-in.</p>
                                 <a class="m-btn m-btn-primary" href="https://github.com/auralyne/auralyne" target="_blank" rel="noopener noreferrer" style="width:100%;">
                                     <span data-i18n="side.deskBtn">Repo no GitHub</span>
                                     <svg class="px-arrow" viewBox="0 0 30 30" fill="none" aria-hidden="true"><path d="M13 5H9V9H13V5Z" fill="currentColor"/><path d="M17 9H13V13H17V9Z" fill="currentColor"/><path d="M21 13H17V17H21V13Z" fill="currentColor"/><path d="M17 17H13V21H17V17Z" fill="currentColor"/><path d="M13 21H9V25H13V21Z" fill="currentColor"/></svg>
@@ -573,6 +583,7 @@
                         <li><a href="/features.html" data-i18n="nav.features">Funcionalidades</a></li>
                         <li><a href="download.html" data-i18n="nav.download">Baixar</a></li>
                         <li><a href="/blog.html" data-i18n="nav.blog">Blog</a></li>
+                        <li><a href="/guides/what-is-local-ai.html">Local AI guide</a></li>
                         <li><a href="/changelog.html" data-i18n="ft.changelog">Registro de alterações</a></li>
                     </ul>
                 </div>
@@ -686,7 +697,7 @@
                     <span data-i18n="modal.retry">O download não iniciou?</span>
                     <a id="modal-direct-exe-link" href="https://github.com/auralyne/auralyne/releases/latest/download/Auralyne-Setup.exe" rel="noopener noreferrer" data-i18n="modal.retryExe">Tentar .exe de novo</a>
                     <span>·</span>
-                    <a id="modal-direct-msi-link" href="https://github.com/auralyne/auralyne/releases/download/auralyne-release-0.1.35/Auralyne_0.1.35_x64_en-US.msi" rel="noopener noreferrer" data-i18n="modal.retryMsi">Versão .msi</a>
+                    <a id="modal-direct-msi-link" href="https://github.com/auralyne/auralyne/releases/download/auralyne-release-0.3.0/Auralyne_0.3.0_x64_en-US.msi" rel="noopener noreferrer" data-i18n="modal.retryMsi">Versão .msi</a>
                 </div>
             </div>
         </div>
