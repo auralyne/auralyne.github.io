@@ -612,6 +612,8 @@
             const href = el.getAttribute("href") || "";
             const isAsset =
                 el.id === "btn-download-win" ||
+                el.hasAttribute("data-dl-exe") ||
+                el.hasAttribute("data-dl-msi") ||
                 (href.includes("auralyne/auralyne/releases") && href.includes("/download/"));
             if (!isAsset) return;
             const platform =

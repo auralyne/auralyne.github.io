@@ -2329,8 +2329,8 @@ html.dark .modal-dialog {
 .page-hero {
     position: relative;
     height: auto;
-    min-height: 68vh;
-    min-height: 68svh;
+    min-height: 100vh;
+    min-height: 100svh;
     background: var(--bg-primary);
     width: 100%;
     border-bottom: 1px solid var(--border-primary);
@@ -2339,8 +2339,8 @@ html.dark .modal-dialog {
 
 .page-hero .hero-inner {
     height: auto;
-    min-height: 68vh;
-    min-height: 68svh;
+    min-height: 100vh;
+    min-height: 100svh;
     justify-content: center;
     padding-top: calc(var(--nav-h) + 40px);
     padding-bottom: 56px;

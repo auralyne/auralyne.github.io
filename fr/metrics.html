@@ -58,23 +58,28 @@
         })();
     </script>
     <style>
-        .met-kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:14px; margin:26px 0 8px; }
-        .met-kpi { border:1px solid var(--border,rgba(128,128,128,.25)); border-radius:14px; padding:18px 20px; background:var(--card-bg,rgba(128,128,128,.06)); }
-        .met-kpi .kpi-num { font-family:"Space Grotesk",sans-serif; font-size:2rem; font-weight:700; line-height:1.1; }
-        .met-kpi .kpi-label { font-size:.8rem; opacity:.75; margin-top:6px; }
-        .met-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:18px; margin-top:22px; }
-        .met-card { border:1px solid var(--border,rgba(128,128,128,.25)); border-radius:14px; padding:20px; background:var(--card-bg,rgba(128,128,128,.06)); }
+        .met-section { padding: clamp(40px, 6vw, 72px) 0; }
+        .met-kpis { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:16px; margin:0 0 12px; }
+        .met-kpi { border:1px solid var(--border-primary,rgba(128,128,128,.25)); border-radius:14px; padding:22px 20px; background:var(--card-bg,rgba(128,128,128,.06)); text-align:center; }
+        .met-kpi .kpi-num { font-family:"Space Grotesk",sans-serif; font-size:2.2rem; font-weight:700; line-height:1.1; }
+        .met-kpi .kpi-label { font-size:.82rem; opacity:.75; margin-top:8px; }
+        .met-note { text-align:center; max-width:68ch; margin:12px auto 0; font-size:.82rem; opacity:.65; }
+        .met-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:18px; margin-top:28px; }
+        .met-card { border:1px solid var(--border-primary,rgba(128,128,128,.25)); border-radius:14px; padding:20px; background:var(--card-bg,rgba(128,128,128,.06)); }
         .met-card h3 { font-family:"Space Grotesk",sans-serif; font-size:1.05rem; margin:0 0 4px; }
         .met-card .met-sub { font-size:.78rem; opacity:.65; margin-bottom:14px; }
         .met-donut-row { display:flex; align-items:center; gap:18px; flex-wrap:wrap; }
         .met-legend { flex:1; min-width:180px; font-size:.85rem; }
-        .met-legend .row { display:flex; justify-content:space-between; gap:10px; padding:4px 0; border-bottom:1px dashed var(--border,rgba(128,128,128,.2)); }
+        .met-legend .row { display:flex; justify-content:space-between; gap:10px; padding:4px 0; border-bottom:1px dashed var(--border-primary,rgba(128,128,128,.2)); }
         .met-legend .row:last-child { border-bottom:none; }
         .met-legend .dot { display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:8px; }
         .met-legend .pct { opacity:.6; font-variant-numeric:tabular-nums; }
         .met-total { font-size:.8rem; opacity:.7; margin-top:10px; }
-        .met-loading { opacity:.7; }
-        @media (max-width:560px){ .met-donut-row{flex-direction:column;} }
+        .met-loading { opacity:.7; text-align:center; grid-column:1 / -1; }
+        .met-info { max-width:720px; margin:40px auto 0; }
+        .met-info .download-actions { justify-content:center; }
+        @media (max-width:780px){ .met-kpis{ grid-template-columns:repeat(2, minmax(0, 1fr)); } }
+        @media (max-width:560px){ .met-donut-row{flex-direction:column;} .met-kpis{ grid-template-columns:1fr; } }
     </style>
 </head>
 <body data-page="metrics" data-i18n-title="off">
@@ -130,7 +135,7 @@
             </div>
         </section>
 
-        <section class="privacy-content">
+        <section class="privacy-content met-section">
             <div class="wrap">
                 <div class="met-kpis" id="met-kpis">
                     <div class="met-kpi"><div class="kpi-num met-loading">…</div><div class="kpi-label" data-i18n="met.kInstalls">Installations (consenties)</div></div>
@@ -138,19 +143,19 @@
                     <div class="met-kpi"><div class="kpi-num met-loading">…</div><div class="kpi-label" data-i18n="met.kContrib">Contributions totales</div></div>
                     <div class="met-kpi"><div class="kpi-num met-loading">…</div><div class="kpi-label" data-i18n="met.kMetrics">Métriques couvertes</div></div>
                 </div>
-                <p class="editorial-p" style="font-size:.8rem;opacity:.65;margin-top:6px;" data-i18n="met.kNote">Installations ne compte que les utilisateurs ayant accepté la télémétrie — c'est une borne basse, pas un recensement. Téléchargements compte les clics sur les boutons du site (anonyme, plateforme uniquement).</p>
+                <p class="editorial-p met-note" data-i18n="met.kNote">Installations ne compte que les utilisateurs ayant accepté la télémétrie — c'est une borne basse, pas un recensement. Téléchargements compte les clics sur les boutons du site (anonyme, plateforme uniquement).</p>
 
                 <div class="met-grid" id="met-grid">
                     <p class="editorial-p met-loading" data-i18n="met.loading">Chargement des métriques…</p>
                 </div>
 
-                <section class="editorial-block" style="margin-top:34px;">
+                <section class="editorial-block met-info">
                     <h2 class="editorial-h2" data-i18n="met.s1t">Comment lire ces statistiques</h2>
                     <p class="editorial-p" data-i18n-html="met.s1p1">Chaque carte correspond à une métrique. Le camembert montre la part de chaque valeur ; la légende liste les comptes et pourcentages. Les données couvrent les <strong>30 derniers jours</strong> et proviennent directement de l'endpoint public <a href="https://auralyne-telemetry.contact-auralyne.workers.dev/v1/stats" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">/v1/stats</a>.</p>
                     <p class="editorial-p" data-i18n-html="met.s1p2">Les instantanés ne sont envoyés que lorsqu'une valeur change (ou une fois par semaine en battement de cœur), donc les contributions approchent les <em>configurations actives</em>, pas les lancements bruts de l'app. Les catégories d'erreurs sont événementielles et dédupliquées par jour. Consultez la <a href="telemetry.html" style="text-decoration:underline;">politique de télémétrie</a> pour savoir exactement ce qui est collecté et comment c'est anonymisé.</p>
                 </section>
 
-                <section class="editorial-block">
+                <section class="editorial-block met-info">
                     <div class="download-actions" style="margin-top:20px;">
                         <a class="m-btn m-btn-primary" href="telemetry.html">
                             <span data-i18n="met.backtel">Politique de télémétrie</span>
