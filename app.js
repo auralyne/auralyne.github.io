@@ -607,6 +607,7 @@
         // failures are silent. Covers the Windows SmartScreen modal links
         // too (they live outside #download-card).
         document.addEventListener("click", (e) => {
+            if (!e.isTrusted) return;
             const el = e.target.closest && e.target.closest("a, button");
             if (!el) return;
             const href = el.getAttribute("href") || "";
