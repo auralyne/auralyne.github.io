@@ -27,8 +27,8 @@
     --mistral-orange: #fa500f;
     --mistral-yellow: #ffaf01;
 
-    --action-primary: #3f7a2d;
-    --action-primary-hover: #2f5f20;
+    --action-primary: #94cd7b;
+    --action-primary-hover: #7fbd64;
     --ghost-1: rgba(7, 7, 11, 0.05);
     --ghost-2: rgba(7, 7, 11, 0.10);
 
@@ -306,6 +306,9 @@ html.dark .site-header {
 
 .m-btn-primary {
     background: var(--action-primary);
+    color: #101013;
+}
+html.dark .m-btn-primary {
     color: var(--text-invert);
 }
 
@@ -2397,7 +2400,11 @@ html.dark .app-showcase-list li::before { background: #8bc176; }
     .app-showcase-inline { grid-template-columns: 1fr; gap: 16px; }
 }
 
-/* ==================== Rich comparison matrix (editorial grid) ==================== */
+.sticky-cards .m-btn {
+    white-space: nowrap;
+    font-size: 0.82rem;
+    padding: 0 12px;
+}
 .cmp-wrap {
     overflow-x: auto;
     border: 1px solid var(--border-primary);
