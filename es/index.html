@@ -264,16 +264,6 @@
                                 <p style="margin:0;color:var(--text-primary);font-size:0.98rem;" data-i18n="sum.text">Auralyne es una app gratuita creada en Francia por Jorel. Ejecuta la IA en tu ordenador en un entorno tranquilo, sin suscripciones ni nube obligatoria.</p>
                             </div>
 
-                            <div class="m-card" style="margin:24px 0 32px;border-left:4px solid var(--accent,#3d9a50);">
-                                <span class="eyebrow eyebrow--green">Auralyne Flow</span>
-                                <h2 class="editorial-h2" style="margin:8px 0 10px;">Not just chat — an AI workspace that can act on your desktop.</h2>
-                                <p class="editorial-p" style="margin:0 0 12px;">Auralyne combines local models, hardware-aware setup, document tools, MCP connectors and <strong>Auralyne Flow</strong> — a desktop agent that watches your screen, plans the steps and drives real mouse and keyboard input. Press <strong>Esc twice</strong> or click <strong>STOP</strong> anytime to halt it immediately.</p>
-                                <div class="download-actions">
-                                    <a class="m-btn m-btn-primary" href="/blog/auralyne-flow.html"><span>How Auralyne Flow works</span></a>
-                                    <a class="m-btn m-btn-secondary" href="/features.html"><span>All features</span></a>
-                                </div>
-                            </div>
-
                             <span class="eyebrow eyebrow--green" data-i18n="phil.eyebrow">Filosofía</span>
                             <h2 class="editorial-h2" data-i18n="phil.title">Un espacio tranquilo que respeta tu máquina.</h2>
                             <p class="editorial-p" data-i18n-html="phil.lead">Tus chats se quedan en tu disco. El motor solo se despierta con tu primer mensaje y se duerme tras 5 minutos de inactividad para liberar memoria.</p>
@@ -483,6 +473,73 @@
                                     <p data-i18n="mc.w1">Diseño visual, Blender 3D, Home Assistant y placas Arduino / ESP32.</p>
                                 </div>
                             </div>
+                        </section>
+
+                        <!-- AURALYNE FLOW & COMPARISON -->
+                        <section class="editorial-block section-defer" id="flow">
+                            <span class="eyebrow eyebrow--green" data-i18n="fl.eyebrow">Desktop agent</span>
+                            <h2 class="editorial-h2" data-i18n="fl.title">Auralyne Flow: when chat isn't enough.</h2>
+                            <p class="editorial-p" data-i18n="fl.lead">Describe a task in plain language. Flow looks at your screen, plans the steps and drives real mouse and keyboard input. It is still evolving and not infallible — press Esc twice or click STOP anytime to halt it immediately.</p>
+                            <div class="download-actions" style="margin-bottom:12px;">
+                                <a class="m-btn m-btn-secondary" href="/blog/auralyne-flow.html"><span data-i18n="fl.cta">Read how Flow works</span></a>
+                            </div>
+                        </section>
+
+                        <section class="editorial-block section-defer" id="compare">
+                            <span class="eyebrow eyebrow--green" data-i18n="cmp.eyebrow">Honest comparison</span>
+                            <h2 class="editorial-h2" data-i18n="cmp.title">How Auralyne compares to other local AI tools.</h2>
+                            <p class="editorial-p" data-i18n="cmp.lead">Each tool excels at a different job. Pick the one that matches your workflow — here is where each stands today.</p>
+                            <div style="overflow-x:auto;border:1px solid var(--border-primary);border-radius:14px;background:var(--card-bg,rgba(128,128,128,.04));">
+                                <table style="width:100%;border-collapse:collapse;font-size:.88rem;min-width:680px;text-align:left;">
+                                    <thead>
+                                        <tr style="border-bottom:1px solid var(--border-primary);">
+                                            <th style="padding:12px 14px;" data-i18n="cmp.colTool">Tool</th>
+                                            <th style="padding:12px 14px;" data-i18n="cmp.colLicense">License</th>
+                                            <th style="padding:12px 14px;" data-i18n="cmp.colFocus">Main strength</th>
+                                            <th style="padding:12px 14px;" data-i18n="cmp.colMcp">MCP</th>
+                                            <th style="padding:12px 14px;" data-i18n="cmp.colAgent">Desktop agent</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr style="border-bottom:1px solid var(--border-primary);">
+                                            <td style="padding:12px 14px;font-weight:600;">Auralyne</td>
+                                            <td style="padding:12px 14px;">MIT</td>
+                                            <td style="padding:12px 14px;" data-i18n="cmp.fAuralyne">All-in-one desktop workspace + docs + Flow</td>
+                                            <td style="padding:12px 14px;" data-i18n="cmp.mAuralyne">Built-in</td>
+                                            <td style="padding:12px 14px;" data-i18n="cmp.aAuralyne">Yes (Flow, Win)</td>
+                                        </tr>
+                                        <tr style="border-bottom:1px solid var(--border-primary);">
+                                            <td style="padding:12px 14px;font-weight:600;">LM Studio</td>
+                                            <td style="padding:12px 14px;" data-i18n="cmp.lLms">Proprietary (free use)</td>
+                                            <td style="padding:12px 14px;" data-i18n="cmp.fLms">Polished GUI, granular GPU tuning, MLX</td>
+                                            <td style="padding:12px 14px;" data-i18n="cmp.mLms">Built-in</td>
+                                            <td style="padding:12px 14px;">—</td>
+                                        </tr>
+                                        <tr style="border-bottom:1px solid var(--border-primary);">
+                                            <td style="padding:12px 14px;font-weight:600;">Ollama</td>
+                                            <td style="padding:12px 14px;">MIT</td>
+                                            <td style="padding:12px 14px;" data-i18n="cmp.fOllama">Headless daemon, CLI, API &amp; huge library</td>
+                                            <td style="padding:12px 14px;" data-i18n="cmp.mOllama">Via external client</td>
+                                            <td style="padding:12px 14px;">—</td>
+                                        </tr>
+                                        <tr style="border-bottom:1px solid var(--border-primary);">
+                                            <td style="padding:12px 14px;font-weight:600;">Unsloth Studio</td>
+                                            <td style="padding:12px 14px;">Apache 2.0 / AGPLv3</td>
+                                            <td style="padding:12px 14px;" data-i18n="cmp.fUnsloth">Fast local fine-tuning (LoRA/GRPO) + datasets</td>
+                                            <td style="padding:12px 14px;" data-i18n="cmp.mUnsloth">Tool calling</td>
+                                            <td style="padding:12px 14px;">—</td>
+                                        </tr>
+                                        <tr>
+                                            <td style="padding:12px 14px;font-weight:600;">Strata</td>
+                                            <td style="padding:12px 14px;">MIT</td>
+                                            <td style="padding:12px 14px;" data-i18n="cmp.fStrata">RAM/VRAM/NVMe split for huge MoE models</td>
+                                            <td style="padding:12px 14px;" data-i18n="cmp.mStrata">API compatible</td>
+                                            <td style="padding:12px 14px;">—</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <p class="editorial-p" style="font-size:.82rem;opacity:.7;margin-top:10px;" data-i18n="cmp.note">Note: Auralyne is younger and has a smaller community than LM Studio or Ollama. If you only need a headless API server, choose Ollama; for fine-tuning, choose Unsloth; for running giant MoE models on NVMe, check out Strata.</p>
                         </section>
 
                         <!-- PRIVACY BANNER -->
