@@ -602,10 +602,23 @@
         initModal();
         initZeroTechTabs();
         initThemeAndMenu();
+        // Anonymous homepage visit counter: one coarse ping per homepage
+        // load (root or any locale index.html). No identifiers, failures
+        // are silent.
+        var pagePath = window.location.pathname || "";
+        if (/(^|\/)index\.html$/.test(pagePath) || pagePath === "/" || pagePath === "") {
+            fetch("https://auralyne-telemetry.contact-auralyne.workers.dev/v1/telemetry", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ metrics: { site_visit: "home" } }),
+                keepalive: true,
+            }).catch(() => {});
+        }
         // Anonymous download counter: one aggregate ping per click on a
         // real release-asset link/button — platform only, no identifiers,
         // failures are silent. Covers the Windows SmartScreen modal links
-        // too (they live outside #download-card).
+        // and the download-page hero CTA (dl-cta-win/dl-cta-mobile) too —
+        // they live outside #download-card.
         document.addEventListener("click", (e) => {
             if (!e.isTrusted) return;
             const el = e.target.closest && e.target.closest("a, button");
@@ -613,12 +626,16 @@
             const href = el.getAttribute("href") || "";
             const isAsset =
                 el.id === "btn-download-win" ||
+                el.id === "dl-cta-win" ||
+                el.id === "dl-cta-mobile" ||
                 el.hasAttribute("data-dl-exe") ||
                 el.hasAttribute("data-dl-msi") ||
                 (href.includes("auralyne/auralyne/releases") && href.includes("/download/"));
             if (!isAsset) return;
             const platform =
-                currentOS === "macos" ? "macOS" : currentOS === "linux" ? "Linux" : "Windows";
+                el.id === "dl-cta-mobile"
+                    ? "Other"
+                    : currentOS === "macos" ? "macOS" : currentOS === "linux" ? "Linux" : "Windows";
             fetch("https://auralyne-telemetry.contact-auralyne.workers.dev/v1/telemetry", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
