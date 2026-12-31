@@ -19,8 +19,8 @@
                 size: 18107354
             },
             winMsi: {
-                name: "Auralyne_0.3.0_x64_en-US.msi",
-                url: "https://github.com/auralyne/auralyne/releases/download/auralyne-release-0.3.0/Auralyne_0.3.0_x64_en-US.msi",
+                name: "Auralyne_0.3.2_x64_en-US.msi",
+                url: "https://github.com/auralyne/auralyne/releases/download/auralyne-release-0.3.2/Auralyne_0.3.2_x64_en-US.msi",
                 size: 18400000
             },
             linuxAppImage: {
